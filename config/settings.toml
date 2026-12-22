@@ -1,0 +1,126 @@
+# IM@S YouTube Music 新譜通知bot の設定
+# 監視するアーティストは config/artists.json に記述します。
+
+[ytmusic]
+language = "ja"          # "ja" にすると曲名・アーティスト名が公式の日本語表記のまま取得できる
+location = "JP"
+request_interval_sec = 0.7   # YouTube Music への連続リクエストの最小間隔（秒）
+timeout_sec = 20
+
+[schedule]
+# 1回の実行で YouTube Music に投げる取得リクエスト数の上限（ポーリング分のみ。詳細取得は別枠）
+max_calls_per_run = 160
+# 1回の実行で新しい取得を始めてよい時間（分）。超えた分は次回へ持ち越す（GitHub Actions のタイムアウト対策）
+max_run_minutes = 20
+# 「アクティブ」とみなす条件: 最新リリースの年が (今年 - active_within_years) 以降
+active_within_years = 1
+
+# ポーリング間隔（分）。group = brand/unit チャンネル、solo = idol/other チャンネル
+[schedule.intervals]
+active_group_singles = 30
+active_group_albums = 60
+dormant_group_singles = 240
+dormant_group_albums = 720
+active_solo_singles = 240
+active_solo_albums = 1440
+dormant_solo_singles = 720
+dormant_solo_albums = 2880
+search = 120
+missing_tab = 10080      # そのタブ（シングル/アルバム）が存在しないチャンネルは週1回だけ再確認
+
+[detect]
+# 配信開始（Art Track の公開日時）がこれより古いリリースは「新譜」とみなさず通知しない
+max_age_days = 45
+# 詳細取得（get_album 等）の1回あたりの上限。大量の候補が出た場合は次回に持ち越す
+max_enrich_per_run = 60
+
+[search]
+# アーティストに紐づかない「V.A.」名義のリリースを拾うための検索スイープ
+limit = 40
+queries = [
+  "THE IDOLM@STER",
+  "アイドルマスター",
+  "THE IDOLM@STER CINDERELLA GIRLS",
+  "THE IDOLM@STER MILLION LIVE!",
+  "THE IDOLM@STER SideM",
+  "THE IDOLM@STER SHINY COLORS",
+  "学園アイドルマスター",
+  "CINDERELLA MASTER",
+  "STARLIGHT MASTER",
+  "MILLION THE@TER",
+]
+
+[relevance]
+# アイマス関連と判定するタイトルのパターン（正規表現・大文字小文字無視）
+title_patterns = [
+  'IDOLM[@＠]STER',
+  'アイドルマスター',
+  'アイマス',
+  'SHINY COLORS', 'シャイニーカラーズ', 'シャニマス', 'シャニソン',
+  'CINDERELLA (GIRLS|MASTER)', 'STARLIGHT MASTER', 'シンデレラガールズ', 'デレステ',
+  'MILLION LIVE', 'THE[@＠]TER', 'ミリオンライブ', 'ミリシタ',
+  'SideM', '315 ?(ALL)?STARS',
+  '初星学園', '学園アイドルマスター', '学マス',
+  'vα-liv', 'ヴイアライヴ',
+  'STARLIT SEASON', 'スターリットシーズン',
+  'M[@＠]STER',
+]
+# 検索結果や strict チャンネルで除外するタイトル（カバー・オルゴール・着信音など）
+title_deny_patterns = [
+  'オルゴール', 'Music ?Box', 'ミュージックボックス',
+  'Ringtone', '着信',
+  '歌ってみた', 'Covered by', '\(Cover\)', 'Cover Ver', 'カバー ?ver',
+  'Karaoke', 'カラオケ',
+]
+# リリースごと除外するアーティスト（アイマスのタイトルを付けた非公式カバー等）
+deny_artists = [
+  "UCS6PKU9iXo9LmAcCRQN-j0g",  # Crimson Craftsman (cover artist)
+]
+# 自動追加の対象にしないアーティスト（レーベル・オーケストラ・声優個人チャンネル・同名の別アーティスト等）
+ignore_artists = [
+  "UC20fWjXikdp2u3O2KGpmVVw",  # Bandai Namco Game Music
+  "UCM0DPtPIvEqHlFZW-1bCKfw",  # 岡咲美保 (voice actor personal channel)
+  "UCR4XxLBI4fj8KoEX5KBMT0w",  # D Zeal (unrelated)
+  "UCecAuWw2cN3lnLso0F_whPw",  # JUPITER (baroque ensemble, unrelated)
+  "UCRU7vJW_vkXrVJrmIh0_nJg",  # Candy Island (unrelated)
+  "UCeLK97IM74ZQ1-HuFMtyR5A",  # The Cinderella Project (unrelated)
+]
+
+[discovery]
+# 新譜のクレジットから未知のアイドル/ユニットのチャンネルを自動で監視対象に加える
+enabled = true
+
+[discord]
+username = "IM@S Release Watch"
+avatar_url = ""
+# 1回の実行で送る通知の上限（異常時の大量投稿を防ぐ安全弁。超過分は次回に持ち越し）
+max_notifications_per_run = 30
+
+# ブランドごとの表示名と embed の色
+[brands.SERIES]
+label = "アイドルマスター"
+color = "#F34F6D"
+[brands.765AS]
+label = "765PRO ALLSTARS"
+color = "#F34F6D"
+[brands.MILLION]
+label = "ミリオンライブ！"
+color = "#FFC30B"
+[brands.CINDERELLA]
+label = "シンデレラガールズ"
+color = "#2681C8"
+[brands.SideM]
+label = "SideM"
+color = "#0FBE94"
+[brands.SHINY]
+label = "シャイニーカラーズ"
+color = "#8DBBFF"
+[brands.GAKUEN]
+label = "学園アイドルマスター"
+color = "#F39800"
+[brands.VALIV]
+label = "vα-liv"
+color = "#A57CF5"
+[brands.876]
+label = "ディアリースターズ"
+color = "#F8A0C0"

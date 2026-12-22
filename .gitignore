@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+# volatile poll schedule (kept in the Actions cache, not in git)
+state/schedule.json
+state/*.tmp

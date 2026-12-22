@@ -1,0 +1,94 @@
+name: IM@S YouTube Music notifier
+
+on:
+  schedule:
+    # 30分ごと（毎時7分・37分）。毎時0分はGitHub側が混雑して遅延・欠落しやすいので避ける
+    - cron: "7,37 * * * *"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "run = 通常実行 / test-webhook = Discordへテスト投稿 / check = YouTube Musicを読めるか確認（通知なし） / seed = 既存リリースを既読登録のみ / dry-run = 通知せず表示のみ"
+        type: choice
+        options: [run, test-webhook, check, seed, dry-run]
+        default: run
+
+permissions:
+  contents: write # state/seen.json をコミットするため
+
+concurrency:
+  group: imas-ytm-notify
+  cancel-in-progress: false
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      # 既読情報 state/seen.json が重複通知を防ぐ唯一の記録なので、トリガー時点のコミットではなく
+      # 常にブランチの最新を取り出す（待機していた実行や「Re-run」が古い既読情報で動かないように）
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref_name }}
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      # ポーリング時刻などの揮発データ。消えても次回が少し多めに取得するだけ
+      - name: Restore poll schedule
+        uses: actions/cache/restore@v6
+        with:
+          path: state/schedule.json
+          key: ytm-schedule-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: ytm-schedule-
+
+      - name: Poll YouTube Music and notify Discord
+        # 取得は max_run_minutes (20分) で打ち切るので、通常はこの前に終わる。
+        # 万一止まっても後続の保存・コミットの時間を残す
+        timeout-minutes: 25
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          DISCORD_ALERT_WEBHOOK_URL: ${{ secrets.DISCORD_ALERT_WEBHOOK_URL }}
+          DISCORD_MENTION: ${{ vars.DISCORD_MENTION }}
+          MODE: ${{ inputs.mode || 'run' }}
+        run: |
+          case "$MODE" in
+            test-webhook) python -m imas_ytm test-webhook ;;
+            check)        python -m imas_ytm check ;;
+            seed)         python -m imas_ytm run --seed ;;
+            dry-run)      python -m imas_ytm run --dry-run --all --max-calls 40 ;;
+            *)            python -m imas_ytm run ;;
+          esac
+
+      - name: Save poll schedule
+        if: always() && hashFiles('state/schedule.json') != ''
+        uses: actions/cache/save@v6
+        with:
+          path: state/schedule.json
+          key: ytm-schedule-${{ github.run_id }}-${{ github.run_attempt }}
+
+      - name: Commit state
+        if: always()
+        run: |
+          [ -f state/seen.json ] || exit 0
+          git add state/seen.json
+          if git diff --cached --quiet; then
+            echo "state unchanged"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore(state): update seen releases"
+          for i in 1 2 3; do
+            if git pull --rebase origin "${{ github.ref_name }}"; then
+              git push origin "HEAD:${{ github.ref_name }}" && exit 0
+            else
+              git rebase --abort || true
+            fi
+            sleep 5
+          done
+          echo "::error::state/seen.json could not be pushed (conflicting commit on ${{ github.ref_name }}?)"
+          exit 1

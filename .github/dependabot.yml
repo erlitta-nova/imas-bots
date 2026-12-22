@@ -1,0 +1,11 @@
+# ytmusicapi は YouTube 側の仕様変更に追従して頻繁に修正版が出るため、更新PRを自動で受け取る
+version: 2
+updates:
+  - package-ecosystem: pip
+    directory: "/"
+    schedule:
+      interval: weekly
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: monthly
