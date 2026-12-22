@@ -1,4 +1,5 @@
 {
+ "alert_dead": "",
  "auto_artists": {},
  "baselined": [
   "UC-L5xz3S5X5_WSVhK2x9fyg:albums",
@@ -650,6 +651,7 @@
  ],
  "created_at": "2026-12-07T16:56:06Z",
  "heartbeat": "2026-12-07",
+ "missing_since": {},
  "missing_tabs": [
   "UC-L5xz3S5X5_WSVhK2x9fyg:albums",
   "UC-Vo8XWBkYmUpmogGFexVwA:albums",
@@ -882,19 +884,31 @@
   "UCzoq4LY4NNQXi7x9WV_suaA:albums",
   "UCzr8lBS5dMQXvTXmIk7olqQ:albums"
  ],
+ "notices": [],
  "pending": [],
  "releases": {
   "MPREb_026WraDwPun": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "ソライロ！",
-   "v": "UCIshq0MIWnXMJ6WJDvoOaNA:singles"
+   "v": "UCIshq0MIWnXMJ6WJDvoOaNA:singles",
+   "y": 2026
+  },
+  "MPREb_02tbZ7kJjeM": {
+   "d": "2026-12-22",
+   "h": "5550554a9e29",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER MILLION THE@TER WAVE 11 オペラセリア・煌輝座",
+   "v": "UCAgYFTfLaYh5O_ctqnskOSg:singles",
+   "y": 2020
   },
   "MPREb_07VZQgyDfUJ": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER SHINY COLORS -28 colors- COLLECTION",
-   "v": "search:THE IDOLM@STER SHINY COLORS"
+   "v": "search:THE IDOLM@STER SHINY COLORS",
+   "y": 2025
   },
   "MPREb_0M77ZbgyXka": {
    "d": "2026-12-07",
@@ -906,7 +920,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER CINDERELLA GIRLS STARLIGHT MASTER 31〜40 GAME VERSION",
-   "v": "search:THE IDOLM@STER CINDERELLA GIRLS"
+   "v": "search:THE IDOLM@STER CINDERELLA GIRLS",
+   "y": 2022
   },
   "MPREb_0XyTDphpah6": {
    "d": "2026-12-07",
@@ -924,7 +939,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "たいせつなもの",
-   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles"
+   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles",
+   "y": 2025
   },
   "MPREb_0lDZW8JBVxm": {
    "d": "2026-12-07",
@@ -962,11 +978,38 @@
    "t": "THE IDOLM@STER CINDERELLA MASTER 004 高垣楓",
    "v": "search:CINDERELLA MASTER"
   },
+  "MPREb_16BTbf5q7zc": {
+   "d": "2026-12-22",
+   "h": "1861b5944676",
+   "r": "year",
+   "s": "stale",
+   "t": "Hands & Claps!",
+   "v": "UCSIAkx-abpo8LnwJN70uLgQ:singles",
+   "y": 2024
+  },
   "MPREb_16tfoMI1Bhl": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "初",
    "v": "search:学園アイドルマスター"
+  },
+  "MPREb_1AHrUqVU615": {
+   "d": "2026-12-22",
+   "h": "b04045e3f259",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SHINY COLORS Song for Prism 明日もBeautiful Day / 裸足じゃイラレナイ (アルストロメリ",
+   "v": "UCxiww0tSnRkdUWxTRn5QhQw:singles",
+   "y": 2024
+  },
+  "MPREb_1IZyWzOdzTW": {
+   "d": "2026-12-22",
+   "h": "ef11e9da4e21",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER LIVE THE@TER FORWARD 02 BlueMoon Harmony",
+   "v": "UCTD24A6Y-FDitw_Jmpj-p1A:singles",
+   "y": 2017
   },
   "MPREb_1M17uuM4szJ": {
    "d": "2026-12-07",
@@ -986,23 +1029,69 @@
    "t": "THE IDOLM@STER SHINY COLORS COLORFUL FE@THERS -SHHis-",
    "v": "UCJ3NJqGQff4T7PJeIc1NhBw:singles"
   },
+  "MPREb_1RLrHL7TLQt": {
+   "d": "2026-12-22",
+   "h": "50e46870b9b3",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SHINY COLORS \"CANVAS\" 01",
+   "v": "UCfTXSToxt6NK3qfnrb1rD0w:singles",
+   "y": 2023
+  },
   "MPREb_1UOAG1eEgsV": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "フライガール",
    "v": "UCR4Jnj0haiZVrYdlNw0tctg:singles"
   },
+  "MPREb_1ZFEkjXL1TO": {
+   "d": "2026-12-22",
+   "h": "6d17c9e17b93",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SideM 5th ANNIVERSARY 04",
+   "v": "UCXHCXOiLmbbon3OrLy7eWvg:singles",
+   "y": 2020
+  },
+  "MPREb_1a0wEY6Pp0w": {
+   "d": "2026-12-22",
+   "h": "fa1e6f60f372",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER LIVE THE@TER HARMONY 04",
+   "v": "UChXktunyjunPOCiF7YUH3Tg:albums",
+   "y": 2014
+  },
   "MPREb_1c93HHmakQO": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "がむしゃらに行こう！ (花海佑芽・秦谷美鈴・十王星南 ver.)",
-   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles"
+   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles",
+   "y": 2025
   },
   "MPREb_1iQpgu3JU0l": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER MILLION THE@TER BEST",
    "v": "search:アイドルマスター"
+  },
+  "MPREb_1u1DLZ6XlO9": {
+   "d": "2026-12-22",
+   "h": "020c2dae9c87",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SideM CIRCLE OF DELIGHT 09 神速一魂",
+   "v": "UCLsKNhPQy8mdnvLuQIv_qbw:singles",
+   "y": 2024
+  },
+  "MPREb_21ECLLmU5NC": {
+   "d": "2026-12-22",
+   "h": "a1ed22a85840",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SideM CIRCLE OF DELIGHT 06 Jupiter",
+   "v": "UCTKxWvhpxHF7H1KZhgEFjiw:singles",
+   "y": 2024
   },
   "MPREb_23s1RqK8vBI": {
    "d": "2026-12-07",
@@ -1015,6 +1104,24 @@
    "s": "baseline",
    "t": "THE IDOLM@STER MILLION THE@TER WAVE 06 花咲夜",
    "v": "UCjPTITAjGXxWpASsGah2TDg:singles"
+  },
+  "MPREb_2ERfkcSGFYT": {
+   "d": "2026-12-22",
+   "h": "222c11d20a6a",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER MILLION THE@TER GENERATION 15 Jelly PoP Beans",
+   "v": "UCbwcBOhWyGmGCxhVgVgeYJQ:singles",
+   "y": 2019
+  },
+  "MPREb_2H98Z4UZEzJ": {
+   "d": "2026-12-22",
+   "h": "e8f003ba8e51",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SideM 49 ELEMENTS -13 もふもふえん",
+   "v": "UCVgv_xCcdm1s7mac4boigFA:albums",
+   "y": 2023
   },
   "MPREb_2JXAZMXHjut": {
    "d": "2026-12-07",
@@ -1034,17 +1141,46 @@
    "t": "THE IDOLM@STER MILLION LIVE! SPECIAL SOLO RECORDS 双海亜美",
    "v": "search:THE IDOLM@STER MILLION LIVE!"
   },
+  "MPREb_2U7W6ATBRz7": {
+   "d": "2026-12-22",
+   "h": "8a8b18dce6f8",
+   "r": "year",
+   "s": "stale",
+   "t": "夢にかけるRainbow (Brand New Ver.)",
+   "v": "UCQPlsLuX7p_DJ0-UtGdY78A:singles",
+   "y": 2022
+  },
+  "MPREb_2l1nc7HxnHj": {
+   "d": "2026-12-22",
+   "h": "e3d0a50d8ecf",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER LIVE THE@TER HARMONY 08",
+   "v": "UC7ohWmi0h23KfuFHCF09mBg:albums",
+   "y": 2015
+  },
+  "MPREb_2nuFQDSbOJC": {
+   "d": "2026-12-22",
+   "h": "2698ef04b3eb",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SHINY COLORS WING COLLECTION -B side-",
+   "v": "UCUa1cpOMIjQ69vruBMvbuPA:albums",
+   "y": 2023
+  },
   "MPREb_2on9JNiGxoH": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "SUPREMACY",
-   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles"
+   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles",
+   "y": 2025
   },
   "MPREb_2s31ECyICZz": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "いつかのわたし",
-   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles"
+   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles",
+   "y": 2026
   },
   "MPREb_2wtXE7C0CeJ": {
    "d": "2026-12-07",
@@ -1056,7 +1192,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER CINDERELLA MASTER 059 砂塚あきら",
-   "v": "UCtSjluh1ZhjVdkxXy8N38cw:singles"
+   "v": "UCtSjluh1ZhjVdkxXy8N38cw:singles",
+   "y": 2021
   },
   "MPREb_343mHkeTYov": {
    "d": "2026-12-07",
@@ -1080,7 +1217,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "ENDLESS DANCE (花海咲季・月村手毬・藤田ことね ver.)",
-   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles"
+   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles",
+   "y": 2025
   },
   "MPREb_3Ddx8I7mV0l": {
    "d": "2026-12-07",
@@ -1134,19 +1272,22 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER SideM F@NTASTIC COMBINATION～HEARTMAKER!!!!～ -SPIRIT'S WAY- 神速一魂",
-   "v": "UCptKnLl5JSuD6LL_PWn89Rg:singles"
+   "v": "UCptKnLl5JSuD6LL_PWn89Rg:singles",
+   "y": 2024
   },
   "MPREb_3pPtG4NfoJb": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER SHINY COLORS ECHOES 08",
-   "v": "UCWs1uJ1VrgZCtGIluVntUGw:singles"
+   "v": "UCWs1uJ1VrgZCtGIluVntUGw:singles",
+   "y": 2024
   },
   "MPREb_41Avg8sSySK": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "L’Espoir",
-   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles"
+   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles",
+   "y": 2026
   },
   "MPREb_42z9lGhqUqq": {
    "d": "2026-12-07",
@@ -1158,7 +1299,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER SHINY COLORS シャニマス大感謝祭！ ～283スポーツフェスティバル～ -Luna-",
-   "v": "UCUa1cpOMIjQ69vruBMvbuPA:singles"
+   "v": "UCUa1cpOMIjQ69vruBMvbuPA:singles",
+   "y": 2026
   },
   "MPREb_4DqYO4YOUWI": {
    "d": "2026-12-07",
@@ -1178,17 +1320,45 @@
    "t": "THE IDOLM@STER MILLION LIVE! SPECIAL SOLO RECORDS 桜守歌織",
    "v": "search:THE IDOLM@STER MILLION LIVE!"
   },
+  "MPREb_4IkAQUHiVli": {
+   "d": "2026-12-22",
+   "h": "3a83948edc81",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SideM ANIMATION PROJECT 06 Sunset★Colors",
+   "v": "UC5cVLttX6oxMYb5v4Pt4SwA:singles",
+   "y": 2018
+  },
   "MPREb_4KdanlVi7Nn": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "VEIL",
-   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles"
+   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles",
+   "y": 2026
   },
   "MPREb_4KeBDnpzUtk": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "アイドルマスター　てってってー　TOWN　 THE IDOLM@STER　ORIGINAL COVER INST Ver.",
    "v": "search:アイドルマスター"
+  },
+  "MPREb_4LUBWx8LWN3": {
+   "d": "2026-12-22",
+   "h": "862f40797e31",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SHINY COLORS L@YERED WING 05",
+   "v": "UCzh_GOBDOuOUyOJYo7gUs8w:singles",
+   "y": 2021
+  },
+  "MPREb_4NiV9PEkkW0": {
+   "d": "2026-12-22",
+   "h": "5f18f4329338",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SideM WORLD TRE@SURE 03",
+   "v": "UCrSW78eYTICDaUfP5Yam67w:singles",
+   "y": 2018
   },
   "MPREb_4O1qNbfaWLR": {
    "d": "2026-12-07",
@@ -1214,6 +1384,24 @@
    "t": "THE IDOLM@STER SHINY COLORS BRILLI@NT WING 04 夢咲きAfter school",
    "v": "UCxiww0tSnRkdUWxTRn5QhQw:singles"
   },
+  "MPREb_4Ru2MM0i93n": {
+   "d": "2026-12-22",
+   "h": "0ca691102ec4",
+   "r": "year",
+   "s": "stale",
+   "t": "Reason!! (DRAMATIC STARS & S.E.M Ver.)",
+   "v": "UCXHCXOiLmbbon3OrLy7eWvg:singles",
+   "y": 2024
+  },
+  "MPREb_4SbffTvs2pZ": {
+   "d": "2026-12-22",
+   "h": "a1af44617be4",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SideM 2nd ANNIVERSARY 03",
+   "v": "UCTKxWvhpxHF7H1KZhgEFjiw:singles",
+   "y": 2016
+  },
   "MPREb_4emq0nfwqfu": {
    "d": "2026-12-07",
    "s": "baseline",
@@ -1232,6 +1420,15 @@
    "t": "オトメゴコロ更新中 (GAME VERSION)",
    "v": "UCQzHpOwxPiu9xgtCMyVB06w:singles"
   },
+  "MPREb_4pMDjMz0tlV": {
+   "d": "2026-12-22",
+   "h": "f6d2af01061c",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SHINY COLORS L@YERED WING 07",
+   "v": "UCJJboB0JiA0j59bgS9IVlOQ:singles",
+   "y": 2021
+  },
   "MPREb_52Sw8Hz7Khp": {
    "d": "2026-12-07",
    "s": "baseline",
@@ -1244,6 +1441,15 @@
    "t": "THE IDOLM@STER SHINY COLORS \"CANVAS\" 03",
    "v": "UCxiww0tSnRkdUWxTRn5QhQw:singles"
   },
+  "MPREb_57aHRhvZq3q": {
+   "d": "2026-12-22",
+   "h": "f10f647caf3e",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SHINY COLORS GR@DATE WING 03 (2023 Ver.)",
+   "v": "UCuwUNPxhzcAfMJbH7pZAUnQ:singles",
+   "y": 2023
+  },
   "MPREb_5IOPMFW6Su7": {
    "d": "2026-12-07",
    "s": "baseline",
@@ -1254,7 +1460,17 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "三分半の創世",
-   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles"
+   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles",
+   "y": 2026
+  },
+  "MPREb_5VJBBIKPDcT": {
+   "d": "2026-12-22",
+   "h": "c08c3e1ddb6a",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER MILLION THE@TER GENERATION 13 りるきゃん ～3 little candy～",
+   "v": "UCY45cGWLdMMSFtEGn8SYSmw:singles",
+   "y": 2019
   },
   "MPREb_5VaIfLaQQMz": {
    "d": "2026-12-07",
@@ -1274,17 +1490,37 @@
    "t": "THE IDOLM@STER SideM 3rd ANNIVERSARY 01",
    "v": "UCqud6gIHeV9veUfAkhOyvVw:singles"
   },
+  "MPREb_5ZMoKL7Y954": {
+   "d": "2026-12-22",
+   "h": "6ee06825af46",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SideM NEW STAGE EPISODE：12 DRAMATIC STARS",
+   "v": "UCo3aMZvZKGRh0WM-1nspObQ:singles",
+   "y": 2021
+  },
+  "MPREb_5tY4YtSTjo2": {
+   "d": "2026-12-22",
+   "h": "8a2ebf7c76f2",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SHINY COLORS PANOR@MA WING 01",
+   "v": "UCUa1cpOMIjQ69vruBMvbuPA:singles",
+   "y": 2022
+  },
   "MPREb_5ta491QsiS1": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER SideM CIRCLE OF DELIGHT 15 S.E.M",
-   "v": "UCXHCXOiLmbbon3OrLy7eWvg:singles"
+   "v": "UCXHCXOiLmbbon3OrLy7eWvg:singles",
+   "y": 2024
   },
   "MPREb_5tgoR3BQT5e": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER SHINY COLORS シャニマス大感謝祭！ ～283スポーツフェスティバル～ -Stella-",
-   "v": "UCUa1cpOMIjQ69vruBMvbuPA:singles"
+   "v": "UCUa1cpOMIjQ69vruBMvbuPA:singles",
+   "y": 2026
   },
   "MPREb_5u98OHWWUIB": {
    "d": "2026-12-07",
@@ -1314,7 +1550,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "Cosmetic",
-   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles"
+   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles",
+   "y": 2024
   },
   "MPREb_6DlG5rL7W77": {
    "d": "2026-12-07",
@@ -1330,9 +1567,11 @@
   },
   "MPREb_6LS4mjuQ1Q0": {
    "d": "2026-12-07",
+   "h": "bbff653ebb63",
    "s": "baseline",
    "t": "THE IDOLM@STER SHINY COLORS Song for Prism C'mon! Join Us / 愛なView / サマーサマーオーシャン",
-   "v": "UCUa1cpOMIjQ69vruBMvbuPA:albums"
+   "v": "UCUa1cpOMIjQ69vruBMvbuPA:albums",
+   "y": 2024
   },
   "MPREb_6QrSKgd3m2p": {
    "d": "2026-12-07",
@@ -1344,7 +1583,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "ミラクルナナウ(ﾟ∀ﾟ)！(葛城リーリヤ・倉本千奈・姫崎莉波 ver.)",
-   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles"
+   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles",
+   "y": 2024
   },
   "MPREb_6V7dFCWUuoE": {
    "d": "2026-12-07",
@@ -1362,19 +1602,39 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "marble heart",
-   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles"
+   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles",
+   "y": 2025
+  },
+  "MPREb_6mLE9Xr6kMs": {
+   "d": "2026-12-22",
+   "h": "e5f4763291ff",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SideM 5th ANNIVERSARY 05",
+   "v": "UCqud6gIHeV9veUfAkhOyvVw:singles",
+   "y": 2020
   },
   "MPREb_6mkXAOByJzX": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "グースーピー",
-   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles"
+   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles",
+   "y": 2025
   },
   "MPREb_6mzrmTmiadP": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "千夜一夜 (Alf Layla wa Layla) [GAME VERSION]",
    "v": "UCVioBooTjbnFBqLTVtK_sXg:singles"
+  },
+  "MPREb_6pjIErFOF7C": {
+   "d": "2026-12-22",
+   "h": "cce71e20005b",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER LIVE THE@TER FORWARD 03 Starlight Melody",
+   "v": "UCVMQjL0sOkfdZFsa7HOXqJA:singles",
+   "y": 2017
   },
   "MPREb_71H9fQDZBl4": {
    "d": "2026-12-07",
@@ -1386,25 +1646,46 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "キラメキ☆ (GAME VERSION)",
-   "v": "UCXa0Oi-R2HvnDpVI2x3njkg:singles"
+   "v": "UCXa0Oi-R2HvnDpVI2x3njkg:singles",
+   "y": 2023
+  },
+  "MPREb_73IOBtU4iYl": {
+   "d": "2026-12-22",
+   "h": "45840d044290",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SHINY COLORS COLORFUL FE@THERS -Sol-",
+   "v": "UC6khj3XabvS9JkBoZL1-Xsg:albums",
+   "y": 2021
   },
   "MPREb_77jhyiaWrhY": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "ヴヴヴ",
-   "v": "UCIshq0MIWnXMJ6WJDvoOaNA:singles"
+   "v": "UCIshq0MIWnXMJ6WJDvoOaNA:singles",
+   "y": 2025
   },
   "MPREb_7DvEYhsazJh": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "雨上がりのアイリス",
-   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles"
+   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles",
+   "y": 2025
   },
   "MPREb_7IV2ItZDJJ2": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER SideM WakeMini! MUSIC COLLECTION 01",
    "v": "UC87_JWd1bGDeMQdgIspKHzA:albums"
+  },
+  "MPREb_7JVingnWLJD": {
+   "d": "2026-12-22",
+   "h": "9ed4b631b3b6",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SideM CIRCLE OF DELIGHT 01 C.FIRST",
+   "v": "UCUPYZxMkzMdHY69QuoJjN1Q:singles",
+   "y": 2023
   },
   "MPREb_7KVPzm3uWli": {
    "d": "2026-12-07",
@@ -1416,13 +1697,32 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "SHOOTING STAR",
-   "v": "UCIshq0MIWnXMJ6WJDvoOaNA:singles"
+   "v": "UCIshq0MIWnXMJ6WJDvoOaNA:singles",
+   "y": 2025
   },
   "MPREb_7N7CTRJ0mTN": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER LIVE THE@TER HARMONY 04",
    "v": "UChXktunyjunPOCiF7YUH3Tg:albums"
+  },
+  "MPREb_7Ukd8NT6yDK": {
+   "d": "2026-12-22",
+   "h": "2b87afd0a7ae",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SideM CIRCLE OF DELIGHT 02 FRAME",
+   "v": "UCDUdZ0sl37Mdb1BH9PmKsKw:singles",
+   "y": 2023
+  },
+  "MPREb_7XFrfM6DhKi": {
+   "d": "2026-12-22",
+   "h": "40bfa85e25f0",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER LIVE THE@TER HARMONY 02",
+   "v": "UCs-1eicWgoe32G5UptXudjA:albums",
+   "y": 2014
   },
   "MPREb_7Z9tSLKpqi5": {
    "d": "2026-12-07",
@@ -1434,7 +1734,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "感謝のコントレイル",
-   "v": "UCUa1cpOMIjQ69vruBMvbuPA:singles"
+   "v": "UCUa1cpOMIjQ69vruBMvbuPA:singles",
+   "y": 2026
   },
   "MPREb_7hvLNHDXWeW": {
    "d": "2026-12-07",
@@ -1446,13 +1747,23 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "シンデレラNo.1",
-   "v": "UC-L5xz3S5X5_WSVhK2x9fyg:singles"
+   "v": "UC-L5xz3S5X5_WSVhK2x9fyg:singles",
+   "y": 2026
   },
   "MPREb_7kllO3JIg4p": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER CINDERELLA MASTER 061-063 辻野あかり・久川颯・ナターリア",
    "v": "UCpkGOnQ1fxvzBcD5QDS26Pw:singles"
+  },
+  "MPREb_7qGxyYba0WR": {
+   "d": "2026-12-22",
+   "h": "fbdb56ea154f",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER MILLION THE@TER GENERATION 11 UNION!!",
+   "v": "UCQPlsLuX7p_DJ0-UtGdY78A:singles",
+   "y": 2018
   },
   "MPREb_7rWZS3dwPrN": {
    "d": "2026-12-07",
@@ -1466,6 +1777,15 @@
    "t": "THE IDOLM@STER CINDERELLA MASTER 010 島村卯月",
    "v": "UC2s7ZMo1q58DrIEPXbGNxHA:singles"
   },
+  "MPREb_7tsaIS29wAX": {
+   "d": "2026-12-22",
+   "h": "ac21a894c841",
+   "r": "year",
+   "s": "stale",
+   "t": "VOY@GER (SideM盤)",
+   "v": "UCuKvZUTAqC2_I3j6BaZnxJA:singles",
+   "y": 2021
+  },
   "MPREb_7xcWdmzPv61": {
    "d": "2026-12-07",
    "s": "baseline",
@@ -1476,7 +1796,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "PRIDE STAR (M@STER EXPO LIVE SHOWCASE Side P@SSION!!! Ver.)",
-   "v": "UCuKvZUTAqC2_I3j6BaZnxJA:singles"
+   "v": "UCuKvZUTAqC2_I3j6BaZnxJA:singles",
+   "y": 2024
   },
   "MPREb_80Pr3Xd48YW": {
    "d": "2026-12-07",
@@ -1495,6 +1816,24 @@
    "s": "baseline",
    "t": "PETIT IDOLM@STER Twelve Seasons! Vol.11 星井美希＆あふぅ",
    "v": "UCSMWGChXdRKZ9f2pDS1mVIQ:singles"
+  },
+  "MPREb_84AFK4XfFP2": {
+   "d": "2026-12-22",
+   "h": "ff5b2c9953ab",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SHINY COLORS GR@DATE WING 06",
+   "v": "UC_9lRSEV-FmR2w67H7kURrA:singles",
+   "y": 2020
+  },
+  "MPREb_89jBAg3tDsN": {
+   "d": "2026-12-22",
+   "h": "e99841e77d7d",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SideM 49 ELEMENTS -01 High×Joker",
+   "v": "UC5cVLttX6oxMYb5v4Pt4SwA:albums",
+   "y": 2022
   },
   "MPREb_8Ek1qUH2BK2": {
    "d": "2026-12-07",
@@ -1518,7 +1857,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER SHINY COLORS HOPEFUL FE@THERS -Sol-",
-   "v": "search:THE IDOLM@STER"
+   "v": "search:THE IDOLM@STER",
+   "y": 2026
   },
   "MPREb_8kmqOy91Lcu": {
    "d": "2026-12-07",
@@ -1531,6 +1871,15 @@
    "s": "baseline",
    "t": "THE IDOLM@STER MILLION THE@TER VARIETY 06",
    "v": "search:MILLION THE@TER"
+  },
+  "MPREb_8prQs3qs4Fp": {
+   "d": "2026-12-22",
+   "h": "cfce57dfa252",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER MILLION THE@TER WAVE 18 ストロベリーポップムーン",
+   "v": "UC9CuAJYHYbIq9s0_FLhjfKQ:singles",
+   "y": 2021
   },
   "MPREb_8rHBaXo4QCa": {
    "d": "2026-12-07",
@@ -1548,7 +1897,17 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER CINDERELLA MASTER 050 三船美優",
-   "v": "search:CINDERELLA MASTER"
+   "v": "search:CINDERELLA MASTER",
+   "y": 2018
+  },
+  "MPREb_8t1HcMETAA9": {
+   "d": "2026-12-22",
+   "h": "8a1e7f84564f",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SHINY COLORS \"CANVAS\" 08",
+   "v": "UCWs1uJ1VrgZCtGIluVntUGw:singles",
+   "y": 2023
   },
   "MPREb_8t2cRYXsUxq": {
    "d": "2026-12-07",
@@ -1560,13 +1919,24 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "リローディング",
-   "v": "UCIshq0MIWnXMJ6WJDvoOaNA:singles"
+   "v": "UCIshq0MIWnXMJ6WJDvoOaNA:singles",
+   "y": 2024
   },
   "MPREb_8xg9HiJFZCX": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER SHINY COLORS Song for Prism After Run / mellow mellow【シーズ盤】",
-   "v": "UCzh_GOBDOuOUyOJYo7gUs8w:singles"
+   "v": "UCzh_GOBDOuOUyOJYo7gUs8w:singles",
+   "y": 2024
+  },
+  "MPREb_93HlIjSTIh9": {
+   "d": "2026-12-22",
+   "h": "b3727d596f73",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SideM GROWING SIGN@L 15 Take a StuMp!",
+   "v": "UCSIAkx-abpo8LnwJN70uLgQ:singles",
+   "y": 2022
   },
   "MPREb_94FJgGVOBFe": {
    "d": "2026-12-07",
@@ -1578,43 +1948,67 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "Shine In The Sky☆ (GAME VERSION)",
-   "v": "UCXa0Oi-R2HvnDpVI2x3njkg:singles"
+   "v": "UCXa0Oi-R2HvnDpVI2x3njkg:singles",
+   "y": 2023
   },
   "MPREb_98yZsAF4sj6": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "Let's GO!! ICHI-NO-NI!!",
-   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles"
+   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles",
+   "y": 2025
   },
   "MPREb_9AhddpiwWtN": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "一体いつから",
-   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles"
+   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles",
+   "y": 2026
   },
   "MPREb_9Aje2Ptyjwe": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "赤裸々",
-   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles"
+   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles",
+   "y": 2026
+  },
+  "MPREb_9BQkH4N0K2P": {
+   "d": "2026-12-22",
+   "h": "0e824d47351c",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SideM NEW STAGE EPISODE：03 Jupiter",
+   "v": "UCTKxWvhpxHF7H1KZhgEFjiw:singles",
+   "y": 2020
   },
   "MPREb_9DMHcBQZtQP": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "古今東西ちょちょいのちょい (花海咲季・月村手毬・藤田ことね ver.)",
-   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles"
+   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles",
+   "y": 2024
   },
   "MPREb_9H1VFplZl8K": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER MILLION LIVE! 蝶々むすび",
-   "v": "UCQPlsLuX7p_DJ0-UtGdY78A:singles"
+   "v": "UCQPlsLuX7p_DJ0-UtGdY78A:singles",
+   "y": 2025
   },
   "MPREb_9Hy8revqu8Z": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER CINDERELLA MASTER NUMBER ONE! クロス×オーバー!",
    "v": "search:CINDERELLA MASTER"
+  },
+  "MPREb_9LOVA0drkE2": {
+   "d": "2026-12-22",
+   "h": "bfcbbca7fb28",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SHINY COLORS \"CANVAS\" 06",
+   "v": "UCJJboB0JiA0j59bgS9IVlOQ:singles",
+   "y": 2023
   },
   "MPREb_9SRY7TYanWy": {
    "d": "2026-12-07",
@@ -1658,11 +2052,21 @@
    "t": "恋だもん 〜初級編〜 (TVアニメ『アイドルマスター XENOGLOSSIA』\"春香とやよいの弥生式らじお\"主題歌)",
    "v": "search:アイドルマスター"
   },
+  "MPREb_9k0cRIgbeRm": {
+   "d": "2026-12-22",
+   "h": "cb58796d3a0e",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER MILLION THE@TER SEASON Harmony 4 You",
+   "v": "UCQPlsLuX7p_DJ0-UtGdY78A:singles",
+   "y": 2021
+  },
   "MPREb_9l7DeJBSeOR": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "FANTASTIC GATHERING!",
-   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles"
+   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles",
+   "y": 2026
   },
   "MPREb_9nTDKO29dee": {
    "d": "2026-12-07",
@@ -1676,35 +2080,58 @@
    "t": "THE IDOLM@STER SHINY COLORS L@YERED WING 06",
    "v": "UC_9lRSEV-FmR2w67H7kURrA:singles"
   },
+  "MPREb_9qvkUIQB4I4": {
+   "d": "2026-12-22",
+   "h": "711e8c6f7a3d",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SHINY COLORS Song for Prism ハナムケのハナタバ / 青空 (ノクチル盤)",
+   "v": "UCWs1uJ1VrgZCtGIluVntUGw:singles",
+   "y": 2024
+  },
   "MPREb_9rqGLVJ8ZrL": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "桜フォトグラフ",
-   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles"
+   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles",
+   "y": 2025
   },
   "MPREb_9tTLkkeu5he": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "エイエム×アイアム (クロス×オーバー! Another ver.)",
-   "v": "UC5WVbxKCZ8LYkDjoacw5V1g:singles"
+   "v": "UC5WVbxKCZ8LYkDjoacw5V1g:singles",
+   "y": 2026
+  },
+  "MPREb_A1HYgLJdTlz": {
+   "d": "2026-12-22",
+   "h": "189e9bb52e07",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER MILLION THE@TER SEASON CLEVER CLOVER",
+   "v": "UCHIvr4hZzweRJ_XTLrW-85g:singles",
+   "y": 2022
   },
   "MPREb_A3jzfLo0nzI": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "ハッピーミルフィーユ",
-   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles"
+   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles",
+   "y": 2025
   },
   "MPREb_A4jIx572RLG": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "Love & Joy",
-   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles"
+   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles",
+   "y": 2025
   },
   "MPREb_A8bBVIyX0aK": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "Berry Berry Lady",
-   "v": "UCIshq0MIWnXMJ6WJDvoOaNA:singles"
+   "v": "UCIshq0MIWnXMJ6WJDvoOaNA:singles",
+   "y": 2025
   },
   "MPREb_AAItgur4DZn": {
    "d": "2026-12-07",
@@ -1722,7 +2149,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "MY STAGE",
-   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles"
+   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles",
+   "y": 2026
   },
   "MPREb_AcYc03Ropvn": {
    "d": "2026-12-07",
@@ -1734,7 +2162,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "SUGAR FLAVOR",
-   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles"
+   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles",
+   "y": 2026
   },
   "MPREb_AdUR4GLZjIh": {
    "d": "2026-12-07",
@@ -1754,11 +2183,29 @@
    "t": "THE IDOLM@STER SHINY COLORS BRILLI@NT WING 03 バベルシティ・グレイス (2023 Ver.)",
    "v": "UCuwUNPxhzcAfMJbH7pZAUnQ:singles"
   },
+  "MPREb_AlA6TtmxszS": {
+   "d": "2026-12-22",
+   "h": "5ffcb6f4e989",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER MILLION ANIMATION THE@TER MILLIONSTARS Team5th 『バトンタッチ』",
+   "v": "UCuAAkc6x1JhHRVG88wopsSg:singles",
+   "y": 2023
+  },
   "MPREb_AmFvuCU8Rmo": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "流星浪漫 (GAME VERSION)",
    "v": "UCRyUIGXwCbH9v0Tladwwa-Q:singles"
+  },
+  "MPREb_AmPX0yDSVgx": {
+   "d": "2026-12-22",
+   "h": "9d6a8d35f583",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SideM ST@RTING LINE-04 High×Joker",
+   "v": "UC5cVLttX6oxMYb5v4Pt4SwA:singles",
+   "y": 2015
   },
   "MPREb_AotLVBNEY6D": {
    "d": "2026-12-07",
@@ -1814,6 +2261,15 @@
    "t": "THE IDOLM@STER MILLION THE@TER WAVE 08 miraclesonic★expassion",
    "v": "UC6w-p6roLgCAxR0Sro_Xb0g:singles"
   },
+  "MPREb_BSosxGyAjHc": {
+   "d": "2026-12-22",
+   "h": "a7eec29849c5",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SideM WakeMini! MUSIC COLLECTION 03",
+   "v": "UCVKbzQSyS2SJZ5uppOh0BGw:albums",
+   "y": 2018
+  },
   "MPREb_BTuHFxbZFFM": {
    "d": "2026-12-07",
    "s": "baseline",
@@ -1824,13 +2280,23 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "WANNABE EP COLLECTION 2",
-   "v": "UCIshq0MIWnXMJ6WJDvoOaNA:singles"
+   "v": "UCIshq0MIWnXMJ6WJDvoOaNA:singles",
+   "y": 2023
   },
   "MPREb_Bh0XLhsqUk2": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "ROCO In Concert: Seismic",
    "v": "UCzfhXwT6OpbyMkadgwHSEKA:albums"
+  },
+  "MPREb_BmFa6EekL5N": {
+   "d": "2026-12-22",
+   "h": "964eca0cb6ce",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER MILLION THE@TER GENERATION 17 STAR ELEMENTS",
+   "v": "UCqITovsIbp__15_CcHr2Pwg:singles",
+   "y": 2019
   },
   "MPREb_BmwfwJbXBa0": {
    "d": "2026-12-07",
@@ -1840,21 +2306,51 @@
   },
   "MPREb_BqeS20RzwNF": {
    "d": "2026-12-07",
+   "h": "9dd5adcb003e",
    "s": "baseline",
    "t": "THE IDOLM@STER CINDERELLA GIRLS STARLIGHT MASTER CRYSTAL QUALIA 01 Fantasia for ",
-   "v": "search:THE IDOLM@STER CINDERELLA GIRLS"
+   "v": "search:THE IDOLM@STER CINDERELLA GIRLS",
+   "y": 2024
   },
   "MPREb_BsjwyztBmjD": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER SideM 10th ANNIVERSARY P@SSION 04 Beit",
-   "v": "search:THE IDOLM@STER"
+   "v": "search:THE IDOLM@STER",
+   "y": 2024
+  },
+  "MPREb_BtJ4YuZOwCk": {
+   "d": "2026-12-22",
+   "h": "a1f9b51d5373",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SideM NEW STAGE EPISODE：14 彩",
+   "v": "UCN4h8f1lmfaT2on91MNRMVQ:singles",
+   "y": 2021
+  },
+  "MPREb_BwJSqZrQd4w": {
+   "d": "2026-12-22",
+   "h": "9c7b0f19c7cc",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SideM F＠NTASTIC COMBINATION～BRAINPOWER!!～ S.E.M",
+   "v": "UCXHCXOiLmbbon3OrLy7eWvg:singles",
+   "y": 2023
   },
   "MPREb_BwTEUg9Ia13": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "Howling over the World（花海咲季・月村手毬・藤田ことね ver.）",
    "v": "search:学園アイドルマスター"
+  },
+  "MPREb_C1orXpN0W7R": {
+   "d": "2026-12-22",
+   "h": "e9e5531d5f33",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SideM 4th ANNIVERSARY「LIVE in your SMILE/DREAM JOURNEY」",
+   "v": "UCSIAkx-abpo8LnwJN70uLgQ:singles",
+   "y": 2019
   },
   "MPREb_CAHzZGVYZ3K": {
    "d": "2026-12-07",
@@ -1868,11 +2364,39 @@
    "t": "THE IDOLM@STER SideM GROWING SIGN@L 01 Growing Smiles！",
    "v": "UCSIAkx-abpo8LnwJN70uLgQ:albums"
   },
+  "MPREb_CC0zJpUzJZZ": {
+   "d": "2026-12-22",
+   "h": "e5eb2132e688",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SideM NEW STAGE EPISODE：05 Beit",
+   "v": "UCptKnLl5JSuD6LL_PWn89Rg:singles",
+   "y": 2020
+  },
   "MPREb_CVhrVoERqqJ": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "がむしゃらに行こう！ (有村麻央・紫雲清夏・篠澤広 ver.)",
-   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles"
+   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles",
+   "y": 2024
+  },
+  "MPREb_CVrEvy7YghE": {
+   "d": "2026-12-22",
+   "h": "e0a4d4289885",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER MILLION THE@TER WAVE 16 ≡君彩≡",
+   "v": "UCyMtS6c8lVP4eek242qQ4CA:singles",
+   "y": 2021
+  },
+  "MPREb_CaMqu2KHIIE": {
+   "d": "2026-12-22",
+   "h": "c0d6a8fabf9b",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER MILLION THE@TER GENERATION 09 4 Luxury",
+   "v": "UCWD7XQgCkJQhLiYkm6OX8oA:singles",
+   "y": 2018
   },
   "MPREb_CeB9DudnvEy": {
    "d": "2026-12-07",
@@ -1884,13 +2408,24 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "Over the prism",
-   "v": "UCUa1cpOMIjQ69vruBMvbuPA:albums"
+   "v": "UCUa1cpOMIjQ69vruBMvbuPA:albums",
+   "y": 2024
   },
   "MPREb_Cgs5ZttHMcV": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER SideM TRANSCENDENT T@LES 01",
-   "v": "UCoQqQiRLohaa2FEcC9c7ozg:singles"
+   "v": "UCoQqQiRLohaa2FEcC9c7ozg:singles",
+   "y": 2025
+  },
+  "MPREb_ChapJt7zZ4e": {
+   "d": "2026-12-22",
+   "h": "0390e0c3fec2",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SideM CIRCLE OF DELIGHT 04 もふもふえん",
+   "v": "UCVgv_xCcdm1s7mac4boigFA:singles",
+   "y": 2024
   },
   "MPREb_CoOMBf8NuCq": {
    "d": "2026-12-07",
@@ -1934,6 +2469,24 @@
    "t": "THE IDOLM@STER SideM GROWING SIGN@L 11 神速一魂",
    "v": "UCLsKNhPQy8mdnvLuQIv_qbw:singles"
   },
+  "MPREb_D0oD50Wricj": {
+   "d": "2026-12-22",
+   "h": "7912267be564",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER MILLION THE@TER GENERATION 02 フェアリースターズ",
+   "v": "UCEHv8amc_sfa1vy8bJzlrpA:singles",
+   "y": 2017
+  },
+  "MPREb_DAffr2cAp2r": {
+   "d": "2026-12-22",
+   "h": "f9b1057de1ad",
+   "r": "year",
+   "s": "stale",
+   "t": "かざぐるま ～Windy Road～",
+   "v": "UCTKxWvhpxHF7H1KZhgEFjiw:singles",
+   "y": 2024
+  },
   "MPREb_DI7Fx2YUOlX": {
    "d": "2026-12-07",
    "s": "baseline",
@@ -1944,7 +2497,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "つよつよ最強エクササイズ",
-   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles"
+   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles",
+   "y": 2025
   },
   "MPREb_DK75hmTvjdq": {
    "d": "2026-12-07",
@@ -1968,19 +2522,30 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER CINDERELLA GIRLS STARLIGHT MASTER HEART TICKER! 09 神様!絶対だよ",
-   "v": "search:STARLIGHT MASTER"
+   "v": "search:STARLIGHT MASTER",
+   "y": 2024
   },
   "MPREb_DmHJ834zLt5": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "群青イニシエーション",
-   "v": "UCIshq0MIWnXMJ6WJDvoOaNA:singles"
+   "v": "UCIshq0MIWnXMJ6WJDvoOaNA:singles",
+   "y": 2024
   },
   "MPREb_DnF3J48GUgb": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER CINDERELLA GIRLS LITTLE STARS! SERIES GAME VERSION SONG COLLECTIO",
    "v": "search:THE IDOLM@STER CINDERELLA GIRLS"
+  },
+  "MPREb_DqxGzfCcIFi": {
+   "d": "2026-12-22",
+   "h": "d457ca8dc2c0",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SHINY COLORS L@YERED WING 02",
+   "v": "UCfTXSToxt6NK3qfnrb1rD0w:singles",
+   "y": 2021
   },
   "MPREb_DsBYL6mJRit": {
    "d": "2026-12-07",
@@ -2016,7 +2581,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "オーバークロック! (クロス×オーバー! Another ver.)",
-   "v": "UC2s7ZMo1q58DrIEPXbGNxHA:singles"
+   "v": "UC2s7ZMo1q58DrIEPXbGNxHA:singles",
+   "y": 2026
   },
   "MPREb_E27Q1uaMn2v": {
    "d": "2026-12-07",
@@ -2040,7 +2606,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "EGO",
-   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles"
+   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles",
+   "y": 2025
   },
   "MPREb_E9A808OwQEc": {
    "d": "2026-12-07",
@@ -2052,7 +2619,17 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "雪解けに",
-   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles"
+   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles",
+   "y": 2025
+  },
+  "MPREb_EFCnf0yBPco": {
+   "d": "2026-12-22",
+   "h": "62877c5a4c62",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SHINY COLORS WING COLLECTION -A side-",
+   "v": "UCUa1cpOMIjQ69vruBMvbuPA:albums",
+   "y": 2023
   },
   "MPREb_EHB8khXFlED": {
    "d": "2026-12-07",
@@ -2071,6 +2648,15 @@
    "s": "baseline",
    "t": "THE IDOLM@STER SideM GROWING SIGN@L 13 S.E.M",
    "v": "UCXHCXOiLmbbon3OrLy7eWvg:singles"
+  },
+  "MPREb_EPxcH3GwIWt": {
+   "d": "2026-12-22",
+   "h": "e41670d76b12",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SHINY COLORS FR@GMENT WING 03 (2023 Ver.)",
+   "v": "UCuwUNPxhzcAfMJbH7pZAUnQ:singles",
+   "y": 2023
   },
   "MPREb_EdeUP5mrndx": {
    "d": "2026-12-07",
@@ -2098,9 +2684,11 @@
   },
   "MPREb_ElmHZQXBCW2": {
    "d": "2026-12-07",
+   "h": "82b0d1090553",
    "s": "baseline",
    "t": "THE IDOLM@STER CINDERELLA GIRLS STARLIGHT MASTER HEART TICKER! 02 Hardcore Toywo",
-   "v": "search:THE IDOLM@STER CINDERELLA GIRLS"
+   "v": "search:THE IDOLM@STER CINDERELLA GIRLS",
+   "y": 2024
   },
   "MPREb_EoERZuenqOB": {
    "d": "2026-12-07",
@@ -2114,11 +2702,30 @@
    "t": "THE IDOLM@STER CINDERELLA MASTER 029 小早川紗枝",
    "v": "search:CINDERELLA MASTER"
   },
+  "MPREb_F03teeN2aBw": {
+   "d": "2026-12-22",
+   "h": "14aec6f67392",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SideM F@NTASTIC COMBINATION～CONNECTIME!!!!～ -DIMENSION ARROW- C.F",
+   "v": "UCUPYZxMkzMdHY69QuoJjN1Q:singles",
+   "y": 2024
+  },
+  "MPREb_F7Zf1YPeZcw": {
+   "d": "2026-12-22",
+   "h": "792dc16d0526",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SideM CIRCLE OF DELIGHT 12 High×Joker",
+   "v": "UC5cVLttX6oxMYb5v4Pt4SwA:singles",
+   "y": 2024
+  },
   "MPREb_F8HHefWm7AK": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER MILLION MOVEMENT OF STARDOM ROAD 08 涙を知ること",
-   "v": "UCyGVVZLtX3Vpy79hoWamnfw:singles"
+   "v": "UCyGVVZLtX3Vpy79hoWamnfw:singles",
+   "y": 2025
   },
   "MPREb_F8Mz9D6wQSa": {
    "d": "2026-12-07",
@@ -2136,7 +2743,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "虹の王国の物語～エトワールを目指して～",
-   "v": "UCIshq0MIWnXMJ6WJDvoOaNA:singles"
+   "v": "UCIshq0MIWnXMJ6WJDvoOaNA:singles",
+   "y": 2025
   },
   "MPREb_FUPLKUStKbf": {
    "d": "2026-12-07",
@@ -2154,7 +2762,17 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER SHINY COLORS HOPEFUL FE@THERS -Stella-",
-   "v": "search:THE IDOLM@STER"
+   "v": "search:THE IDOLM@STER",
+   "y": 2026
+  },
+  "MPREb_FuXospZyIrU": {
+   "d": "2026-12-22",
+   "h": "ab6ea8264f4a",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SideM ANIMATION PROJECT 05 Over AGAIN",
+   "v": "UCTKxWvhpxHF7H1KZhgEFjiw:singles",
+   "y": 2018
   },
   "MPREb_FxJPMrR4v2w": {
    "d": "2026-12-07",
@@ -2172,7 +2790,26 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "CQ",
-   "v": "UCIshq0MIWnXMJ6WJDvoOaNA:singles"
+   "v": "UCIshq0MIWnXMJ6WJDvoOaNA:singles",
+   "y": 2025
+  },
+  "MPREb_G4dN8nxCp5d": {
+   "d": "2026-12-22",
+   "h": "3224235f3b77",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SideM CIRCLE OF DELIGHT 07 F-LAGS",
+   "v": "UC8yYzN_CcTja9XA7vePlVwA:singles",
+   "y": 2024
+  },
+  "MPREb_G4jQODm8PjJ": {
+   "d": "2026-12-22",
+   "h": "7a7a13d18726",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SideM WORLD TRE@SURE 13",
+   "v": "UCC-e3b0HAHTxQresLLXdi7w:singles",
+   "y": 2020
   },
   "MPREb_GEXFDs6pq2Q": {
    "d": "2026-12-07",
@@ -2202,13 +2839,23 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "White Night! White Wish!",
-   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles"
+   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles",
+   "y": 2024
   },
   "MPREb_GVm2feqlWZF": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER SideM 49 ELEMENTS -11 Legenders",
    "v": "search:THE IDOLM@STER"
+  },
+  "MPREb_GY1ZxUrlwrO": {
+   "d": "2026-12-22",
+   "h": "12a0a1c197dd",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER MILLION ANIMATION THE@TER MILLIONSTARS Team2nd 『海風とカスタネット』",
+   "v": "UC0XuZRVPJJZzR1PG9PRkjxg:singles",
+   "y": 2023
   },
   "MPREb_GbwV0tD83HZ": {
    "d": "2026-12-07",
@@ -2226,19 +2873,30 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER SHINY COLORS Song for Prism Ring Ring Ringの魔法 / 街角メランコリー",
-   "v": "UCVzDV_nAzcehOgtU4FnFMyQ:singles"
+   "v": "UCVzDV_nAzcehOgtU4FnFMyQ:singles",
+   "y": 2026
   },
   "MPREb_GhCNhVXKYlD": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "Nova Chro",
-   "v": "UCIshq0MIWnXMJ6WJDvoOaNA:singles"
+   "v": "UCIshq0MIWnXMJ6WJDvoOaNA:singles",
+   "y": 2026
   },
   "MPREb_GjjRYHAhfu3": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER CINDERELLA MASTER 055 早坂美玲",
    "v": "UC1CxKUwvzLlcHtwpibRyowA:singles"
+  },
+  "MPREb_GjwK0xf50Ya": {
+   "d": "2026-12-22",
+   "h": "0e2aa3042ff3",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SHINY COLORS \"CANVAS\" 05",
+   "v": "UC_9lRSEV-FmR2w67H7kURrA:singles",
+   "y": 2023
   },
   "MPREb_H18B0q5hhN4": {
    "d": "2026-12-07",
@@ -2250,7 +2908,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER SHINY COLORS ECHOES 03",
-   "v": "UCxiww0tSnRkdUWxTRn5QhQw:singles"
+   "v": "UCxiww0tSnRkdUWxTRn5QhQw:singles",
+   "y": 2024
   },
   "MPREb_HBSfm7oHipb": {
    "d": "2026-12-07",
@@ -2258,11 +2917,21 @@
    "t": "THE IDOLM@STER SideM NEW STAGE EPISODE：03 Jupiter",
    "v": "UCTKxWvhpxHF7H1KZhgEFjiw:singles"
   },
+  "MPREb_HCwMn2yOYlA": {
+   "d": "2026-12-22",
+   "h": "a2861ff1369a",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SideM ST@RTING LINE-14 F-LAGS",
+   "v": "UC8yYzN_CcTja9XA7vePlVwA:singles",
+   "y": 2016
+  },
   "MPREb_HJWBx7nFFBR": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER MILLION LIVE! ドレスコード：最上級",
-   "v": "UCQPlsLuX7p_DJ0-UtGdY78A:singles"
+   "v": "UCQPlsLuX7p_DJ0-UtGdY78A:singles",
+   "y": 2026
   },
   "MPREb_HJdqTodSlpg": {
    "d": "2026-12-07",
@@ -2275,6 +2944,24 @@
    "s": "baseline",
    "t": "超革命的恋する日常",
    "v": "UCk3yAgWyE-MCsHdiCyFSPsg:albums"
+  },
+  "MPREb_HRIDyhfYV4u": {
+   "d": "2026-12-22",
+   "h": "e233a32ddc5c",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER MILLION THE@TER SEASON LOVERS HEART",
+   "v": "UCkwSIP5YST4G9f_nUuQW7TQ:singles",
+   "y": 2022
+  },
+  "MPREb_HSadJSF062T": {
+   "d": "2026-12-22",
+   "h": "efb463fffe1c",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SHINY COLORS シャイニーPRオファー Vol.3",
+   "v": "UCyeXhfHaHR1lJA0by7tpGdQ:singles",
+   "y": 2024
   },
   "MPREb_HdalVD6fjb9": {
    "d": "2026-12-07",
@@ -2298,7 +2985,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "エキセントリック・ラブ",
-   "v": "UCIshq0MIWnXMJ6WJDvoOaNA:singles"
+   "v": "UCIshq0MIWnXMJ6WJDvoOaNA:singles",
+   "y": 2025
   },
   "MPREb_HkMNjutb2Ch": {
    "d": "2026-12-07",
@@ -2330,6 +3018,33 @@
    "t": "COLORS ON CANVAS!",
    "v": "UCzfhXwT6OpbyMkadgwHSEKA:singles"
   },
+  "MPREb_I9YgSLWqAgP": {
+   "d": "2026-12-22",
+   "h": "c3a76065403d",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SideM 2nd ANNIVERSARY 02",
+   "v": "UCptKnLl5JSuD6LL_PWn89Rg:singles",
+   "y": 2016
+  },
+  "MPREb_IAXxSifUPKT": {
+   "d": "2026-12-22",
+   "h": "97ba4bf3fc3f",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SHINY COLORS Song for Prism Happier / 枕木の歌 (イルミネーションスターズ盤)",
+   "v": "UCJ3NJqGQff4T7PJeIc1NhBw:singles",
+   "y": 2024
+  },
+  "MPREb_IBqclA2gDzX": {
+   "d": "2026-12-22",
+   "h": "ee059fc1d17e",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SideM ST@RTING LINE-10 Café Parade",
+   "v": "UCWznNgl7l9uIRKsa6odMGwA:singles",
+   "y": 2016
+  },
   "MPREb_ID0jXWzcPNX": {
    "d": "2026-12-07",
    "s": "baseline",
@@ -2342,11 +3057,29 @@
    "t": "THE IDOLM@STER MILLION LIVE! SPECIAL SOLO RECORDS 三浦あずさ",
    "v": "search:THE IDOLM@STER MILLION LIVE!"
   },
+  "MPREb_ILcWNovgRMO": {
+   "d": "2026-12-22",
+   "h": "fa988deed901",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SHINY COLORS FR@GMENT WING 06",
+   "v": "UC_9lRSEV-FmR2w67H7kURrA:singles",
+   "y": 2019
+  },
   "MPREb_INWmMOwH0EM": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER CINDERELLA MASTER 006 神崎蘭子",
    "v": "UCsngcKB8blZyI0AgdnWnaNw:singles"
+  },
+  "MPREb_IOY3Yw7t6cT": {
+   "d": "2026-12-22",
+   "h": "13511455a169",
+   "r": "year",
+   "s": "stale",
+   "t": "なんどでも笑おう (シャイニーカラーズ盤)",
+   "v": "UCUa1cpOMIjQ69vruBMvbuPA:singles",
+   "y": 2020
   },
   "MPREb_ISEt7Yk7UB1": {
    "d": "2026-12-07",
@@ -2382,7 +3115,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "あっちこっちプリンセス",
-   "v": "UCIshq0MIWnXMJ6WJDvoOaNA:singles"
+   "v": "UCIshq0MIWnXMJ6WJDvoOaNA:singles",
+   "y": 2025
   },
   "MPREb_IbTy14BYZrZ": {
    "d": "2026-12-07",
@@ -2395,6 +3129,15 @@
    "s": "baseline",
    "t": "THE IDOLM@STER SideM TRANSCENDENT T@LES 02",
    "v": "UCCCmHo9dxW8n4KDUanNbKrw:singles"
+  },
+  "MPREb_IfVwXURXPe8": {
+   "d": "2026-12-22",
+   "h": "02a9c8d0081e",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SHINY COLORS OFF VOCAL COLLECTION 02",
+   "v": "UCUa1cpOMIjQ69vruBMvbuPA:albums",
+   "y": 2022
   },
   "MPREb_Ij8laT6ZhTp": {
    "d": "2026-12-07",
@@ -2424,7 +3167,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "金の斧、銀の斧、エメラルドの斧",
-   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles"
+   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles",
+   "y": 2026
   },
   "MPREb_Itq82k6RMZa": {
    "d": "2026-12-07",
@@ -2432,29 +3176,78 @@
    "t": "なんどでも笑おう【SideM盤】",
    "v": "UCuKvZUTAqC2_I3j6BaZnxJA:singles"
   },
+  "MPREb_IweZSMU70Rs": {
+   "d": "2026-12-22",
+   "h": "398e16d7c405",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SideM ST@RTING LINE-13 もふもふえん",
+   "v": "UCVgv_xCcdm1s7mac4boigFA:singles",
+   "y": 2016
+  },
+  "MPREb_J7tZf02E5I3": {
+   "d": "2026-12-22",
+   "h": "97526705345e",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SHINY COLORS L@YERED WING 08",
+   "v": "UCJ3NJqGQff4T7PJeIc1NhBw:singles",
+   "y": 2021
+  },
   "MPREb_J8dQBLBAypW": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "ワタシカワイイアヒルノコ",
-   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles"
+   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles",
+   "y": 2026
   },
   "MPREb_JA2U8qDCUdt": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "Try it now",
-   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles"
+   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles",
+   "y": 2025
   },
   "MPREb_JAqpTphTx1Z": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "春と光",
-   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles"
+   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles",
+   "y": 2026
+  },
+  "MPREb_JB7VJWZwjxe": {
+   "d": "2026-12-22",
+   "h": "d960f72a238c",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SHINY COLORS PANOR@MA WING 02",
+   "v": "UCfTXSToxt6NK3qfnrb1rD0w:singles",
+   "y": 2022
+  },
+  "MPREb_JCZa1gGYFhP": {
+   "d": "2026-12-22",
+   "h": "ba381d085fb8",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SideM 5th ANNIVERSARY 03",
+   "v": "UCVgv_xCcdm1s7mac4boigFA:singles",
+   "y": 2020
   },
   "MPREb_JJQzl8FSzIc": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "ゼロトゥワン!! (GAME VERSION)",
-   "v": "UCXa0Oi-R2HvnDpVI2x3njkg:singles"
+   "v": "UCXa0Oi-R2HvnDpVI2x3njkg:singles",
+   "y": 2023
+  },
+  "MPREb_JNziCZpIkIj": {
+   "d": "2026-12-22",
+   "h": "b75d46a5dae8",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SHINY COLORS Synthe-Side 01",
+   "v": "UCuwUNPxhzcAfMJbH7pZAUnQ:albums",
+   "y": 2022
   },
   "MPREb_JTizabtazPp": {
    "d": "2026-12-07",
@@ -2462,17 +3255,29 @@
    "t": "Milky Mode",
    "v": "UCzoq4LY4NNQXi7x9WV_suaA:singles"
   },
+  "MPREb_JUabwj9xwyF": {
+   "d": "2026-12-22",
+   "h": "b8281d72717e",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SideM NEW STAGE EPISODE：07 Altessimo",
+   "v": "UCqud6gIHeV9veUfAkhOyvVw:singles",
+   "y": 2021
+  },
   "MPREb_JbVrai0MLJX": {
    "d": "2026-12-07",
+   "h": "b6dbd21fa759",
    "s": "baseline",
    "t": "THE IDOLM@STER SHINY COLORS Song for Prism 愛しき日々 / Fading Stars / Future Transit",
-   "v": "UCfTXSToxt6NK3qfnrb1rD0w:albums"
+   "v": "UCfTXSToxt6NK3qfnrb1rD0w:albums",
+   "y": 2025
   },
   "MPREb_JfGSK2G7WT4": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER SHINY COLORS \"円環 -Halo around-\" 01",
-   "v": "UCuwUNPxhzcAfMJbH7pZAUnQ:singles"
+   "v": "UCuwUNPxhzcAfMJbH7pZAUnQ:singles",
+   "y": 2025
   },
   "MPREb_JjmHXMsEkdV": {
    "d": "2026-12-07",
@@ -2486,11 +3291,21 @@
    "t": "THE IDOLM@STER SideM 49 ELEMENTS -15 彩",
    "v": "UCN4h8f1lmfaT2on91MNRMVQ:albums"
   },
+  "MPREb_JsTChs8oEzA": {
+   "d": "2026-12-22",
+   "h": "c290b468e8de",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SHINY COLORS FR@GMENT WING 01 (2023 Ver.)",
+   "v": "UCUa1cpOMIjQ69vruBMvbuPA:singles",
+   "y": 2023
+  },
   "MPREb_JuKqpoUkpqg": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "ミラクルナナウ(ﾟ∀ﾟ)！ (花海佑芽・秦谷美鈴・十王星南 ver.)",
-   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles"
+   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles",
+   "y": 2025
   },
   "MPREb_JuQVH7b3ciQ": {
    "d": "2026-12-07",
@@ -2508,7 +3323,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "歌声は君いろ",
-   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles"
+   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles",
+   "y": 2025
   },
   "MPREb_JvddZkfAeYM": {
    "d": "2026-12-07",
@@ -2516,29 +3332,42 @@
    "t": "書きかけのラブレター (GAME VERSION)",
    "v": "UCVeq0Ww-C7UD2uEgy849vWA:singles"
   },
+  "MPREb_Jw0nF3UuVU3": {
+   "d": "2026-12-22",
+   "h": "57330116d956",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SHINY COLORS \"CANVAS\" 02",
+   "v": "UCuwUNPxhzcAfMJbH7pZAUnQ:singles",
+   "y": 2023
+  },
   "MPREb_K0RU2JGj0tq": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "極光",
-   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles"
+   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles",
+   "y": 2025
   },
   "MPREb_K7cawybKn8S": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "クライアイ",
-   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles"
+   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles",
+   "y": 2026
   },
   "MPREb_KA5edFU1WBW": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "Breaker",
-   "v": "UCIshq0MIWnXMJ6WJDvoOaNA:singles"
+   "v": "UCIshq0MIWnXMJ6WJDvoOaNA:singles",
+   "y": 2025
   },
   "MPREb_KFjdRF4gcMM": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER SHINY COLORS COLORFUL FE@THERS -CoMETIK-",
-   "v": "UCWs1uJ1VrgZCtGIluVntUGw:singles"
+   "v": "UCWs1uJ1VrgZCtGIluVntUGw:singles",
+   "y": 2024
   },
   "MPREb_KIThNl28mJf": {
    "d": "2026-12-07",
@@ -2558,17 +3387,37 @@
    "t": "THE IDOLM@STER SHINY COLORS PANOR@MA WING 02",
    "v": "UCfTXSToxt6NK3qfnrb1rD0w:singles"
   },
+  "MPREb_KOIxlqx9gyY": {
+   "d": "2026-12-22",
+   "h": "a8dcae854882",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SideM ANIMATION PROJECT 01 Reason!!",
+   "v": "UCuKvZUTAqC2_I3j6BaZnxJA:singles",
+   "y": 2017
+  },
   "MPREb_KOQzP2efehF": {
    "d": "2026-12-07",
+   "h": "f9ea702cfff7",
    "s": "baseline",
    "t": "THE IDOLM@STER CINDERELLA GIRLS STARLIGHT MASTER SERIES GAME VERSION SONG COLLEC",
-   "v": "search:THE IDOLM@STER CINDERELLA GIRLS"
+   "v": "search:THE IDOLM@STER CINDERELLA GIRLS",
+   "y": 2023
   },
   "MPREb_KUtRtzOQUXA": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER SHINY COLORS PANOR@MA WING 03",
    "v": "UCuwUNPxhzcAfMJbH7pZAUnQ:singles"
+  },
+  "MPREb_KYBeiLd2jqi": {
+   "d": "2026-12-22",
+   "h": "90c3c1aeb22c",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SideM CIRCLE OF DELIGHT 10 W",
+   "v": "UCpEw8Vxb9q3wf6AflOE2znA:singles",
+   "y": 2024
   },
   "MPREb_KZFbtMAPkGR": {
    "d": "2026-12-07",
@@ -2580,7 +3429,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "Atmosphere",
-   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles"
+   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles",
+   "y": 2025
   },
   "MPREb_KjOgSCWEfIF": {
    "d": "2026-12-07",
@@ -2592,7 +3442,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER SHINY COLORS ECHOES 05",
-   "v": "UC_9lRSEV-FmR2w67H7kURrA:singles"
+   "v": "UC_9lRSEV-FmR2w67H7kURrA:singles",
+   "y": 2024
   },
   "MPREb_KkwDhtR7u55": {
    "d": "2026-12-07",
@@ -2610,7 +3461,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER CINDERELLA GIRLS STARLIGHT MASTER R/LOCK ON! SERIES GAME VERSION",
-   "v": "search:STARLIGHT MASTER"
+   "v": "search:STARLIGHT MASTER",
+   "y": 2022
   },
   "MPREb_Ky0Uul2dzG6": {
    "d": "2026-12-07",
@@ -2636,11 +3488,47 @@
    "t": "あじゅじゅと夜と音楽と",
    "v": "UCk3yAgWyE-MCsHdiCyFSPsg:albums"
   },
+  "MPREb_LHintLmxms3": {
+   "d": "2026-12-22",
+   "h": "0dbad783c201",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SideM 49 ELEMENTS -03 Beit",
+   "v": "UCptKnLl5JSuD6LL_PWn89Rg:albums",
+   "y": 2022
+  },
+  "MPREb_LIItFZfnxea": {
+   "d": "2026-12-22",
+   "h": "1c4751177675",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER LIVE THE@TER PERFORMANCE 01 Thank You!",
+   "v": "UCrzXJAeOKbtQXLmp2ZucxRQ:singles",
+   "y": 2013
+  },
   "MPREb_LXEuonZI3uw": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER SHINY COLORS \"CANVAS\" 01",
    "v": "UCfTXSToxt6NK3qfnrb1rD0w:singles"
+  },
+  "MPREb_LXN7R1rY3FT": {
+   "d": "2026-12-22",
+   "h": "9b1cc36094ad",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SHINY COLORS FR@GMENT WING 05",
+   "v": "UCzh_GOBDOuOUyOJYo7gUs8w:singles",
+   "y": 2019
+  },
+  "MPREb_LYgwlywBXzc": {
+   "d": "2026-12-22",
+   "h": "d697ab40ce9b",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SHINY COLORS シャイニーPRオファー Vol.2",
+   "v": "UC06So4NyDFwOxFAwYWCRa7w:singles",
+   "y": 2024
   },
   "MPREb_LZ6j56yFFTm": {
    "d": "2026-12-07",
@@ -2653,6 +3541,15 @@
    "s": "baseline",
    "t": "THE IDOLM@STER SideM 2nd ANNIVERSARY 01",
    "v": "UCo3aMZvZKGRh0WM-1nspObQ:singles"
+  },
+  "MPREb_LbDs9hl5L5v": {
+   "d": "2026-12-22",
+   "h": "48f31167c1b1",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER MILLION THE@TER GENERATION 08 EScape",
+   "v": "UCFZWL_q1Gk6Gf4L2Hn1-Mhg:singles",
+   "y": 2018
   },
   "MPREb_Lg3gazESokm": {
    "d": "2026-12-07",
@@ -2672,6 +3569,15 @@
    "t": "Darkness (GAME VERSION)",
    "v": "UCNK3VgMBbVnd0FjCHKtJMEQ:singles"
   },
+  "MPREb_LlkrBsc8SpH": {
+   "d": "2026-12-22",
+   "h": "573586773a4c",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SideM ST@RTING LINE-01 Jupiter",
+   "v": "UCTKxWvhpxHF7H1KZhgEFjiw:singles",
+   "y": 2015
+  },
   "MPREb_LlljHZOU7WN": {
    "d": "2026-12-07",
    "s": "baseline",
@@ -2688,7 +3594,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "修楽旅行 (有村麻央・葛城リーリヤ・花海佑芽・姫崎莉波 ver.)",
-   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles"
+   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles",
+   "y": 2026
   },
   "MPREb_LnaL2c5y6F4": {
    "d": "2026-12-07",
@@ -2700,7 +3607,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "Happy Surprise Trick!",
-   "v": "UCUa1cpOMIjQ69vruBMvbuPA:albums"
+   "v": "UCUa1cpOMIjQ69vruBMvbuPA:albums",
+   "y": 2024
   },
   "MPREb_LpYpR4uF9XF": {
    "d": "2026-12-07",
@@ -2714,11 +3622,31 @@
    "t": "THE IDOLM@STER MILLION THE@TER WAVE 09 Fleuranges",
    "v": "UCqFxl1xe_HjNsSsCSi3o_LQ:singles"
   },
+  "MPREb_LscGKa0pHcS": {
+   "d": "2026-12-22",
+   "h": "cfd054c79a1e",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SHINY COLORS GR@DATE WING 05",
+   "v": "UCzh_GOBDOuOUyOJYo7gUs8w:singles",
+   "y": 2020
+  },
+  "MPREb_Lv3zOPp8jcj": {
+   "d": "2026-12-22",
+   "h": "aab46864488a",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER MILLION ANIMATION THE@TER MILLIONSTARS Team7th 『トワラー』",
+   "v": "UCyp5HpHlysF9ZEZWnffxxxw:singles",
+   "y": 2023
+  },
   "MPREb_LxAlNPpoLCr": {
    "d": "2026-12-07",
+   "h": "d25e9266397c",
    "s": "baseline",
    "t": "THE IDOLM@STER SideM ～P@SSION CHALLENGE We are 315！～ MONTHLY THEME SONG 11 F-LAG",
-   "v": "UC8yYzN_CcTja9XA7vePlVwA:singles"
+   "v": "UC8yYzN_CcTja9XA7vePlVwA:singles",
+   "y": 2026
   },
   "MPREb_LyCsLicIGY4": {
    "d": "2026-12-07",
@@ -2764,9 +3692,11 @@
   },
   "MPREb_MKZ65S5HZuZ": {
    "d": "2026-12-07",
+   "h": "df921f21e519",
    "s": "baseline",
    "t": "THE IDOLM@STER SideM ～P@SSION CHALLENGE We are 315！～ MONTHLY THEME SONG 06 THE 虎",
-   "v": "UCdXGCZ3ykTjSyE0NF7iRmlA:singles"
+   "v": "UCdXGCZ3ykTjSyE0NF7iRmlA:singles",
+   "y": 2026
   },
   "MPREb_MOwZsL6eK1w": {
    "d": "2026-12-07",
@@ -2782,15 +3712,27 @@
   },
   "MPREb_MTcBN1HykrM": {
    "d": "2026-12-07",
+   "h": "25b987798fd2",
    "s": "baseline",
    "t": "THE IDOLM@STER SHINY COLORS Song for Prism Shower of light / 快盗Vを見逃すな【放課後クライマックス",
-   "v": "UCfTXSToxt6NK3qfnrb1rD0w:singles"
+   "v": "UCfTXSToxt6NK3qfnrb1rD0w:singles",
+   "y": 2025
+  },
+  "MPREb_MTnhrC5Xlae": {
+   "d": "2026-12-22",
+   "h": "1b92ac78a176",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER MILLION THE@TER GENERATION 10 閃光☆HANABI団",
+   "v": "UCbScn7S9smcbMxP5nGh1uRg:singles",
+   "y": 2018
   },
   "MPREb_Mfjpq8h5L61": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "Kira Kira",
-   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles"
+   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles",
+   "y": 2025
   },
   "MPREb_MjNApQY23mS": {
    "d": "2026-12-07",
@@ -2802,25 +3744,38 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "Stellar Stellar",
-   "v": "UClBCc_x6cHhTH1DJeezg3xA:singles"
+   "v": "UClBCc_x6cHhTH1DJeezg3xA:singles",
+   "y": 2024
   },
   "MPREb_MlIqLDiqqac": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER SideM 5th ANNIVERSARY UNIT COLLECTION -PRIDE STAR-",
-   "v": "search:THE IDOLM@STER SideM"
+   "v": "search:THE IDOLM@STER SideM",
+   "y": 2020
   },
   "MPREb_MqFzyJXEBca": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "思い出の花束、二度目の恋。",
-   "v": "UCIshq0MIWnXMJ6WJDvoOaNA:singles"
+   "v": "UCIshq0MIWnXMJ6WJDvoOaNA:singles",
+   "y": 2026
+  },
+  "MPREb_MsjVV8gFCdh": {
+   "d": "2026-12-22",
+   "h": "e6d98f234c04",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SideM ST@RTING LINE-07 彩",
+   "v": "UCN4h8f1lmfaT2on91MNRMVQ:singles",
+   "y": 2016
   },
   "MPREb_MtvBnSUrKPg": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "サンフェーデッド",
-   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles"
+   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles",
+   "y": 2025
   },
   "MPREb_Mufrh9x3FLj": {
    "d": "2026-12-07",
@@ -2850,7 +3805,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "ガラクタロード",
-   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles"
+   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles",
+   "y": 2026
   },
   "MPREb_N0Ea7Oq2WB3": {
    "d": "2026-12-07",
@@ -2863,6 +3819,24 @@
    "s": "baseline",
    "t": "THE IDOLM@STER CINDERELLA MASTER 045 五十嵐響子",
    "v": "UCBaYuAN09o5PKkWYjKqrgZA:singles"
+  },
+  "MPREb_NEA5oOHZ2zp": {
+   "d": "2026-12-22",
+   "h": "e62230eb045e",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SideM GROWING SIGN@L 14 DRAMATIC STARS",
+   "v": "UCo3aMZvZKGRh0WM-1nspObQ:singles",
+   "y": 2022
+  },
+  "MPREb_NFNn0PS0on0": {
+   "d": "2026-12-22",
+   "h": "05f42cf0c622",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SideM NEW STAGE EPISODE：06 神速一魂",
+   "v": "UCLsKNhPQy8mdnvLuQIv_qbw:singles",
+   "y": 2020
   },
   "MPREb_NH8FwynqRxQ": {
    "d": "2026-12-07",
@@ -2880,7 +3854,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER SHINY COLORS ECHOES 01",
-   "v": "UCfTXSToxt6NK3qfnrb1rD0w:singles"
+   "v": "UCfTXSToxt6NK3qfnrb1rD0w:singles",
+   "y": 2025
   },
   "MPREb_NOIlB8UOQfz": {
    "d": "2026-12-07",
@@ -2892,7 +3867,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER CINDERELLA GIRLS STARLIGHT MASTER CRYSTAL QUALIA 07 スターライトステージ",
-   "v": "search:THE IDOLM@STER CINDERELLA GIRLS"
+   "v": "search:THE IDOLM@STER CINDERELLA GIRLS",
+   "y": 2025
   },
   "MPREb_NPEqhv52mvs": {
    "d": "2026-12-07",
@@ -2910,7 +3886,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "アンバランス",
-   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles"
+   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles",
+   "y": 2026
   },
   "MPREb_NYyS0iWKYG9": {
    "d": "2026-12-07",
@@ -2928,7 +3905,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER CINDERELLA GIRLS STARLIGHT MASTER CRYSTAL QUALIA 08 禍魂朧夜",
-   "v": "search:THE IDOLM@STER CINDERELLA GIRLS"
+   "v": "search:THE IDOLM@STER CINDERELLA GIRLS",
+   "y": 2025
   },
   "MPREb_NpRWJkFvEtG": {
    "d": "2026-12-07",
@@ -2940,13 +3918,23 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "ヨルニテ",
-   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles"
+   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles",
+   "y": 2026
   },
   "MPREb_NvmWKtEkpRh": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "Reason!! (DRAMATIC STARS & S.E.M Ver.)",
    "v": "UCo3aMZvZKGRh0WM-1nspObQ:singles"
+  },
+  "MPREb_NxQw7aNB63S": {
+   "d": "2026-12-22",
+   "h": "1f1e8fcf34a9",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SideM F@NTASTIC COMBINATION～CONNECTIME!!!!～ -DIMENSION ARROW- Leg",
+   "v": "UCUPYZxMkzMdHY69QuoJjN1Q:singles",
+   "y": 2024
   },
   "MPREb_O4CqpceIjze": {
    "d": "2026-12-07",
@@ -2958,7 +3946,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER SHINY COLORS Song for Prism 時限式狂騒ワンダーランド / LINKs【アンティーカ盤】",
-   "v": "UCuwUNPxhzcAfMJbH7pZAUnQ:singles"
+   "v": "UCuwUNPxhzcAfMJbH7pZAUnQ:singles",
+   "y": 2024
   },
   "MPREb_O7aPQLt4nH1": {
    "d": "2026-12-07",
@@ -2984,11 +3973,21 @@
    "t": "THE IDOLM@STER SHINY COLORS BRILLI@NT WING 05 アルストロメリア",
    "v": "UCzh_GOBDOuOUyOJYo7gUs8w:singles"
   },
+  "MPREb_OJZdqn4nyir": {
+   "d": "2026-12-22",
+   "h": "f6b705227f5c",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SideM ANIMATION PROJECT 07 ARRIVE TO STAR",
+   "v": "UCo3aMZvZKGRh0WM-1nspObQ:singles",
+   "y": 2018
+  },
   "MPREb_OK4QTHQCtKV": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "仮装狂騒曲",
-   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles"
+   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles",
+   "y": 2024
   },
   "MPREb_OO4go1jx2iu": {
    "d": "2026-12-07",
@@ -3008,23 +4007,45 @@
    "t": "THE IDOLM@STER LIVE THE@TER COLLECTION Vol.1 -765PRO ALLSTARS-",
    "v": "UCEelc6XW8CJsSyS4yVBYruw:albums"
   },
+  "MPREb_OriKeoeEVp6": {
+   "d": "2026-12-22",
+   "h": "e0e5e287cbf6",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SideM GROWING SIGN@L 07 もふもふえん",
+   "v": "UCVgv_xCcdm1s7mac4boigFA:singles",
+   "y": 2022
+  },
   "MPREb_Oss6YFRUkEz": {
    "d": "2026-12-07",
+   "h": "530d8ac7c244",
    "s": "baseline",
    "t": "THE IDOLM@STER SHINY COLORS Song for Prism Real Mind Shakes / THE LAST PRIDE【ストレ",
-   "v": "UCuwUNPxhzcAfMJbH7pZAUnQ:singles"
+   "v": "UCuwUNPxhzcAfMJbH7pZAUnQ:singles",
+   "y": 2025
+  },
+  "MPREb_Ot3E5z6CoEi": {
+   "d": "2026-12-22",
+   "h": "6611c309903d",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SHINY COLORS \"CANVAS\" 07",
+   "v": "UCJ3NJqGQff4T7PJeIc1NhBw:singles",
+   "y": 2023
   },
   "MPREb_OusGLrjhN9I": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "Unhappy Light",
-   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles"
+   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles",
+   "y": 2025
   },
   "MPREb_Ox4saXXtJSD": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "Be proud",
-   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles"
+   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles",
+   "y": 2026
   },
   "MPREb_P2PfLyVbafv": {
    "d": "2026-12-07",
@@ -3032,11 +4053,21 @@
    "t": "THE IDOLM@STER CINDERELLA MASTER 035 市原仁奈",
    "v": "search:CINDERELLA MASTER"
   },
+  "MPREb_P3QAbHj4RsJ": {
+   "d": "2026-12-22",
+   "h": "fb5c01e6f9bc",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SideM ST@RTING LINE-11 Altessimo",
+   "v": "UCqud6gIHeV9veUfAkhOyvVw:singles",
+   "y": 2016
+  },
   "MPREb_PHCGkgXJd97": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER CINDERELLA GIRLS STARLIGHT MASTER 21〜30 GAME VERSION",
-   "v": "search:THE IDOLM@STER CINDERELLA GIRLS"
+   "v": "search:THE IDOLM@STER CINDERELLA GIRLS",
+   "y": 2022
   },
   "MPREb_PHyqNGNN5xl": {
    "d": "2026-12-07",
@@ -3054,7 +4085,17 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "DYE BAD DAY",
-   "v": "UCIshq0MIWnXMJ6WJDvoOaNA:singles"
+   "v": "UCIshq0MIWnXMJ6WJDvoOaNA:singles",
+   "y": 2025
+  },
+  "MPREb_PTF8XYLWHer": {
+   "d": "2026-12-22",
+   "h": "7345fefb3a99",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SHINY COLORS ECHOES 02",
+   "v": "UCuwUNPxhzcAfMJbH7pZAUnQ:singles",
+   "y": 2024
   },
   "MPREb_PVkKidUoozK": {
    "d": "2026-12-07",
@@ -3062,11 +4103,21 @@
    "t": "THE IDOLM@STER CINDERELLA MASTER 034 速水奏",
    "v": "UC7-bilFzkfTNrCFWMIB5YDg:singles"
   },
+  "MPREb_PYEbQzpL6rL": {
+   "d": "2026-12-22",
+   "h": "b2a1e68d7647",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SideM CIRCLE OF DELIGHT 05 Beit",
+   "v": "UCptKnLl5JSuD6LL_PWn89Rg:singles",
+   "y": 2024
+  },
   "MPREb_PcwfTD6JQ7J": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "はらぺこ泣き虫",
-   "v": "UCIshq0MIWnXMJ6WJDvoOaNA:singles"
+   "v": "UCIshq0MIWnXMJ6WJDvoOaNA:singles",
+   "y": 2026
   },
   "MPREb_Pf1hOIPXiWl": {
    "d": "2026-12-07",
@@ -3074,11 +4125,21 @@
    "t": "愛なんですよ",
    "v": "UCR4Jnj0haiZVrYdlNw0tctg:singles"
   },
+  "MPREb_Phh7aC7ZELU": {
+   "d": "2026-12-22",
+   "h": "773ab132e72f",
+   "r": "year",
+   "s": "stale",
+   "t": "ツバサグラビティ",
+   "v": "UCUa1cpOMIjQ69vruBMvbuPA:singles",
+   "y": 2024
+  },
   "MPREb_PqMDE84PWbA": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "重なる夜空の痕跡に",
-   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles"
+   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles",
+   "y": 2026
   },
   "MPREb_PtqwlH5bKZ9": {
    "d": "2026-12-07",
@@ -3102,7 +4163,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "WANNABE EP COLLECTION 3",
-   "v": "UCIshq0MIWnXMJ6WJDvoOaNA:singles"
+   "v": "UCIshq0MIWnXMJ6WJDvoOaNA:singles",
+   "y": 2024
   },
   "MPREb_Q4sN64KcS8s": {
    "d": "2026-12-07",
@@ -3120,7 +4182,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "Wildest Flower",
-   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles"
+   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles",
+   "y": 2026
   },
   "MPREb_Q7vS3ebokXC": {
    "d": "2026-12-07",
@@ -3144,7 +4207,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "Haven (1 Hour Spa & Relaxation Music)",
-   "v": "UChXktunyjunPOCiF7YUH3Tg:albums"
+   "v": "UChXktunyjunPOCiF7YUH3Tg:albums",
+   "y": 2026
   },
   "MPREb_QOPCaWHJpBG": {
    "d": "2026-12-07",
@@ -3156,7 +4220,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER CINDERELLA GIRLS STARLIGHT MASTER HEART TICKER! 06 Come to you",
-   "v": "search:THE IDOLM@STER CINDERELLA GIRLS"
+   "v": "search:THE IDOLM@STER CINDERELLA GIRLS",
+   "y": 2024
   },
   "MPREb_QYnDwgtKBfQ": {
    "d": "2026-12-07",
@@ -3168,7 +4233,17 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER SideM 10th ANNIVERSARY P@SSION 17 SUPREME STARS !!!",
-   "v": "UCSIAkx-abpo8LnwJN70uLgQ:singles"
+   "v": "UCSIAkx-abpo8LnwJN70uLgQ:singles",
+   "y": 2025
+  },
+  "MPREb_Qf1hlLNRdUX": {
+   "d": "2026-12-22",
+   "h": "66d540f14df7",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SHINY COLORS FR@GMENT WING 02",
+   "v": "UCfTXSToxt6NK3qfnrb1rD0w:singles",
+   "y": 2019
   },
   "MPREb_QlU6clVkIUZ": {
    "d": "2026-12-07",
@@ -3180,7 +4255,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "36℃ U･B･U",
-   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles"
+   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles",
+   "y": 2025
   },
   "MPREb_QooHUzbPD9S": {
    "d": "2026-12-07",
@@ -3214,21 +4290,26 @@
   },
   "MPREb_QyywYy6I8fT": {
    "d": "2026-12-07",
+   "h": "90fbaa5e71c9",
    "s": "baseline",
    "t": "THE IDOLM@STER CINDERELLA GIRLS STARLIGHT MASTER CRYSTAL QUALIA 11 がおちゅー♪さふぁりぱーく",
-   "v": "search:STARLIGHT MASTER"
+   "v": "search:STARLIGHT MASTER",
+   "y": 2025
   },
   "MPREb_R8Y9UJuchen": {
    "d": "2026-12-07",
+   "h": "5e5385fb294e",
    "s": "baseline",
    "t": "THE IDOLM@STER CINDERELLA GIRLS STARLIGHT MASTER SERIES GAME VERSION SONG COLLEC",
-   "v": "search:THE IDOLM@STER CINDERELLA GIRLS"
+   "v": "search:THE IDOLM@STER CINDERELLA GIRLS",
+   "y": 2023
   },
   "MPREb_RA2UiF1mGqq": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER SideM 10th ANNIVERSARY P@SSION 14 F-LAGS",
-   "v": "search:THE IDOLM@STER"
+   "v": "search:THE IDOLM@STER",
+   "y": 2025
   },
   "MPREb_RBSY6wF0llG": {
    "d": "2026-12-07",
@@ -3246,7 +4327,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER SideM 10th ANNIVERSARY P@SSION 08 High×Joker",
-   "v": "search:THE IDOLM@STER SideM"
+   "v": "search:THE IDOLM@STER SideM",
+   "y": 2025
   },
   "MPREb_REDOhbvLCKT": {
    "d": "2026-12-07",
@@ -3266,35 +4348,57 @@
    "t": "THE IDOLM@STER MILLION LIVE! M@STER SPARKLE 06",
    "v": "search:THE IDOLM@STER MILLION LIVE!"
   },
+  "MPREb_RHJpWR3IyU8": {
+   "d": "2026-12-22",
+   "h": "03e128a0f222",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SHINY COLORS Shiny Stories",
+   "v": "UCUa1cpOMIjQ69vruBMvbuPA:singles",
+   "y": 2023
+  },
   "MPREb_RI1Oangzsxo": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "ツキノカメ",
-   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles"
+   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles",
+   "y": 2025
   },
   "MPREb_RMFfAn5HLcZ": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER CINDERELLA GIRLS STARLIGHT MASTER COLLABORATION! ジュビリー",
-   "v": "search:THE IDOLM@STER CINDERELLA GIRLS"
+   "v": "search:THE IDOLM@STER CINDERELLA GIRLS",
+   "y": 2024
   },
   "MPREb_ROHQLvVgqxq": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "Roar",
-   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles"
+   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles",
+   "y": 2026
   },
   "MPREb_RQDQBSCNdV7": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "みちなるひろがる",
-   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles"
+   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles",
+   "y": 2026
   },
   "MPREb_RUnRxTJaq0f": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER LIVE THE@TER HARMONY 09",
    "v": "UCEaP-T0O6NDEZU5nLC-GTbQ:albums"
+  },
+  "MPREb_ReK5jmj3XB0": {
+   "d": "2026-12-22",
+   "h": "dba495ebf847",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER MILLION THE@TER WAVE 08 miraclesonic★expassion",
+   "v": "UC6w-p6roLgCAxR0Sro_Xb0g:singles",
+   "y": 2020
   },
   "MPREb_RoTst86DBfE": {
    "d": "2026-12-07",
@@ -3316,9 +4420,11 @@
   },
   "MPREb_RwzOuNL2Joy": {
    "d": "2026-12-07",
+   "h": "626f6580d21d",
    "s": "baseline",
    "t": "THE IDOLM@STER SideM ～P@SSION CHALLENGE We are 315！～ MONTHLY THEME SONG 12 Café ",
-   "v": "UCWznNgl7l9uIRKsa6odMGwA:singles"
+   "v": "UCWznNgl7l9uIRKsa6odMGwA:singles",
+   "y": 2026
   },
   "MPREb_RzbJJ9aFdBU": {
    "d": "2026-12-07",
@@ -3330,7 +4436,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER SHINY COLORS ECHOES 09",
-   "v": "search:THE IDOLM@STER SHINY COLORS"
+   "v": "search:THE IDOLM@STER SHINY COLORS",
+   "y": 2025
   },
   "MPREb_S2kjrPhWifo": {
    "d": "2026-12-07",
@@ -3348,13 +4455,42 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "Agitato",
-   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles"
+   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles",
+   "y": 2026
+  },
+  "MPREb_SD1N2lAVKkk": {
+   "d": "2026-12-22",
+   "h": "0a921ee788f6",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SHINY COLORS GR@DATE WING 02",
+   "v": "UCfTXSToxt6NK3qfnrb1rD0w:singles",
+   "y": 2020
+  },
+  "MPREb_SESapwOZzYB": {
+   "d": "2026-12-22",
+   "h": "4a1cb20d0c40",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SideM 2nd ANNIVERSARY 01",
+   "v": "UC5cVLttX6oxMYb5v4Pt4SwA:singles",
+   "y": 2016
+  },
+  "MPREb_SLPgoLoRglF": {
+   "d": "2026-12-22",
+   "h": "c2f9e4737f05",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SHINY COLORS Song for Prism 裸足じゃイラレナイ / 明日もBeautiful Day (放課後クライマ",
+   "v": "UCxiww0tSnRkdUWxTRn5QhQw:singles",
+   "y": 2024
   },
   "MPREb_SXqMfeullMb": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "Enjoy&Feel",
-   "v": "UCwI-13gihpYaD7_18OPkOKQ:singles"
+   "v": "UCwI-13gihpYaD7_18OPkOKQ:singles",
+   "y": 2025
   },
   "MPREb_SYWAUMCVCN9": {
    "d": "2026-12-07",
@@ -3372,13 +4508,32 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "アイ NEED YOU（FOR WONDERFUL STORY）",
-   "v": "UC8WHCuawabExxRGSBR6xusA:singles"
+   "v": "UC8WHCuawabExxRGSBR6xusA:singles",
+   "y": 2024
   },
   "MPREb_SjjZOhsk9gq": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER CINDERELLA GIRLS U149 ANIMATION MASTER 01 Shine In The Sky☆",
    "v": "search:THE IDOLM@STER CINDERELLA GIRLS"
+  },
+  "MPREb_SkUuU5iYyqc": {
+   "d": "2026-12-22",
+   "h": "fcb8d05a62c7",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SideM ST@RTING LINE-15 Legenders",
+   "v": "UChe_taXxF7tPtOLpAexXwvA:singles",
+   "y": 2016
+  },
+  "MPREb_SqNdhBZQzp1": {
+   "d": "2026-12-22",
+   "h": "245299dd2518",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SideM F@NTASTIC COMBINATION～CONNECTIME!!!!～ -共鳴和音- Altessimo",
+   "v": "UCqud6gIHeV9veUfAkhOyvVw:singles",
+   "y": 2024
   },
   "MPREb_Su9a729lkup": {
    "d": "2026-12-07",
@@ -3390,7 +4545,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "まだ見ぬ明日",
-   "v": "UCIshq0MIWnXMJ6WJDvoOaNA:singles"
+   "v": "UCIshq0MIWnXMJ6WJDvoOaNA:singles",
+   "y": 2025
   },
   "MPREb_Suie2xlpQWk": {
    "d": "2026-12-07",
@@ -3408,31 +4564,54 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER CINDERELLA GIRLS STARLIGHT MASTER CRYSTAL QUALIA 10 オトメゴコロ更新中",
-   "v": "UCaXbR--KM6V95IuLaDNzGmQ:singles"
+   "v": "UCaXbR--KM6V95IuLaDNzGmQ:singles",
+   "y": 2025
   },
   "MPREb_SxLCW3tVnyd": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "公転周期",
-   "v": "UCIshq0MIWnXMJ6WJDvoOaNA:singles"
+   "v": "UCIshq0MIWnXMJ6WJDvoOaNA:singles",
+   "y": 2024
   },
   "MPREb_Szp052G9iPA": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "メタモルフォーゼ",
-   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles"
+   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles",
+   "y": 2026
   },
   "MPREb_T3o5L9NSuAq": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "Hold On",
-   "v": "UChXktunyjunPOCiF7YUH3Tg:singles"
+   "v": "UChXktunyjunPOCiF7YUH3Tg:singles",
+   "y": 2026
+  },
+  "MPREb_T6ULTJJYVk0": {
+   "d": "2026-12-22",
+   "h": "1c1df49ddcc3",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SideM 5th ANNIVERSARY 06",
+   "v": "UCptKnLl5JSuD6LL_PWn89Rg:singles",
+   "y": 2020
+  },
+  "MPREb_T7jPXHFCxTh": {
+   "d": "2026-12-22",
+   "h": "551e9cb19896",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SHINY COLORS L@YERED WING 04",
+   "v": "UCxiww0tSnRkdUWxTRn5QhQw:singles",
+   "y": 2021
   },
   "MPREb_T9KiF3xtmuk": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER SHINY COLORS Song for Prism Heads or Tails？ / グッバイ【ノクチル盤】",
-   "v": "UCWs1uJ1VrgZCtGIluVntUGw:singles"
+   "v": "UCWs1uJ1VrgZCtGIluVntUGw:singles",
+   "y": 2024
   },
   "MPREb_T9QwsRaL9ek": {
    "d": "2026-12-07",
@@ -3442,9 +4621,20 @@
   },
   "MPREb_TF9eBROoC9M": {
    "d": "2026-12-07",
+   "h": "b864f4ffbe97",
    "s": "baseline",
    "t": "THE IDOLM@STER CINDERELLA GIRLS STARLIGHT MASTER HEART TICKER! 11 バラカストーリア 〜月と太陽",
-   "v": "search:THE IDOLM@STER CINDERELLA GIRLS"
+   "v": "search:THE IDOLM@STER CINDERELLA GIRLS",
+   "y": 2024
+  },
+  "MPREb_TFaAmxHopqL": {
+   "d": "2026-12-22",
+   "h": "48ae7771729e",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER MILLION ANIMATION THE@TER START THE DREAM",
+   "v": "UCrzXJAeOKbtQXLmp2ZucxRQ:albums",
+   "y": 2024
   },
   "MPREb_TGSyeGAPlmr": {
    "d": "2026-12-07",
@@ -3462,7 +4652,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER SideM F@NTASTIC COMBINATION～PINATATIME!!～ Café Parade",
-   "v": "UCWznNgl7l9uIRKsa6odMGwA:singles"
+   "v": "UCWznNgl7l9uIRKsa6odMGwA:singles",
+   "y": 2025
   },
   "MPREb_TMHYskGBA5J": {
    "d": "2026-12-07",
@@ -3486,13 +4677,23 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER SideM F@NTASTIC COMBINATION～AtoZto!!～ F-LAGS",
-   "v": "UC8yYzN_CcTja9XA7vePlVwA:singles"
+   "v": "UC8yYzN_CcTja9XA7vePlVwA:singles",
+   "y": 2025
   },
   "MPREb_TdfyJXdsQda": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER CINDERELLA GIRLS STARLIGHT MASTER PLATINUM NUMBER 04 Majoram Ther",
    "v": "search:THE IDOLM@STER CINDERELLA GIRLS"
+  },
+  "MPREb_TecmrXXWkPv": {
+   "d": "2026-12-22",
+   "h": "02639d85bf39",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SideM CIRCLE OF DELIGHT 11 彩",
+   "v": "UCN4h8f1lmfaT2on91MNRMVQ:singles",
+   "y": 2024
   },
   "MPREb_TgBkNsLqb8n": {
    "d": "2026-12-07",
@@ -3510,7 +4711,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "ナイワ",
-   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles"
+   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles",
+   "y": 2025
   },
   "MPREb_TmRYvr3c9bM": {
    "d": "2026-12-07",
@@ -3528,7 +4730,17 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "クリスタライン",
-   "v": "UCIshq0MIWnXMJ6WJDvoOaNA:singles"
+   "v": "UCIshq0MIWnXMJ6WJDvoOaNA:singles",
+   "y": 2025
+  },
+  "MPREb_Tp1YejzwMIw": {
+   "d": "2026-12-22",
+   "h": "dd11810fef53",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER MILLION THE@TER GENERATION 03 エンジェルスターズ",
+   "v": "UCFA4XGRclVfk4ImgKaOGMDA:singles",
+   "y": 2017
   },
   "MPREb_TpgemFiyEIH": {
    "d": "2026-12-07",
@@ -3540,7 +4752,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "わかし・さわがし・スカパンク",
-   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles"
+   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles",
+   "y": 2026
   },
   "MPREb_TxKIQvQdCBv": {
    "d": "2026-12-07",
@@ -3554,11 +4767,29 @@
    "t": "THE IDOLM@STER CINDERELLA MASTER 005 城ヶ崎莉嘉",
    "v": "UChxql3ohOg4GsiXIadftASw:singles"
   },
+  "MPREb_TyY22ywtHkV": {
+   "d": "2026-12-22",
+   "h": "23ea0b9c29a5",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER CINDERELLA GIRLS STARLIGHT MASTER PLATINUM NUMBER 03 ダンシング・デッド",
+   "v": "search:STARLIGHT MASTER",
+   "y": 2023
+  },
   "MPREb_U38ZCudXSbs": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER CINDERELLA MASTER 051 村上巴",
    "v": "search:CINDERELLA MASTER"
+  },
+  "MPREb_U4oxs4e3z4k": {
+   "d": "2026-12-22",
+   "h": "73878266926f",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SideM NEW STAGE EPISODE：04 Café Parade",
+   "v": "UCWznNgl7l9uIRKsa6odMGwA:singles",
+   "y": 2020
   },
   "MPREb_U5HNLV2Dxkg": {
    "d": "2026-12-07",
@@ -3571,6 +4802,15 @@
    "s": "baseline",
    "t": "THE IDOLM@STER MILLION MOVEMENT OF ASTROLOGIA 03 Stellar Light",
    "v": "UCE1HNNokFHtJmHpE_v9cPmQ:singles"
+  },
+  "MPREb_U9IfLlQmsOS": {
+   "d": "2026-12-22",
+   "h": "babc74500926",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER MILLION THE@TER WAVE 13 TIntMe!",
+   "v": "UCSwWaekT8gg1f75NphvQ4eQ:singles",
+   "y": 2021
   },
   "MPREb_UGIlnRUY4xF": {
    "d": "2026-12-07",
@@ -3596,6 +4836,15 @@
    "t": "THE IDOLM@STER MILLION LIVE! SPECIAL SOLO RECORDS 横山奈緒",
    "v": "search:THE IDOLM@STER MILLION LIVE!"
   },
+  "MPREb_USuHabTZZEh": {
+   "d": "2026-12-22",
+   "h": "04a58cf52155",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SideM 3rd ANNIVERSARY 01",
+   "v": "UChe_taXxF7tPtOLpAexXwvA:singles",
+   "y": 2018
+  },
   "MPREb_UY1lqVD5YN0": {
    "d": "2026-12-07",
    "s": "baseline",
@@ -3608,11 +4857,30 @@
    "t": "THE IDOLM@STER SideM WORLD TRE@SURE 05",
    "v": "UCrys2sqvvYwVMdAIsezkd9g:singles"
   },
+  "MPREb_Uaq1ubtpBD0": {
+   "d": "2026-12-22",
+   "h": "7c88f1993b97",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SideM GROWING SIGN@L 10 F-LAGS",
+   "v": "UC8yYzN_CcTja9XA7vePlVwA:singles",
+   "y": 2022
+  },
+  "MPREb_UfEn8S5jfWK": {
+   "d": "2026-12-22",
+   "h": "558b8b726170",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER MILLION ANIMATION THE@TER MILLIONSTARS Team8th 『REFRAIN REL@TION』",
+   "v": "UCF93WNCPa7UPx0NviOgK3HQ:singles",
+   "y": 2023
+  },
   "MPREb_UiVFHO6wSP1": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER CINDERELLA GIRLS STARLIGHT MASTER HEART TICKER! 07 ワタシ御伽ばなシ",
-   "v": "search:THE IDOLM@STER CINDERELLA GIRLS"
+   "v": "search:THE IDOLM@STER CINDERELLA GIRLS",
+   "y": 2024
   },
   "MPREb_UnKYN6JDmW0": {
    "d": "2026-12-07",
@@ -3631,6 +4899,33 @@
    "s": "baseline",
    "t": "THE IDOLM@STER SideM 10th ANNIVERSARY P@SSION 07 彩",
    "v": "search:THE IDOLM@STER"
+  },
+  "MPREb_UxQrPCZuOpZ": {
+   "d": "2026-12-22",
+   "h": "b77f43c6c3ae",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SideM ST@RTING LINE-03 Beit",
+   "v": "UCptKnLl5JSuD6LL_PWn89Rg:singles",
+   "y": 2015
+  },
+  "MPREb_V5436qnF3p4": {
+   "d": "2026-12-22",
+   "h": "72977e023f9c",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER MILLION ANIMATION THE@TER MILLIONSTARS Team4th 『catch my feeling』",
+   "v": "UCKXpGawnvcE_WiiKPqLsmhA:singles",
+   "y": 2023
+  },
+  "MPREb_V5lougqnqIh": {
+   "d": "2026-12-22",
+   "h": "3e7f4e522a3b",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SideM GROWING SIGN@L 05 Legenders",
+   "v": "UChe_taXxF7tPtOLpAexXwvA:singles",
+   "y": 2022
   },
   "MPREb_VC4H5GNxI40": {
    "d": "2026-12-07",
@@ -3656,6 +4951,15 @@
    "t": "さいきっく☆うぉんちゅー！ (GAME VERSION)",
    "v": "UCPVOrgNWSu8XvGlc5DGIQ2Q:singles"
   },
+  "MPREb_VOQkos1UNe3": {
+   "d": "2026-12-22",
+   "h": "8ca71fd1ecb7",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER 765 MILLION ALLSTARS BEST",
+   "v": "UCQPlsLuX7p_DJ0-UtGdY78A:albums",
+   "y": 2023
+  },
   "MPREb_VQKIYcGi0xp": {
    "d": "2026-12-07",
    "s": "baseline",
@@ -3672,7 +4976,17 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER CINDERELLA GIRLS STARLIGHT MASTER HEART TICKER! 08 スバル",
-   "v": "search:STARLIGHT MASTER"
+   "v": "search:STARLIGHT MASTER",
+   "y": 2024
+  },
+  "MPREb_VZyFh5gIAnT": {
+   "d": "2026-12-22",
+   "h": "444d245f17ea",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER MILLION THE@TER WAVE 10 Glow Map",
+   "v": "UCQPlsLuX7p_DJ0-UtGdY78A:singles",
+   "y": 2020
   },
   "MPREb_VbitHLYEWUV": {
    "d": "2026-12-07",
@@ -3684,13 +4998,24 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "自己肯定感爆上げ↑↑しゅきしゅきソング",
-   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles"
+   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles",
+   "y": 2025
+  },
+  "MPREb_Vn0O3k61UTT": {
+   "d": "2026-12-22",
+   "h": "279507fdaf54",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SHINY COLORS Synthe-Side 02",
+   "v": "UCxiww0tSnRkdUWxTRn5QhQw:albums",
+   "y": 2022
   },
   "MPREb_Vo8HVjCrkJG": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "Top Secret",
-   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles"
+   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles",
+   "y": 2025
   },
   "MPREb_Vt13B2SDGft": {
    "d": "2026-12-07",
@@ -3702,7 +5027,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "NEXT STAGE！ (M@STER EXPO LIVE SHOWCASE Side P@SSION!!! Ver.)",
-   "v": "UCuKvZUTAqC2_I3j6BaZnxJA:singles"
+   "v": "UCuKvZUTAqC2_I3j6BaZnxJA:singles",
+   "y": 2024
   },
   "MPREb_W2O9RbBe6EG": {
    "d": "2026-12-07",
@@ -3716,17 +5042,36 @@
    "t": "THE IDOLM@STER LIVE THE@TER HARMONY 01",
    "v": "UCdVokzv6_Bo59dkKRj1TzHQ:albums"
   },
+  "MPREb_W3T42Eb0Tvw": {
+   "d": "2026-12-22",
+   "h": "f4e0187f6979",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER LIVE THE@TER DREAMERS 01 Dreaming!",
+   "v": "UCJHRfk9Zm3oIyv6L_UgeTMg:singles",
+   "y": 2015
+  },
   "MPREb_W7tSZvewjzi": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "OVERLAY OF HOPES",
-   "v": "UCUa1cpOMIjQ69vruBMvbuPA:singles"
+   "v": "UCUa1cpOMIjQ69vruBMvbuPA:singles",
+   "y": 2026
   },
   "MPREb_W8p10aS72JB": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "わたしは花、あなたは太陽",
    "v": "UCZR6zHm2cUj6mw7FUuTB3DA:singles"
+  },
+  "MPREb_WBHdcJCLldW": {
+   "d": "2026-12-22",
+   "h": "914c2db27efe",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SHINY COLORS GR@DATE WING 07",
+   "v": "UCJJboB0JiA0j59bgS9IVlOQ:singles",
+   "y": 2020
   },
   "MPREb_WBOvFLlUQyR": {
    "d": "2026-12-07",
@@ -3738,13 +5083,15 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "Our Chant",
-   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles"
+   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles",
+   "y": 2025
   },
   "MPREb_WHGtQtIickJ": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER MILLION MOVEMENT OF STARDOM ROAD 05 未完成のポラリス",
-   "v": "UCA5EfdXcpoE48LfdfmWGPpA:singles"
+   "v": "UCA5EfdXcpoE48LfdfmWGPpA:singles",
+   "y": 2024
   },
   "MPREb_WKbDWZoWqe0": {
    "d": "2026-12-07",
@@ -3752,11 +5099,29 @@
    "t": "Enishi (GAME VERSION)",
    "v": "UCww2Y5Mp0aVdGiWbzUAR2Iw:singles"
   },
+  "MPREb_WLk6WT0rotZ": {
+   "d": "2026-12-22",
+   "h": "d668042a66d8",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SideM WORLD TRE@SURE 08",
+   "v": "UCndxpN_iE9rrLEo-XY11MZA:singles",
+   "y": 2019
+  },
   "MPREb_WNlav75d6HB": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "ひととせ結び",
    "v": "UC1upimOeL17YqrUT9Is-qdg:singles"
+  },
+  "MPREb_WQ9wOe1x3Tm": {
+   "d": "2026-12-22",
+   "h": "68fa39778936",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER MILLION THE@TER WAVE 07 Jus-2-Mint",
+   "v": "UCUsOp2nkTO-k0iyUb7-uGPw:singles",
+   "y": 2020
   },
   "MPREb_Wb8ZLsVlZ95": {
    "d": "2026-12-07",
@@ -3792,7 +5157,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "理論武装して",
-   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles"
+   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles",
+   "y": 2025
   },
   "MPREb_Wnbqwqu9E5K": {
    "d": "2026-12-07",
@@ -3804,25 +5170,38 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER SideM F@NTASTIC COMBINATION～HEARTMAKER!!!!～ -BELIEVER'S MATCH- W",
-   "v": "UCdXGCZ3ykTjSyE0NF7iRmlA:singles"
+   "v": "UCdXGCZ3ykTjSyE0NF7iRmlA:singles",
+   "y": 2024
+  },
+  "MPREb_Wvfzgz4J1yf": {
+   "d": "2026-12-22",
+   "h": "42318bee3309",
+   "r": "year",
+   "s": "stale",
+   "t": "なんどでも笑おう (SideM盤)",
+   "v": "UCuKvZUTAqC2_I3j6BaZnxJA:singles",
+   "y": 2020
   },
   "MPREb_X3N3PJxPF4j": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "TRI-ANGLE DRIVE",
-   "v": "UCIshq0MIWnXMJ6WJDvoOaNA:singles"
+   "v": "UCIshq0MIWnXMJ6WJDvoOaNA:singles",
+   "y": 2026
   },
   "MPREb_X9hYrbzT0BL": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "Amazing Moment",
-   "v": "UCo3aMZvZKGRh0WM-1nspObQ:singles"
+   "v": "UCo3aMZvZKGRh0WM-1nspObQ:singles",
+   "y": 2024
   },
   "MPREb_XCwg5QbEB4K": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER CINDERELLA GIRLS STARLIGHT MASTER HEART TICKER! 01 無限L∞PだLOVE♡",
-   "v": "search:STARLIGHT MASTER"
+   "v": "search:STARLIGHT MASTER",
+   "y": 2023
   },
   "MPREb_XDIaiopRPnz": {
    "d": "2026-12-07",
@@ -3848,6 +5227,15 @@
    "t": "ムーンライト・プロムナード",
    "v": "UC1n92-UI8GebCm8j5OlTrqg:singles"
   },
+  "MPREb_XKwC7Y09nIB": {
+   "d": "2026-12-22",
+   "h": "74c3a8c1d767",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SideM 49 ELEMENTS -04 W",
+   "v": "UCpEw8Vxb9q3wf6AflOE2znA:singles",
+   "y": 2022
+  },
   "MPREb_XYoarCqqxyv": {
    "d": "2026-12-07",
    "s": "baseline",
@@ -3866,6 +5254,15 @@
    "t": "THE IDOLM@STER MILLION LIVE! SPECIAL SOLO RECORDS 徳川まつり",
    "v": "search:THE IDOLM@STER MILLION LIVE!"
   },
+  "MPREb_XifLZOieCW8": {
+   "d": "2026-12-22",
+   "h": "c47423bc6353",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SideM CIRCLE OF DELIGHT 03 Café Parade",
+   "v": "UCWznNgl7l9uIRKsa6odMGwA:singles",
+   "y": 2024
+  },
   "MPREb_Xijv86pj2xl": {
    "d": "2026-12-07",
    "s": "baseline",
@@ -3882,19 +5279,23 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "WANNABE EP COLLECTION",
-   "v": "UCIshq0MIWnXMJ6WJDvoOaNA:singles"
+   "v": "UCIshq0MIWnXMJ6WJDvoOaNA:singles",
+   "y": 2023
   },
   "MPREb_Y51WvWu6TLe": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "よりみちリトルスター (GAME VERSION)",
-   "v": "UCXa0Oi-R2HvnDpVI2x3njkg:singles"
+   "v": "UCXa0Oi-R2HvnDpVI2x3njkg:singles",
+   "y": 2023
   },
   "MPREb_Y7xvafHJMuH": {
    "d": "2026-12-07",
+   "h": "8f55706b7f70",
    "s": "baseline",
    "t": "THE IDOLM@STER SHINY COLORS Song for Prism Shower of light / 快盗Vを見逃すな【イルミネーションスタ",
-   "v": "UCfTXSToxt6NK3qfnrb1rD0w:singles"
+   "v": "UCfTXSToxt6NK3qfnrb1rD0w:singles",
+   "y": 2025
   },
   "MPREb_Y8YvKKVX6qr": {
    "d": "2026-12-07",
@@ -3936,7 +5337,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "Scarlet Rose",
-   "v": "UCIshq0MIWnXMJ6WJDvoOaNA:singles"
+   "v": "UCIshq0MIWnXMJ6WJDvoOaNA:singles",
+   "y": 2025
   },
   "MPREb_YMeUHdaa2Rq": {
    "d": "2026-12-07",
@@ -3948,13 +5350,41 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER CINDERELLA GIRLS STARLIGHT MASTER CRYSTAL QUALIA 09 Morgana",
-   "v": "search:THE IDOLM@STER CINDERELLA GIRLS"
+   "v": "search:THE IDOLM@STER CINDERELLA GIRLS",
+   "y": 2025
+  },
+  "MPREb_YRWkssqAco8": {
+   "d": "2026-12-22",
+   "h": "5714dbc36480",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SideM NEW STAGE EPISODE：09 W",
+   "v": "UCpEw8Vxb9q3wf6AflOE2znA:singles",
+   "y": 2021
   },
   "MPREb_YW0NQaekfOO": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER SideM 49 ELEMENTS -12 神速一魂",
    "v": "UCLsKNhPQy8mdnvLuQIv_qbw:singles"
+  },
+  "MPREb_YeGX59iCouA": {
+   "d": "2026-12-22",
+   "h": "5954e7749967",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SHINY COLORS OFF VOCAL COLLECTION 01",
+   "v": "UCUa1cpOMIjQ69vruBMvbuPA:albums",
+   "y": 2022
+  },
+  "MPREb_Yg7mjj4LAEN": {
+   "d": "2026-12-22",
+   "h": "707109de6d60",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SideM ST@RTING LINE-05 W",
+   "v": "UCpEw8Vxb9q3wf6AflOE2znA:singles",
+   "y": 2015
   },
   "MPREb_Yj18ZXmh8cF": {
    "d": "2026-12-07",
@@ -3967,6 +5397,15 @@
    "s": "baseline",
    "t": "ROCO In Concert: Luminescent",
    "v": "UCzfhXwT6OpbyMkadgwHSEKA:albums"
+  },
+  "MPREb_YqGASI9uQbh": {
+   "d": "2026-12-22",
+   "h": "62ed30f48893",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SideM ST@RTING LINE-08 FRAME",
+   "v": "UCDUdZ0sl37Mdb1BH9PmKsKw:singles",
+   "y": 2016
   },
   "MPREb_Yyg617iOhSc": {
    "d": "2026-12-07",
@@ -3984,7 +5423,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "空と約束",
-   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles"
+   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles",
+   "y": 2025
   },
   "MPREb_Z6h3RHsJX4T": {
    "d": "2026-12-07",
@@ -3998,6 +5438,15 @@
    "t": "THE IDOLM@STER SideM NEW STAGE EPISODE：08 High×Joker",
    "v": "UC5cVLttX6oxMYb5v4Pt4SwA:singles"
   },
+  "MPREb_ZCLK2YR1nP1": {
+   "d": "2026-12-22",
+   "h": "6021ea447487",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER CINDERELLA GIRLS STARLIGHT MASTER R/LOCK ON! 17 廻談詣り",
+   "v": "search:STARLIGHT MASTER",
+   "y": 2023
+  },
   "MPREb_ZEq4aMzxgmf": {
    "d": "2026-12-07",
    "s": "baseline",
@@ -4008,7 +5457,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "ORDER FAKE",
-   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles"
+   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles",
+   "y": 2026
   },
   "MPREb_ZIEuGQYnvIA": {
    "d": "2026-12-07",
@@ -4021,6 +5471,15 @@
    "s": "baseline",
    "t": "THE IDOLM@STER SideM NEW STAGE EPISODE：13 S.E.M",
    "v": "UCXHCXOiLmbbon3OrLy7eWvg:singles"
+  },
+  "MPREb_ZKys6NFzM19": {
+   "d": "2026-12-22",
+   "h": "9366a30a8290",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SHINY COLORS Song for Prism 星の声",
+   "v": "UCUa1cpOMIjQ69vruBMvbuPA:singles",
+   "y": 2023
   },
   "MPREb_ZR9b1Unp9R7": {
    "d": "2026-12-07",
@@ -4036,9 +5495,11 @@
   },
   "MPREb_ZWEvaD23yHR": {
    "d": "2026-12-07",
+   "h": "e561e8277c46",
    "s": "baseline",
    "t": "THE IDOLM@STER CINDERELLA GIRLS STARLIGHT MASTER GOLD RUSH! SERIES GAME VERSION ",
-   "v": "search:THE IDOLM@STER CINDERELLA GIRLS"
+   "v": "search:THE IDOLM@STER CINDERELLA GIRLS",
+   "y": 2023
   },
   "MPREb_ZjDFdqesX0L": {
    "d": "2026-12-07",
@@ -4056,13 +5517,25 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "Sweet Magic",
-   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles"
+   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles",
+   "y": 2025
   },
   "MPREb_ZprhcfBz3Mn": {
    "d": "2026-12-07",
+   "h": "4a1ae0ef9bc9",
    "s": "baseline",
    "t": "THE IDOLM@STER SideM ～P@SSION CHALLENGE We are 315！～ MONTHLY THEME SONG 07 FRAME",
-   "v": "UCDUdZ0sl37Mdb1BH9PmKsKw:singles"
+   "v": "UCDUdZ0sl37Mdb1BH9PmKsKw:singles",
+   "y": 2026
+  },
+  "MPREb_ZuAONg2jVcV": {
+   "d": "2026-12-22",
+   "h": "486581580fb0",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SideM GROWING SIGN@L 02 C.FIRST",
+   "v": "UCUPYZxMkzMdHY69QuoJjN1Q:singles",
+   "y": 2021
   },
   "MPREb_ZwaeTfXZ7c5": {
    "d": "2026-12-07",
@@ -4074,7 +5547,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "ときめきエモーション",
-   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles"
+   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles",
+   "y": 2026
   },
   "MPREb_ZxbIIxheo3Z": {
    "d": "2026-12-07",
@@ -4100,6 +5574,15 @@
    "t": "THE IDOLM@STER CINDERELLA MASTER 062 久川颯",
    "v": "UCAnCaJD_4AUqytS1wNeK6GQ:singles"
   },
+  "MPREb_aFnIrrvD8ym": {
+   "d": "2026-12-22",
+   "h": "4333ef80b517",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SHINY COLORS FR@GMENT WING 04",
+   "v": "UCxiww0tSnRkdUWxTRn5QhQw:singles",
+   "y": 2019
+  },
   "MPREb_aJVO2o36mp2": {
    "d": "2026-12-07",
    "s": "baseline",
@@ -4118,6 +5601,15 @@
    "t": "THE IDOLM@STER CINDERELLA GIRLS STARLIGHT MASTER R/LOCK ON! SERIES GAME VERSION ",
    "v": "search:THE IDOLM@STER CINDERELLA GIRLS"
   },
+  "MPREb_aZClH4xt5Us": {
+   "d": "2026-12-22",
+   "h": "3862d92ac0c7",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER MILLION THE@TER WAVE 04 Sherry 'n Cherry",
+   "v": "UCh42xT3gPE24g_R13iMueJQ:singles",
+   "y": 2019
+  },
   "MPREb_aezpEP3vV4a": {
    "d": "2026-12-07",
    "s": "baseline",
@@ -4134,7 +5626,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "め",
-   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles"
+   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles",
+   "y": 2026
   },
   "MPREb_aqDObTfxONh": {
    "d": "2026-12-07",
@@ -4146,7 +5639,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER SideM 10th ANNIVERSARY P@SSION 11 もふもふえん",
-   "v": "UCVgv_xCcdm1s7mac4boigFA:albums"
+   "v": "UCVgv_xCcdm1s7mac4boigFA:albums",
+   "y": 2025
   },
   "MPREb_at8YfpBMGIH": {
    "d": "2026-12-07",
@@ -4170,7 +5664,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "かちドキ",
-   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles"
+   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles",
+   "y": 2026
   },
   "MPREb_b9cjjV55cpz": {
    "d": "2026-12-07",
@@ -4196,6 +5691,15 @@
    "t": "THE IDOLM@STER SideM WakeMini! MUSIC COLLECTION 02",
    "v": "UCnQuir4ZfHfray1J9dV3OlQ:albums"
   },
+  "MPREb_bY53P2ni2Oh": {
+   "d": "2026-12-22",
+   "h": "b611808f96a2",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SideM 49 ELEMENTS -10 F-LAGS",
+   "v": "UC8yYzN_CcTja9XA7vePlVwA:albums",
+   "y": 2023
+  },
   "MPREb_bYpgpJ4QYAT": {
    "d": "2026-12-07",
    "s": "baseline",
@@ -4208,11 +5712,30 @@
    "t": "THE IDOLM@STER MILLION LIVE! SPECIAL SOLO RECORDS 天海春香",
    "v": "search:THE IDOLM@STER MILLION LIVE!"
   },
+  "MPREb_bhaas2ix36T": {
+   "d": "2026-12-22",
+   "h": "2d4092f10f21",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER MILLION THE@TER WAVE 12 ダイヤモンドダイバー◇",
+   "v": "UCP2gBysNQFNzMFVFtfMSJVQ:singles",
+   "y": 2020
+  },
+  "MPREb_bkYY75yrCRF": {
+   "d": "2026-12-22",
+   "h": "66c5cead1509",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER MILLION THE@TER SEASON 夢にかけるRainbow",
+   "v": "UCQPlsLuX7p_DJ0-UtGdY78A:singles",
+   "y": 2022
+  },
   "MPREb_bkxZN4Vo6Bd": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER MILLION LIVE! SPECIAL SOLO RECORDS 高山紗代子",
-   "v": "UCmXCHViX-47dW_ETJTLo1Gg:albums"
+   "v": "UCmXCHViX-47dW_ETJTLo1Gg:albums",
+   "y": 2026
   },
   "MPREb_bpjaZlZTMm6": {
    "d": "2026-12-07",
@@ -4225,6 +5748,15 @@
    "s": "baseline",
    "t": "Beyond The Dream",
    "v": "UCSIAkx-abpo8LnwJN70uLgQ:singles"
+  },
+  "MPREb_bslRjhRUma5": {
+   "d": "2026-12-22",
+   "h": "6dca3dac03f0",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SideM ANIMATION PROJECT 04 AFTER THE RAIN",
+   "v": "UCpEw8Vxb9q3wf6AflOE2znA:singles",
+   "y": 2017
   },
   "MPREb_c4BFRGp9zNW": {
    "d": "2026-12-07",
@@ -4242,7 +5774,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER SHINY COLORS Song for Prism ボーダーレス・ノンストレス / Oh Yeah!!",
-   "v": "UCEpTM1_zech4esB2mVryO4w:singles"
+   "v": "UCEpTM1_zech4esB2mVryO4w:singles",
+   "y": 2026
   },
   "MPREb_cBAnRgQ4OkK": {
    "d": "2026-12-07",
@@ -4250,11 +5783,29 @@
    "t": "THE IDOLM@STER MILLION LIVE! SPECIAL SOLO RECORDS エミリー スチュアート",
    "v": "search:THE IDOLM@STER MILLION LIVE!"
   },
+  "MPREb_cBjkyyeX9En": {
+   "d": "2026-12-22",
+   "h": "1ee57560c803",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER LIVE THE@TER HARMONY 10",
+   "v": "UCi7HTPokxZ1AvPp5RuwmB1Q:albums",
+   "y": 2015
+  },
   "MPREb_cBn6PZdWSVZ": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "アイドルマスター XENOGLOSSIA キャラクターアルバム, Vol. 1 (熱唱! 巨大 サンライズ ロボットアニメソング・無敵)",
    "v": "search:アイドルマスター"
+  },
+  "MPREb_cDK5MhRYFtU": {
+   "d": "2026-12-22",
+   "h": "7b40a1da443b",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SideM PASSION@TE FORMATION -SPECIAL EDITION-",
+   "v": "UCSIAkx-abpo8LnwJN70uLgQ:singles",
+   "y": 2022
   },
   "MPREb_cIrBTkaPO92": {
    "d": "2026-12-07",
@@ -4286,6 +5837,15 @@
    "t": "THE IDOLM@STER CINDERELLA MASTER 065 八神マキノ",
    "v": "UCzr8lBS5dMQXvTXmIk7olqQ:singles"
   },
+  "MPREb_cUTO1cMZjoY": {
+   "d": "2026-12-22",
+   "h": "88bf26468dd0",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER MILLION THE@TER GENERATION 16 ピコピコプラネッツ",
+   "v": "UCWVnquoPgpVwcvTfHaBatcA:singles",
+   "y": 2019
+  },
   "MPREb_cVVE0C6lMIg": {
    "d": "2026-12-07",
    "s": "baseline",
@@ -4302,25 +5862,47 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "濡羽色の薄明",
-   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles"
+   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles",
+   "y": 2026
   },
   "MPREb_cZ5zvjUNweg": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "ふわふわ",
-   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles"
+   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles",
+   "y": 2025
+  },
+  "MPREb_caYveiV9amA": {
+   "d": "2026-12-22",
+   "h": "b682eafc04c5",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SideM 5th ANNIVERSARY 02",
+   "v": "UC8yYzN_CcTja9XA7vePlVwA:singles",
+   "y": 2020
+  },
+  "MPREb_cbUJqgfntfB": {
+   "d": "2026-12-22",
+   "h": "5c952b150677",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SideM ANIMATION PROJECT 02 TOMORROW DIAMOND",
+   "v": "UCptKnLl5JSuD6LL_PWn89Rg:singles",
+   "y": 2017
   },
   "MPREb_cptq967KA8k": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER SideM F@NTASTIC COMBINATION～CHOCOFFICERANGER!!～ FRAME",
-   "v": "UCDUdZ0sl37Mdb1BH9PmKsKw:singles"
+   "v": "UCDUdZ0sl37Mdb1BH9PmKsKw:singles",
+   "y": 2025
   },
   "MPREb_cxNCCqx5uui": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER CINDERELLA GIRLS STARLIGHT MASTER 01〜10 GAME VERSION",
-   "v": "search:アイドルマスター"
+   "v": "search:アイドルマスター",
+   "y": 2022
   },
   "MPREb_czlHG7LdhWp": {
    "d": "2026-12-07",
@@ -4334,6 +5916,15 @@
    "t": "THE IDOLM@STER CINDERELLA MASTER 014 川島瑞樹",
    "v": "search:CINDERELLA MASTER"
   },
+  "MPREb_d8G6GKAlzB9": {
+   "d": "2026-12-22",
+   "h": "1d077cd393ac",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SideM NEW STAGE EPISODE：11 FRAME",
+   "v": "UCDUdZ0sl37Mdb1BH9PmKsKw:singles",
+   "y": 2021
+  },
   "MPREb_dA6fNALhaf1": {
    "d": "2026-12-07",
    "s": "baseline",
@@ -4344,7 +5935,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "Come to you (GAME VERSION)",
-   "v": "UCRmJnP_a3dRhCM3tl0FJi-w:singles"
+   "v": "UCRmJnP_a3dRhCM3tl0FJi-w:singles",
+   "y": 2024
   },
   "MPREb_dC8GLTciECm": {
    "d": "2026-12-07",
@@ -4352,11 +5944,29 @@
    "t": "Reward Sweets",
    "v": "UChHZh1JRYjACLeafug5JGag:singles"
   },
+  "MPREb_dGdDVGc7ZTF": {
+   "d": "2026-12-22",
+   "h": "d0c9108c50e1",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SHINY COLORS Song for Prism Happier / 枕木の歌 (シーズ盤)",
+   "v": "UCJ3NJqGQff4T7PJeIc1NhBw:singles",
+   "y": 2024
+  },
   "MPREb_dHOlPcaXkTf": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER CINDERELLA MASTER 040 櫻井桃華",
    "v": "search:CINDERELLA MASTER"
+  },
+  "MPREb_dJF09DuhvNp": {
+   "d": "2026-12-22",
+   "h": "ae70974b0b5d",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER MILLION THE@TER GENERATION 04 プリンセススターズ",
+   "v": "UCIG_SSQB9O7HM-4AAQCNqPg:singles",
+   "y": 2018
   },
   "MPREb_dSPZI5TStWr": {
    "d": "2026-12-07",
@@ -4368,7 +5978,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "SEARCH RIGHT",
-   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles"
+   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles",
+   "y": 2026
   },
   "MPREb_dYi83OQ1gfN": {
    "d": "2026-12-07",
@@ -4388,11 +5999,21 @@
    "t": "THE IDOLM@STER SHINY COLORS OFF VOCAL COLLECTION 01",
    "v": "search:THE IDOLM@STER SHINY COLORS"
   },
+  "MPREb_dpNbj7wbNUW": {
+   "d": "2026-12-22",
+   "h": "56cfbcf47cca",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SHINY COLORS COLORFUL FE@THERS -Stella-",
+   "v": "UC1cnk1J38NxVhhder3C1YGA:albums",
+   "y": 2021
+  },
   "MPREb_dtOxLXRmbxO": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "見て",
-   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles"
+   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles",
+   "y": 2025
   },
   "MPREb_dy4pOPKJV3p": {
    "d": "2026-12-07",
@@ -4404,7 +6025,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "修楽旅行 (花海咲季・月村手毬・藤田ことね・雨夜 燕・篠澤 広 ver.)",
-   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles"
+   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles",
+   "y": 2026
   },
   "MPREb_dz95AkxlNRE": {
    "d": "2026-12-07",
@@ -4452,13 +6074,32 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "CRYST@LOUD",
-   "v": "UCMQBWZYlMUBlpfKfrn2lulg:singles"
+   "v": "UCMQBWZYlMUBlpfKfrn2lulg:singles",
+   "y": 2023
+  },
+  "MPREb_ePL3krW0cp1": {
+   "d": "2026-12-22",
+   "h": "5067d9bba764",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER LIVE THE@TER PERFORMANCE 10",
+   "v": "UCA5EfdXcpoE48LfdfmWGPpA:singles",
+   "y": 2014
   },
   "MPREb_eSPn2lEbpB1": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER MILLION THE@TER GENERATION 05 夜想令嬢 -GRAC&E NOCTURNE-",
    "v": "UC9_-k2OVEif-KjLBZjvhG-Q:singles"
+  },
+  "MPREb_eV8q6PjQebr": {
+   "d": "2026-12-22",
+   "h": "d543d941afb5",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SideM CIRCLE OF DELIGHT 14 Altessimo",
+   "v": "UCqud6gIHeV9veUfAkhOyvVw:singles",
+   "y": 2024
   },
   "MPREb_eegFswxLzY0": {
    "d": "2026-12-07",
@@ -4476,13 +6117,15 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "Beyond My Destiny",
-   "v": "UCIshq0MIWnXMJ6WJDvoOaNA:singles"
+   "v": "UCIshq0MIWnXMJ6WJDvoOaNA:singles",
+   "y": 2025
   },
   "MPREb_en6ok2Iocpg": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER CINDERELLA MASTER 022 白坂小梅",
-   "v": "search:CINDERELLA MASTER"
+   "v": "search:CINDERELLA MASTER",
+   "y": 2013
   },
   "MPREb_etRtH4czbga": {
    "d": "2026-12-07",
@@ -4494,25 +6137,37 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "アエルシグナル",
-   "v": "UCIshq0MIWnXMJ6WJDvoOaNA:singles"
+   "v": "UCIshq0MIWnXMJ6WJDvoOaNA:singles",
+   "y": 2025
   },
   "MPREb_eui7IbIRNS9": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER SHINY COLORS Song for Prism Karma / Naraku",
-   "v": "UC7MHJf4I3gj0gwzCytd32wA:singles"
+   "v": "UC7MHJf4I3gj0gwzCytd32wA:singles",
+   "y": 2026
   },
   "MPREb_f1NBwam9H7l": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "ときめきのソルフェージュ",
-   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles"
+   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles",
+   "y": 2025
   },
   "MPREb_f45xyMLzHhl": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER CINDERELLA GIRLS STARLIGHT MASTER PLATINUM NUMBER 09 さやけき花の生命に",
    "v": "search:STARLIGHT MASTER"
+  },
+  "MPREb_fBmJ3DIZOpT": {
+   "d": "2026-12-22",
+   "h": "b9fe9e5cb5fa",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SideM GROWING SIGN@L 09 THE 虎牙道",
+   "v": "UCdXGCZ3ykTjSyE0NF7iRmlA:singles",
+   "y": 2022
   },
   "MPREb_fJKc054tG5K": {
    "d": "2026-12-07",
@@ -4578,7 +6233,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "きみの一等星",
-   "v": "UCIshq0MIWnXMJ6WJDvoOaNA:singles"
+   "v": "UCIshq0MIWnXMJ6WJDvoOaNA:singles",
+   "y": 2025
   },
   "MPREb_fxJWgMG4sDw": {
    "d": "2026-12-07",
@@ -4594,21 +6250,26 @@
   },
   "MPREb_fzwnVggJp6J": {
    "d": "2026-12-07",
+   "h": "fa4ea5251892",
    "s": "baseline",
    "t": "THE IDOLM@STER CINDERELLA GIRLS STARLIGHT MASTER PLATINUM NUMBER 07 N.O.R. 〜Note",
-   "v": "search:STARLIGHT MASTER"
+   "v": "search:STARLIGHT MASTER",
+   "y": 2023
   },
   "MPREb_g4xDIjH1r25": {
    "d": "2026-12-07",
+   "h": "9705d1bb0a39",
    "s": "baseline",
    "t": "THE IDOLM@STER SHINY COLORS Song for Prism Borderline / クローバー / Summer Night Par",
-   "v": "UCUa1cpOMIjQ69vruBMvbuPA:albums"
+   "v": "UCUa1cpOMIjQ69vruBMvbuPA:albums",
+   "y": 2025
   },
   "MPREb_g54pc0qtJnx": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "クロスファイア",
-   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles"
+   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles",
+   "y": 2026
   },
   "MPREb_gHrcwfc65m8": {
    "d": "2026-12-07",
@@ -4620,7 +6281,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "Merry Warm Bodies (GAME VERSION)",
-   "v": "UCNXJ_gMxuOqNPYCeXFRGZ4Q:singles"
+   "v": "UCNXJ_gMxuOqNPYCeXFRGZ4Q:singles",
+   "y": 2024
   },
   "MPREb_gIkkVs5FlvP": {
    "d": "2026-12-07",
@@ -4644,7 +6306,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "283 Production XXXX Performance XXX= S/N-GUL4R1TY MUSIC COLLECTION",
-   "v": "UC_9lRSEV-FmR2w67H7kURrA:singles"
+   "v": "UC_9lRSEV-FmR2w67H7kURrA:singles",
+   "y": 2026
   },
   "MPREb_gdBTGtpHpQy": {
    "d": "2026-12-07",
@@ -4662,13 +6325,15 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER SideM ～P@SSION CHALLENGE We are 315！～ MONTHLY THEME SONG 02 神速一魂",
-   "v": "UCLsKNhPQy8mdnvLuQIv_qbw:singles"
+   "v": "UCLsKNhPQy8mdnvLuQIv_qbw:singles",
+   "y": 2025
   },
   "MPREb_gu02TlRhZM0": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "メタモルフォーゼ",
-   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles"
+   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles",
+   "y": 2026
   },
   "MPREb_gw9j3cGfvCh": {
    "d": "2026-12-07",
@@ -4686,13 +6351,15 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "BEAM",
-   "v": "UCzh_GOBDOuOUyOJYo7gUs8w:singles"
+   "v": "UCzh_GOBDOuOUyOJYo7gUs8w:singles",
+   "y": 2026
   },
   "MPREb_gz4lncIbql8": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "The Cute!!!",
-   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles"
+   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles",
+   "y": 2025
   },
   "MPREb_gzZ3msS05je": {
    "d": "2026-12-07",
@@ -4704,19 +6371,22 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER SHINY COLORS Song for Prism 散花-sanka- / 紅花-benibana-",
-   "v": "UCW9Wxuv7MfhexqZFTGpLIHA:singles"
+   "v": "UCW9Wxuv7MfhexqZFTGpLIHA:singles",
+   "y": 2026
   },
   "MPREb_h1UvkcozHRn": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER SideM CIRCLE OF DELIGHT 16 Legenders",
-   "v": "UChe_taXxF7tPtOLpAexXwvA:singles"
+   "v": "UChe_taXxF7tPtOLpAexXwvA:singles",
+   "y": 2024
   },
   "MPREb_h23meYzzqPU": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER SideM TRANSCENDENT T@LES 05",
-   "v": "UCndxpN_iE9rrLEo-XY11MZA:singles"
+   "v": "UCndxpN_iE9rrLEo-XY11MZA:singles",
+   "y": 2026
   },
   "MPREb_h8Ua4CIQWyg": {
    "d": "2026-12-07",
@@ -4728,7 +6398,17 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "ZeroGravity",
-   "v": "UCIshq0MIWnXMJ6WJDvoOaNA:singles"
+   "v": "UCIshq0MIWnXMJ6WJDvoOaNA:singles",
+   "y": 2025
+  },
+  "MPREb_hAVySvEDCnn": {
+   "d": "2026-12-22",
+   "h": "10794f5d8d3f",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER MILLION THE@TER GENERATION 06 Cleasky",
+   "v": "UCqAfR66zLa7ieOsARzIt6yQ:singles",
+   "y": 2018
   },
   "MPREb_hDMI4Y6Ohiu": {
    "d": "2026-12-07",
@@ -4744,9 +6424,11 @@
   },
   "MPREb_hI7PQkw4WHq": {
    "d": "2026-12-07",
+   "h": "c722dbf3040b",
    "s": "baseline",
    "t": "THE IDOLM@STER SHINY COLORS Song for Prism QUEEN OF THE PIRATES / キラピコ.exe / Sle",
-   "v": "UCWs1uJ1VrgZCtGIluVntUGw:albums"
+   "v": "UCWs1uJ1VrgZCtGIluVntUGw:albums",
+   "y": 2026
   },
   "MPREb_hKFajlhHNQe": {
    "d": "2026-12-07",
@@ -4758,13 +6440,23 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "ENDLESS DANCE (有村麻央・紫雲清夏・篠澤広 ver.)",
-   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles"
+   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles",
+   "y": 2025
   },
   "MPREb_hQMlYaAaA4d": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER SHINY COLORS COLORFUL FE@THERS -Luna- (2022 Ver.)",
    "v": "UC4PNrXD_zvMmEbJyrnNEGUw:albums"
+  },
+  "MPREb_hR74IWDCgnV": {
+   "d": "2026-12-22",
+   "h": "cedf8b712622",
+   "r": "year",
+   "s": "stale",
+   "t": "なんどでも笑おう (ミリオンライブ！盤)",
+   "v": "UCJ7WPgO4wMT7nA-2VDSe7MA:singles",
+   "y": 2020
   },
   "MPREb_hSZfHx74whW": {
    "d": "2026-12-07",
@@ -4788,7 +6480,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "Howling over the World (有村麻央・紫雲清夏・篠澤広 ver.)",
-   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles"
+   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles",
+   "y": 2024
   },
   "MPREb_hghT6bN9QCm": {
    "d": "2026-12-07",
@@ -4800,7 +6493,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER SHINY COLORS シャニマス大感謝祭！ ～283スポーツフェスティバル～ -Sol-",
-   "v": "UCUa1cpOMIjQ69vruBMvbuPA:singles"
+   "v": "UCUa1cpOMIjQ69vruBMvbuPA:singles",
+   "y": 2026
   },
   "MPREb_hoxEIhaWvmI": {
    "d": "2026-12-07",
@@ -4831,6 +6525,15 @@
    "s": "baseline",
    "t": "THE IDOLM@STER LIVE THE@TER HARMONY 05",
    "v": "UCwiu7WIWOTl6ccGFxsEj0kQ:albums"
+  },
+  "MPREb_i5HoBr9X57X": {
+   "d": "2026-12-22",
+   "h": "65a8943e3001",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SHINY COLORS L@YERED WING 03 (2023 Ver.)",
+   "v": "UCuwUNPxhzcAfMJbH7pZAUnQ:singles",
+   "y": 2023
   },
   "MPREb_iBNBxpSj8fr": {
    "d": "2026-12-07",
@@ -4868,6 +6571,24 @@
    "t": "Hurry Love / 恋と呼ぶには",
    "v": "UCk3yAgWyE-MCsHdiCyFSPsg:albums"
   },
+  "MPREb_iVY7EokijCJ": {
+   "d": "2026-12-22",
+   "h": "c921aa4addca",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER MILLION THE@TER WAVE 02 Chrono-Lexica",
+   "v": "UCw3dhUv2Ela-1x5KwVv8BAQ:singles",
+   "y": 2019
+  },
+  "MPREb_icVBuyRpQ3R": {
+   "d": "2026-12-22",
+   "h": "be2fb57cdd05",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SideM F＠NTASTIC COMBINATION～BRAINPOWER!!～ DRAMATIC STARS",
+   "v": "UCXHCXOiLmbbon3OrLy7eWvg:singles",
+   "y": 2023
+  },
   "MPREb_ieLryNKZ04d": {
    "d": "2026-12-07",
    "s": "baseline",
@@ -4896,7 +6617,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "標",
-   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles"
+   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles",
+   "y": 2025
   },
   "MPREb_ijAUP3TWGBU": {
    "d": "2026-12-07",
@@ -4908,7 +6630,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER SHINY COLORS Song for Prism SUPER DUPER DREAMER / BEAST MODE",
-   "v": "UCMFE2pHRQSm2kBDiMa7e_cw:singles"
+   "v": "UCMFE2pHRQSm2kBDiMa7e_cw:singles",
+   "y": 2026
   },
   "MPREb_imWVIT26Mix": {
    "d": "2026-12-07",
@@ -4926,7 +6649,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "Glass",
-   "v": "UCIshq0MIWnXMJ6WJDvoOaNA:singles"
+   "v": "UCIshq0MIWnXMJ6WJDvoOaNA:singles",
+   "y": 2025
   },
   "MPREb_j2DbM8kMdU0": {
    "d": "2026-12-07",
@@ -4944,7 +6668,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER SHINY COLORS Song for Prism Heads or Tails？ / グッバイ【コメティック盤】",
-   "v": "UCWs1uJ1VrgZCtGIluVntUGw:singles"
+   "v": "UCWs1uJ1VrgZCtGIluVntUGw:singles",
+   "y": 2024
   },
   "MPREb_j8uls34HrkS": {
    "d": "2026-12-07",
@@ -4956,7 +6681,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER SHINY COLORS ECHOES 06",
-   "v": "UCJJboB0JiA0j59bgS9IVlOQ:singles"
+   "v": "UCJJboB0JiA0j59bgS9IVlOQ:singles",
+   "y": 2024
   },
   "MPREb_jBMpfOjyCoa": {
    "d": "2026-12-07",
@@ -4964,11 +6690,21 @@
    "t": "THE IDOLM@STER MILLION MOVEMENT OF STARDOM ROAD 07 All Alone",
    "v": "UC1upimOeL17YqrUT9Is-qdg:singles"
   },
+  "MPREb_jDRPxBmBsxu": {
+   "d": "2026-12-22",
+   "h": "a4e9447d18bc",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER LIVE THE@TER HARMONY 06",
+   "v": "UChFl6Vgdh3cuLUw5ZBzawOA:albums",
+   "y": 2014
+  },
   "MPREb_jEdQrhkzNMR": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "Cosmo Cosme (GAME VERSION)",
-   "v": "UCK_0VadymTegz-ddlEwn3Pg:singles"
+   "v": "UCK_0VadymTegz-ddlEwn3Pg:singles",
+   "y": 2025
   },
   "MPREb_jGGsSGPwnqe": {
    "d": "2026-12-07",
@@ -4980,7 +6716,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER SideM TRANSCENDENT T@LES 07",
-   "v": "UC7BShw8GGsTHihbGj3ygC8Q:singles"
+   "v": "UC7BShw8GGsTHihbGj3ygC8Q:singles",
+   "y": 2026
   },
   "MPREb_jJSzpPAxmns": {
    "d": "2026-12-07",
@@ -4992,7 +6729,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "グッデイ・グッナイ (GAME VERSION)",
-   "v": "UCXa0Oi-R2HvnDpVI2x3njkg:singles"
+   "v": "UCXa0Oi-R2HvnDpVI2x3njkg:singles",
+   "y": 2023
   },
   "MPREb_jOI215zDvl7": {
    "d": "2026-12-07",
@@ -5006,11 +6744,29 @@
    "t": "THE IDOLM@STER SideM CIRCLE OF DELIGHT 08 THE 虎牙道",
    "v": "UCdXGCZ3ykTjSyE0NF7iRmlA:singles"
   },
+  "MPREb_jUm6gfn3ynd": {
+   "d": "2026-12-22",
+   "h": "caacb0f4d647",
+   "r": "year",
+   "s": "stale",
+   "t": "VOY@GER (ミリオンライブ！盤)",
+   "v": "UCJ7WPgO4wMT7nA-2VDSe7MA:singles",
+   "y": 2021
+  },
   "MPREb_jWAzP26FcCf": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER SideM GROWING SIGN@L 15 Take a StuMp!",
    "v": "UCSIAkx-abpo8LnwJN70uLgQ:singles"
+  },
+  "MPREb_jewV5JhCH3B": {
+   "d": "2026-12-22",
+   "h": "5e36945adc31",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER MILLION THE@TER WAVE 09 Fleuranges",
+   "v": "UCqFxl1xe_HjNsSsCSi3o_LQ:singles",
+   "y": 2020
   },
   "MPREb_jhqP62xIrrM": {
    "d": "2026-12-07",
@@ -5034,13 +6790,23 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "Star-mine",
-   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles"
+   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles",
+   "y": 2025
   },
   "MPREb_jqRWvN5xNvM": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "ROCO In Concert: Family",
    "v": "UCzfhXwT6OpbyMkadgwHSEKA:albums"
+  },
+  "MPREb_jwFJecmjbBZ": {
+   "d": "2026-12-22",
+   "h": "a04a8c3a6c58",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER MILLION THE@TER WAVE 15 chicAAmor",
+   "v": "UCBJKkYLEjq4U6-mGYxbPaUQ:singles",
+   "y": 2021
   },
   "MPREb_jzoaxRaeLB5": {
    "d": "2026-12-07",
@@ -5058,7 +6824,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER SHINY COLORS ECHOES 04",
-   "v": "UCzh_GOBDOuOUyOJYo7gUs8w:singles"
+   "v": "UCzh_GOBDOuOUyOJYo7gUs8w:singles",
+   "y": 2024
   },
   "MPREb_kDbQ7A7pLqJ": {
    "d": "2026-12-07",
@@ -5076,19 +6843,40 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "慟哭のコンチェルト",
-   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles"
+   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles",
+   "y": 2026
+  },
+  "MPREb_kLAqIgjtqDL": {
+   "d": "2026-12-22",
+   "h": "2fa0404eaf32",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SHINY COLORS \"CANVAS\" 04",
+   "v": "UCzh_GOBDOuOUyOJYo7gUs8w:singles",
+   "y": 2023
+  },
+  "MPREb_kMGOuugFFid": {
+   "d": "2026-12-22",
+   "h": "18c44e102ca8",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER MILLION THE@TER GENERATION 14 Charlotte・Charlotte",
+   "v": "UCF5O_EkcpQ77p01XLYq82WA:singles",
+   "y": 2019
   },
   "MPREb_kMVrGfxpnoH": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "Private Glitter",
-   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles"
+   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles",
+   "y": 2026
   },
   "MPREb_kNt6kBHeGES": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "プリズムフレア -25 colors-",
-   "v": "UCUa1cpOMIjQ69vruBMvbuPA:singles"
+   "v": "UCUa1cpOMIjQ69vruBMvbuPA:singles",
+   "y": 2025
   },
   "MPREb_kUSy86beqSm": {
    "d": "2026-12-07",
@@ -5096,23 +6884,44 @@
    "t": "THE IDOLM@STER SHINY COLORS L@YERED WING 05",
    "v": "UCzh_GOBDOuOUyOJYo7gUs8w:singles"
   },
+  "MPREb_ke0LbWZN17P": {
+   "d": "2026-12-22",
+   "h": "1f8eba93b4df",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SideM CIRCLE OF DELIGHT 13 DRAMATIC STARS",
+   "v": "UCo3aMZvZKGRh0WM-1nspObQ:singles",
+   "y": 2024
+  },
   "MPREb_kePNdlzH83j": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "ひだまりの中で (GAME VERSION)",
    "v": "UCRmJnP_a3dRhCM3tl0FJi-w:singles"
   },
+  "MPREb_kkAFNEWQD4r": {
+   "d": "2026-12-22",
+   "h": "4f4a673d6364",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SideM ST@RTING LINE-06 S.E.M",
+   "v": "UCXHCXOiLmbbon3OrLy7eWvg:singles",
+   "y": 2015
+  },
   "MPREb_kncEGpmPE75": {
    "d": "2026-12-07",
+   "h": "13caf6352302",
    "s": "baseline",
    "t": "THE IDOLM@STER SideM ～P@SSION CHALLENGE We are 315！～ MONTHLY THEME SONG 05 Altes",
-   "v": "UCqud6gIHeV9veUfAkhOyvVw:singles"
+   "v": "UCqud6gIHeV9veUfAkhOyvVw:singles",
+   "y": 2026
   },
   "MPREb_kp32UXqFH2N": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "Howling over the World (花海佑芽・秦谷美鈴・十王星南 ver.)",
-   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles"
+   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles",
+   "y": 2025
   },
   "MPREb_krDNvJBjg19": {
    "d": "2026-12-07",
@@ -5136,13 +6945,33 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER SideM 10th ANNIVERSARY P@SSION 13 THE 虎牙道",
-   "v": "UCdXGCZ3ykTjSyE0NF7iRmlA:albums"
+   "v": "UCdXGCZ3ykTjSyE0NF7iRmlA:albums",
+   "y": 2025
   },
   "MPREb_kzFzEA9oK7I": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "No.8",
-   "v": "UCIshq0MIWnXMJ6WJDvoOaNA:singles"
+   "v": "UCIshq0MIWnXMJ6WJDvoOaNA:singles",
+   "y": 2025
+  },
+  "MPREb_l1TRvqyznpc": {
+   "d": "2026-12-22",
+   "h": "fe1473f57e31",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER STARLIT SEASON 00 GR@TITUDE (ランティス盤)",
+   "v": "UCF-YPzqmtg9wjA8zzC5GxGQ:singles",
+   "y": 2021
+  },
+  "MPREb_l1eLN8xuHUO": {
+   "d": "2026-12-22",
+   "h": "4fe3930d1ff9",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER MILLION THE@TER GENERATION 05 夜想令嬢 -GRAC&E NOCTURNE-",
+   "v": "UC9_-k2OVEif-KjLBZjvhG-Q:singles",
+   "y": 2018
   },
   "MPREb_l2eFqkY8U3i": {
    "d": "2026-12-07",
@@ -5154,19 +6983,32 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "がおちゅー♪さふぁりぱーく！ (GAME VERSION)",
-   "v": "UC_Ls3bf7yLah1XctSzydhgw:singles"
+   "v": "UC_Ls3bf7yLah1XctSzydhgw:singles",
+   "y": 2025
   },
   "MPREb_l2kf88txLqt": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "Little More (GAME VERSION)",
-   "v": "UC_Ls3bf7yLah1XctSzydhgw:singles"
+   "v": "UC_Ls3bf7yLah1XctSzydhgw:singles",
+   "y": 2023
+  },
+  "MPREb_l6J8MH9wU5b": {
+   "d": "2026-12-22",
+   "h": "827850beb842",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SideM GROWING SIGN@L 08 Altessimo",
+   "v": "UCqud6gIHeV9veUfAkhOyvVw:singles",
+   "y": 2022
   },
   "MPREb_l6Jtnydflkz": {
    "d": "2026-12-07",
+   "h": "8b2a649e0fa2",
    "s": "baseline",
    "t": "THE IDOLM@STER SideM ～P@SSION CHALLENGE We are 315！～ MONTHLY THEME SONG 10 もふもふえ",
-   "v": "UCVgv_xCcdm1s7mac4boigFA:singles"
+   "v": "UCVgv_xCcdm1s7mac4boigFA:singles",
+   "y": 2026
   },
   "MPREb_l6ZrjWFYPZZ": {
    "d": "2026-12-07",
@@ -5178,19 +7020,22 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER SideM TRANSCENDENT T@LES 10",
-   "v": "UC8lx4ki7KmyAntkaf_xi35w:singles"
+   "v": "UC8lx4ki7KmyAntkaf_xi35w:singles",
+   "y": 2026
   },
   "MPREb_lECFyRq2Di7": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER SHINY COLORS \"円環 -Halo around-\" 03",
-   "v": "UCWs1uJ1VrgZCtGIluVntUGw:singles"
+   "v": "UCWs1uJ1VrgZCtGIluVntUGw:singles",
+   "y": 2025
   },
   "MPREb_lEsOQlwp710": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER SideM F@NTASTIC COMBINATION～HEARTMAKER!!!!～ -SPIRIT'S WAY- Beit",
-   "v": "UCptKnLl5JSuD6LL_PWn89Rg:singles"
+   "v": "UCptKnLl5JSuD6LL_PWn89Rg:singles",
+   "y": 2024
   },
   "MPREb_lFRSlfPoEBJ": {
    "d": "2026-12-07",
@@ -5220,7 +7065,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER SideM F@NTASTIC COMBINATION～CHOCOFFICERANGER!!～ もふもふえん",
-   "v": "UCDUdZ0sl37Mdb1BH9PmKsKw:singles"
+   "v": "UCDUdZ0sl37Mdb1BH9PmKsKw:singles",
+   "y": 2025
   },
   "MPREb_lQez0tOYNUn": {
    "d": "2026-12-07",
@@ -5240,6 +7086,15 @@
    "t": "Waking Up My Heart",
    "v": "UCGngyqb3dWZLpT3NRq_WFtw:singles"
   },
+  "MPREb_ld6WhZFuaAm": {
+   "d": "2026-12-22",
+   "h": "9b5e751e6135",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER MILLION ANIMATION THE@TER MILLIONSTARS Team1st 『Star Impression』",
+   "v": "UCvifl5d0rXcN-lo-LAb1hzQ:singles",
+   "y": 2023
+  },
   "MPREb_lkpNmFEHVVc": {
    "d": "2026-12-07",
    "s": "baseline",
@@ -5251,6 +7106,24 @@
    "s": "baseline",
    "t": "THE IDOLM@STER MILLION THE@TER GENERATION 04 プリンセススターズ",
    "v": "UCIG_SSQB9O7HM-4AAQCNqPg:singles"
+  },
+  "MPREb_m6AyUbAhFHV": {
+   "d": "2026-12-22",
+   "h": "373b851aab49",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SHINY COLORS PANOR@MA WING 05",
+   "v": "UCzh_GOBDOuOUyOJYo7gUs8w:singles",
+   "y": 2022
+  },
+  "MPREb_mBxzs6R7GUz": {
+   "d": "2026-12-22",
+   "h": "7b1ed0939404",
+   "r": "year",
+   "s": "stale",
+   "t": "VOY@GER (シャイニーカラーズ盤)",
+   "v": "UCUa1cpOMIjQ69vruBMvbuPA:singles",
+   "y": 2021
   },
   "MPREb_mDz9qUlJNtm": {
    "d": "2026-12-07",
@@ -5270,11 +7143,30 @@
    "t": "THE IDOLM@STER SideM WakeMini! MUSIC COLLECTION 03",
    "v": "UCVKbzQSyS2SJZ5uppOh0BGw:albums"
   },
+  "MPREb_mI7SOCeoL8l": {
+   "d": "2026-12-22",
+   "h": "1dc5bc5b8ca9",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER MILLION ANIMATION THE@TER MILLIONSTARS Team3rd 『オレンジノキオク』",
+   "v": "UCP2o9xI2IoJkLkF0d3B7vvg:singles",
+   "y": 2023
+  },
+  "MPREb_mIXNtSDMu1v": {
+   "d": "2026-12-22",
+   "h": "004d1164b238",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SHINY COLORS BRILLI@NT WING 01 Spread the Wings!! (2023 Ver.)",
+   "v": "UCUa1cpOMIjQ69vruBMvbuPA:singles",
+   "y": 2023
+  },
   "MPREb_mMm9Pr6QdNq": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "ENDLESS DANCE (葛城リーリヤ・倉本千奈・姫崎莉波 ver.)",
-   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles"
+   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles",
+   "y": 2025
   },
   "MPREb_mNWwNaFZLV8": {
    "d": "2026-12-07",
@@ -5296,9 +7188,11 @@
   },
   "MPREb_mW49IbTgBZH": {
    "d": "2026-12-07",
+   "h": "6ef74a6c46cd",
    "s": "baseline",
    "t": "THE IDOLM@STER SideM ～P@SSION CHALLENGE We are 315！～ MONTHLY THEME SONG 01 S.E.M",
-   "v": "UCXHCXOiLmbbon3OrLy7eWvg:singles"
+   "v": "UCXHCXOiLmbbon3OrLy7eWvg:singles",
+   "y": 2025
   },
   "MPREb_me66W5k44ag": {
    "d": "2026-12-07",
@@ -5312,6 +7206,15 @@
    "t": "THE IDOLM@STER SideM NEW STAGE EPISODE：05 Beit",
    "v": "UCptKnLl5JSuD6LL_PWn89Rg:singles"
   },
+  "MPREb_mg8H7n1G5Uu": {
+   "d": "2026-12-22",
+   "h": "eb86eddbe383",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SideM WORLD TRE@SURE 10",
+   "v": "UC8lx4ki7KmyAntkaf_xi35w:singles",
+   "y": 2019
+  },
   "MPREb_mgcHoMqaSBd": {
    "d": "2026-12-07",
    "s": "baseline",
@@ -5323,6 +7226,15 @@
    "s": "baseline",
    "t": "ROCO In Concert: Friends",
    "v": "UCzfhXwT6OpbyMkadgwHSEKA:albums"
+  },
+  "MPREb_mlG5bZGy6e4": {
+   "d": "2026-12-22",
+   "h": "05369092448b",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SideM ST@RTING LINE-09 神速一魂",
+   "v": "UCLsKNhPQy8mdnvLuQIv_qbw:singles",
+   "y": 2016
   },
   "MPREb_mrE4x0bCMuH": {
    "d": "2026-12-07",
@@ -5352,7 +7264,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "メクルメ",
-   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles"
+   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles",
+   "y": 2024
   },
   "MPREb_mxhZ8KVOfWL": {
    "d": "2026-12-07",
@@ -5362,15 +7275,18 @@
   },
   "MPREb_mze20GV8c4h": {
    "d": "2026-12-07",
+   "h": "f3a16d671391",
    "s": "baseline",
    "t": "THE IDOLM@STER CINDERELLA GIRLS STARLIGHT MASTER for the NEXT! SERIES GAME VERSI",
-   "v": "search:THE IDOLM@STER CINDERELLA GIRLS"
+   "v": "search:THE IDOLM@STER CINDERELLA GIRLS",
+   "y": 2023
   },
   "MPREb_nBX838QRyv2": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER SHINY COLORS 乱舞る / 疾風ザブングル",
-   "v": "UCxiww0tSnRkdUWxTRn5QhQw:singles"
+   "v": "UCxiww0tSnRkdUWxTRn5QhQw:singles",
+   "y": 2026
   },
   "MPREb_nE9J4Dujwvu": {
    "d": "2026-12-07",
@@ -5394,7 +7310,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "海奏ララバイ",
-   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles"
+   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles",
+   "y": 2026
   },
   "MPREb_nIYQuBIj25V": {
    "d": "2026-12-07",
@@ -5404,9 +7321,11 @@
   },
   "MPREb_nIZLN85XfDv": {
    "d": "2026-12-07",
+   "h": "447e199f7493",
    "s": "baseline",
    "t": "THE IDOLM@STER CINDERELLA GIRLS STARLIGHT MASTER SERIES GAME VERSION SONG COLLEC",
-   "v": "search:THE IDOLM@STER CINDERELLA GIRLS"
+   "v": "search:THE IDOLM@STER CINDERELLA GIRLS",
+   "y": 2023
   },
   "MPREb_nLiKoXuB4RI": {
    "d": "2026-12-07",
@@ -5420,6 +7339,15 @@
    "t": "THE IDOLM@STER SideM CIRCLE OF DELIGHT 01 C.FIRST",
    "v": "UCUPYZxMkzMdHY69QuoJjN1Q:singles"
   },
+  "MPREb_nQrmjmQ9QWn": {
+   "d": "2026-12-22",
+   "h": "d04c8d126594",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SideM NEW STAGE EPISODE：10 Legenders",
+   "v": "UChe_taXxF7tPtOLpAexXwvA:singles",
+   "y": 2021
+  },
   "MPREb_nY9YeRB0ylE": {
    "d": "2026-12-07",
    "s": "baseline",
@@ -5431,6 +7359,15 @@
    "s": "baseline",
    "t": "THE IDOLM@STER MILLION LIVE! M@STER SPARKLE 04",
    "v": "search:THE IDOLM@STER MILLION LIVE!"
+  },
+  "MPREb_ngt9TgJdxiM": {
+   "d": "2026-12-22",
+   "h": "6c4912a4dca0",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SideM 49 ELEMENTS -07 Altessimo",
+   "v": "UCqud6gIHeV9veUfAkhOyvVw:singles",
+   "y": 2023
   },
   "MPREb_njTVgrjRuZr": {
    "d": "2026-12-07",
@@ -5444,6 +7381,33 @@
    "t": "THE IDOLM@STER CINDERELLA MASTER 011 小日向美穂",
    "v": "search:CINDERELLA MASTER"
   },
+  "MPREb_nmIAfwipoKQ": {
+   "d": "2026-12-22",
+   "h": "7a8bc0238d53",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER MILLION THE@TER SEASON BRIGHT DIAMOND",
+   "v": "UCC9ZANmUzbiwjkVxe2N87bg:singles",
+   "y": 2021
+  },
+  "MPREb_nomF9aUTuSp": {
+   "d": "2026-12-22",
+   "h": "fddfeb2f4b0e",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SideM NEW STAGE EPISODE：08 High×Joker",
+   "v": "UC5cVLttX6oxMYb5v4Pt4SwA:singles",
+   "y": 2021
+  },
+  "MPREb_ntHnUd5h2AU": {
+   "d": "2026-12-22",
+   "h": "9e47b0539396",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER MILLION THE@TER WAVE 14 TRICK＆TREAT",
+   "v": "UC_UR9tibBg1xrMENQTZ2YNA:singles",
+   "y": 2021
+  },
   "MPREb_nu7RohtQSlm": {
    "d": "2026-12-07",
    "s": "baseline",
@@ -5454,7 +7418,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "ENDLESS DANCE (花海佑芽・秦谷美鈴・十王星南 ver.)",
-   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles"
+   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles",
+   "y": 2025
   },
   "MPREb_o74R4myoHp2": {
    "d": "2026-12-07",
@@ -5466,7 +7431,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "ソライロ！ (vα-liv ver)",
-   "v": "UCIshq0MIWnXMJ6WJDvoOaNA:singles"
+   "v": "UCIshq0MIWnXMJ6WJDvoOaNA:singles",
+   "y": 2026
   },
   "MPREb_oF1H3bcPULF": {
    "d": "2026-12-07",
@@ -5478,7 +7444,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "nazonazo",
-   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles"
+   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles",
+   "y": 2026
   },
   "MPREb_oSQSNYUPbsA": {
    "d": "2026-12-07",
@@ -5488,9 +7455,29 @@
   },
   "MPREb_oSjO0hsh58U": {
    "d": "2026-12-07",
+   "h": "ca42ea3db9a5",
    "s": "baseline",
    "t": "THE IDOLM@STER SideM ～P@SSION CHALLENGE We are 315！～ MONTHLY THEME SONG 08 C.FIR",
-   "v": "UCUPYZxMkzMdHY69QuoJjN1Q:singles"
+   "v": "UCUPYZxMkzMdHY69QuoJjN1Q:singles",
+   "y": 2026
+  },
+  "MPREb_oXBdE10y7Bv": {
+   "d": "2026-12-22",
+   "h": "57b50fdaca23",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER MILLION ANIMATION THE@TER 『Rat A Tat!!!』",
+   "v": "UCJ7WPgO4wMT7nA-2VDSe7MA:singles",
+   "y": 2023
+  },
+  "MPREb_oXpARrgY2uw": {
+   "d": "2026-12-22",
+   "h": "23192bcfff46",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER MILLION THE@TER WAVE 05 ARCANA",
+   "v": "UCKqgizDdt7_MFcKB0k_JlEQ:singles",
+   "y": 2020
   },
   "MPREb_oXvCKgrk5aX": {
    "d": "2026-12-07",
@@ -5502,13 +7489,33 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER CINDERELLA MASTER 018 安部菜々",
-   "v": "search:CINDERELLA MASTER"
+   "v": "search:CINDERELLA MASTER",
+   "y": 2013
+  },
+  "MPREb_odsr51JrF7m": {
+   "d": "2026-12-22",
+   "h": "0a31c66b3e26",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SideM GROWING SIGN@L 17 Beit",
+   "v": "UCptKnLl5JSuD6LL_PWn89Rg:singles",
+   "y": 2023
   },
   "MPREb_oiiAOl0Aqt9": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "コンテンポラリのダンス",
-   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles"
+   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles",
+   "y": 2025
+  },
+  "MPREb_ooP8JbmXykZ": {
+   "d": "2026-12-22",
+   "h": "f088b96397d4",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER MILLION THE@TER GENERATION 07 トゥインクルリズム",
+   "v": "UC1ldPQ3QvXCk4MtA21XkDBg:singles",
+   "y": 2018
   },
   "MPREb_orbkUHBOoUz": {
    "d": "2026-12-07",
@@ -5516,17 +7523,29 @@
    "t": "THE IDOLM@STER MILLION LIVE! SPECIAL SOLO RECORDS 菊地 真",
    "v": "search:THE IDOLM@STER MILLION LIVE!"
   },
+  "MPREb_p2P9d2x0hhM": {
+   "d": "2026-12-22",
+   "h": "aad21e6bc1f9",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SideM GROWING SIGN@L 13 S.E.M",
+   "v": "UCXHCXOiLmbbon3OrLy7eWvg:singles",
+   "y": 2022
+  },
   "MPREb_p6zoUu9eA4c": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER SHINY COLORS \"円環 -Halo around-\" 04",
-   "v": "UCfTXSToxt6NK3qfnrb1rD0w:singles"
+   "v": "UCfTXSToxt6NK3qfnrb1rD0w:singles",
+   "y": 2025
   },
   "MPREb_p7U5YjNHFHs": {
    "d": "2026-12-07",
+   "h": "0c50145a7efe",
    "s": "baseline",
    "t": "THE IDOLM@STER SideM ～P@SSION CHALLENGE We are 315！～ MONTHLY THEME SONG 09 Legen",
-   "v": "UChe_taXxF7tPtOLpAexXwvA:singles"
+   "v": "UChe_taXxF7tPtOLpAexXwvA:singles",
+   "y": 2026
   },
   "MPREb_p83naLbqsHY": {
    "d": "2026-12-07",
@@ -5548,9 +7567,11 @@
   },
   "MPREb_pPsRTdjgloG": {
    "d": "2026-12-07",
+   "h": "3b4993178c40",
    "s": "baseline",
    "t": "THE IDOLM@STER CINDERELLA GIRLS STARLIGHT MASTER PLATINUM NUMBER 02 UNIQU3 VOICE",
-   "v": "search:STARLIGHT MASTER"
+   "v": "search:STARLIGHT MASTER",
+   "y": 2023
   },
   "MPREb_pRETzD99the": {
    "d": "2026-12-07",
@@ -5568,19 +7589,22 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "Ride on Beat",
-   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles"
+   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles",
+   "y": 2024
   },
   "MPREb_paiizG8T5Ri": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER SHINY COLORS \"円環 -Halo around-\" 02",
-   "v": "UC_9lRSEV-FmR2w67H7kURrA:singles"
+   "v": "UC_9lRSEV-FmR2w67H7kURrA:singles",
+   "y": 2025
   },
   "MPREb_paoVWAhZ8lh": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER CINDERELLA MASTER 009 城ヶ崎美嘉",
-   "v": "UCK_0VadymTegz-ddlEwn3Pg:singles"
+   "v": "UCK_0VadymTegz-ddlEwn3Pg:singles",
+   "y": 2012
   },
   "MPREb_pjW9kxzKsOd": {
    "d": "2026-12-07",
@@ -5604,31 +7628,46 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER SideM F@NTASTIC COMBINATION～PINATATIME!!～ High×Joker",
-   "v": "UCWznNgl7l9uIRKsa6odMGwA:singles"
+   "v": "UCWznNgl7l9uIRKsa6odMGwA:singles",
+   "y": 2025
   },
   "MPREb_psHPj6H3X9X": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER CINDERELLA GIRLS STARLIGHT MASTER PLATINUM NUMBER 11 悠久星涼",
-   "v": "search:STARLIGHT MASTER"
+   "v": "search:STARLIGHT MASTER",
+   "y": 2023
   },
   "MPREb_psewbVS4M8j": {
    "d": "2026-12-07",
+   "h": "a8ee4170929b",
    "s": "baseline",
    "t": "THE IDOLM@STER CINDERELLA GIRLS STARLIGHT MASTER CRYSTAL QUALIA 04 We wish your ",
-   "v": "search:THE IDOLM@STER CINDERELLA GIRLS"
+   "v": "search:THE IDOLM@STER CINDERELLA GIRLS",
+   "y": 2025
   },
   "MPREb_pyNi27tUNAR": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER SideM ～P@SSION CHALLENGE We are 315！～ MONTHLY THEME SONG 03 W",
-   "v": "UCpEw8Vxb9q3wf6AflOE2znA:singles"
+   "v": "UCpEw8Vxb9q3wf6AflOE2znA:singles",
+   "y": 2026
   },
   "MPREb_q6gWtlZ239Y": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "One Live One Love",
-   "v": "UC_9lRSEV-FmR2w67H7kURrA:singles"
+   "v": "UC_9lRSEV-FmR2w67H7kURrA:singles",
+   "y": 2026
+  },
+  "MPREb_qC6VvmokIer": {
+   "d": "2026-12-22",
+   "h": "4d259d261c9e",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SHINY COLORS PANOR@MA WING 03",
+   "v": "UCuwUNPxhzcAfMJbH7pZAUnQ:singles",
+   "y": 2022
   },
   "MPREb_qF6xup0KKz9": {
    "d": "2026-12-07",
@@ -5642,17 +7681,53 @@
    "t": "THE IDOLM@STER MILLION THE@TER GENERATION 16 ピコピコプラネッツ",
    "v": "UCWVnquoPgpVwcvTfHaBatcA:singles"
   },
+  "MPREb_qIt1c8then9": {
+   "d": "2026-12-22",
+   "h": "f3ae9ae7d952",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SideM GROWING SIGN@L 12 Jupiter",
+   "v": "UCTKxWvhpxHF7H1KZhgEFjiw:singles",
+   "y": 2022
+  },
   "MPREb_qJtLdDPLOIF": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER SideM 5th ANNIVERSARY 01 PRIDE STAR",
    "v": "UCSIAkx-abpo8LnwJN70uLgQ:singles"
   },
+  "MPREb_qSAiVikrvhv": {
+   "d": "2026-12-22",
+   "h": "d83dc9add449",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER MILLION THE@TER GENERATION 18 765PRO ALLSTARS",
+   "v": "UCEelc6XW8CJsSyS4yVBYruw:singles",
+   "y": 2019
+  },
+  "MPREb_qSqKMoxxeeR": {
+   "d": "2026-12-22",
+   "h": "6f59bbffc9d9",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER MILLION THE@TER WAVE 06 花咲夜",
+   "v": "UCjPTITAjGXxWpASsGah2TDg:singles",
+   "y": 2020
+  },
   "MPREb_qTX1dY9oD3k": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER SHINY COLORS Song for Prism 裸足じゃイラレナイ / 明日もBeautiful Day【放課後クライマッ",
    "v": "UCzh_GOBDOuOUyOJYo7gUs8w:singles"
+  },
+  "MPREb_qZHxFGOWEcR": {
+   "d": "2026-12-22",
+   "h": "f9a69a74eed3",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER MILLION LIVE!「グッドサイン」",
+   "v": "UCQPlsLuX7p_DJ0-UtGdY78A:singles",
+   "y": 2023
   },
   "MPREb_qc8B625uc60": {
    "d": "2026-12-07",
@@ -5664,7 +7739,17 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "Growing Smiles！ (M@STER EXPO LIVE SHOWCASE Side P@SSION!!! Ver.)",
-   "v": "UCuKvZUTAqC2_I3j6BaZnxJA:singles"
+   "v": "UCuKvZUTAqC2_I3j6BaZnxJA:singles",
+   "y": 2024
+  },
+  "MPREb_qoqx5eRUd73": {
+   "d": "2026-12-22",
+   "h": "47674f3a6476",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SHINY COLORS BRILLI@NT WING 05 アルストロメリア",
+   "v": "UCzh_GOBDOuOUyOJYo7gUs8w:singles",
+   "y": 2018
   },
   "MPREb_qqYvph5n067": {
    "d": "2026-12-07",
@@ -5696,6 +7781,24 @@
    "t": "THE IDOLM@STER CINDERELLA GIRLS STARLIGHT MASTER HEART TICKER! 03 HALLOWEEN GAME",
    "v": "search:STARLIGHT MASTER"
   },
+  "MPREb_r9Xcu5BOcj5": {
+   "d": "2026-12-22",
+   "h": "335aeb53d1df",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER MILLION THE@TER WAVE 03 Xs",
+   "v": "UCMyDIiZqDsrh97C8W2F9SLw:singles",
+   "y": 2019
+  },
+  "MPREb_rAfNLpAOwKB": {
+   "d": "2026-12-22",
+   "h": "06217ae0aaad",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SideM ST@RTING LINE-12 THE 虎牙道",
+   "v": "UCdXGCZ3ykTjSyE0NF7iRmlA:singles",
+   "y": 2016
+  },
   "MPREb_rCSkr9U6C2P": {
    "d": "2026-12-07",
    "s": "baseline",
@@ -5706,13 +7809,15 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER SideM Jupiter's Trajectory",
-   "v": "UCTKxWvhpxHF7H1KZhgEFjiw:singles"
+   "v": "UCTKxWvhpxHF7H1KZhgEFjiw:singles",
+   "y": 2025
   },
   "MPREb_rKh5WCordgH": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER CINDERELLA GIRLS STARLIGHT MASTER HEART TICKER! 10 流星浪漫",
-   "v": "search:THE IDOLM@STER CINDERELLA GIRLS"
+   "v": "search:THE IDOLM@STER CINDERELLA GIRLS",
+   "y": 2024
   },
   "MPREb_rNCAJuKm9D0": {
    "d": "2026-12-07",
@@ -5724,7 +7829,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER MILLION BATTLE OF THE@TER 02 Luvliminal image",
-   "v": "UC0aoihGUTx0lUkYH3kle4PQ:singles"
+   "v": "UC0aoihGUTx0lUkYH3kle4PQ:singles",
+   "y": 2025
   },
   "MPREb_rUpBuK46vFn": {
    "d": "2026-12-07",
@@ -5754,25 +7860,38 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "L.U.V",
-   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles"
+   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles",
+   "y": 2024
+  },
+  "MPREb_reDbOLh6E4Q": {
+   "d": "2026-12-22",
+   "h": "abf4eef4908f",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SideM ANIMATION PROJECT 03 From Teacher To Future!",
+   "v": "UCXHCXOiLmbbon3OrLy7eWvg:singles",
+   "y": 2017
   },
   "MPREb_rk53LyLR57p": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "真っ白いページと水彩の主人公",
-   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles"
+   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles",
+   "y": 2026
   },
   "MPREb_rk86XaTUfmJ": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER CINDERELLA GIRLS STARLIGHT MASTER PLATINUM NUMBER 08 ミライコンパス",
-   "v": "search:STARLIGHT MASTER"
+   "v": "search:STARLIGHT MASTER",
+   "y": 2023
   },
   "MPREb_rkdLDy9cKjG": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "Superlative",
-   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles"
+   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles",
+   "y": 2026
   },
   "MPREb_rlRb5KPXBV7": {
    "d": "2026-12-07",
@@ -5802,13 +7921,15 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER SHINY COLORS Song for Prism カウントダウンラブ / KAWAII♡めたもる交響曲",
-   "v": "UCsZFj2Tn5iZzOfgpl4I-BUg:singles"
+   "v": "UCsZFj2Tn5iZzOfgpl4I-BUg:singles",
+   "y": 2026
   },
   "MPREb_s0Ky7HVAcOB": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "プリズムフレア",
-   "v": "UCUa1cpOMIjQ69vruBMvbuPA:singles"
+   "v": "UCUa1cpOMIjQ69vruBMvbuPA:singles",
+   "y": 2024
   },
   "MPREb_sBZfjrUzxTf": {
    "d": "2026-12-07",
@@ -5820,13 +7941,41 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER CINDERELLA GIRLS STARLIGHT MASTER PLATINUM NUMBER 13 ノートの中のテラリウム",
-   "v": "search:STARLIGHT MASTER"
+   "v": "search:STARLIGHT MASTER",
+   "y": 2023
   },
   "MPREb_sJarsuoD1QO": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "ROCO In Concert: Flamenco",
    "v": "UCzfhXwT6OpbyMkadgwHSEKA:albums"
+  },
+  "MPREb_sNZ7u6ngFKd": {
+   "d": "2026-12-22",
+   "h": "ac6a023ed7b5",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SHINY COLORS BRILLI@NT WING 02 ヒカリのdestination",
+   "v": "UCfTXSToxt6NK3qfnrb1rD0w:singles",
+   "y": 2018
+  },
+  "MPREb_sOZEgUTwiYP": {
+   "d": "2026-12-22",
+   "h": "4191085011f6",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SHINY COLORS PANOR@MA WING 07",
+   "v": "UCJJboB0JiA0j59bgS9IVlOQ:singles",
+   "y": 2022
+  },
+  "MPREb_sR9v9qBAWai": {
+   "d": "2026-12-22",
+   "h": "7499af4227cd",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER MILLION ANIMATION THE@TER MILLIONSTARS Team6th 『Unknown Boxの開き方』",
+   "v": "UC36XV3SkfPdOCPKZB93QgjQ:singles",
+   "y": 2023
   },
   "MPREb_sYedYOqcXkD": {
    "d": "2026-12-07",
@@ -5862,13 +8011,24 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "Elara (20 Minute Relaxation)",
-   "v": "UChXktunyjunPOCiF7YUH3Tg:singles"
+   "v": "UChXktunyjunPOCiF7YUH3Tg:singles",
+   "y": 2026
   },
   "MPREb_t6ofXxLdTXh": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER SHINY COLORS Song for Prism 時限式狂騒ワンダーランド / LINKs【ストレイライト盤】",
-   "v": "UCuwUNPxhzcAfMJbH7pZAUnQ:singles"
+   "v": "UCuwUNPxhzcAfMJbH7pZAUnQ:singles",
+   "y": 2024
+  },
+  "MPREb_t7WYJ9Fik6o": {
+   "d": "2026-12-22",
+   "h": "3ce77c5bec05",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SideM F@NTASTIC COMBINATION～CONNECTIME!!!!～ -共鳴和音- 彩",
+   "v": "UCqud6gIHeV9veUfAkhOyvVw:singles",
+   "y": 2024
   },
   "MPREb_t8iRQvOJRx7": {
    "d": "2026-12-07",
@@ -5880,7 +8040,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER SideM F@NTASTIC COMBINATION～AtoZto!!～ Jupiter",
-   "v": "UC8yYzN_CcTja9XA7vePlVwA:singles"
+   "v": "UC8yYzN_CcTja9XA7vePlVwA:singles",
+   "y": 2025
   },
   "MPREb_tAcfNqMzZ6p": {
    "d": "2026-12-07",
@@ -5894,6 +8055,15 @@
    "t": "THE IDOLM@STER SideM GROWING SIGN@L 06 彩",
    "v": "UCN4h8f1lmfaT2on91MNRMVQ:singles"
   },
+  "MPREb_tJQXfRUUTmP": {
+   "d": "2026-12-22",
+   "h": "cc65cbf0fa9b",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER MILLION THE@TER WAVE 17 ARMooo",
+   "v": "UCcwkrYjEZGiRfIi-EjHJO9A:singles",
+   "y": 2021
+  },
   "MPREb_tPMQR6ssWBx": {
    "d": "2026-12-07",
    "s": "baseline",
@@ -5902,15 +8072,18 @@
   },
   "MPREb_tV2LLZ0uMZB": {
    "d": "2026-12-07",
+   "h": "4ccc0f5301a2",
    "s": "baseline",
    "t": "THE IDOLM@STER CINDERELLA GIRLS STARLIGHT MASTER HEART TICKER! 05 Teeenage☆Groov",
-   "v": "search:STARLIGHT MASTER"
+   "v": "search:STARLIGHT MASTER",
+   "y": 2024
   },
   "MPREb_tVVfuekRBV3": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER CINDERELLA MASTER 058-060 黒埼ちとせ・砂塚あきら・久川凪",
-   "v": "search:CINDERELLA MASTER"
+   "v": "search:CINDERELLA MASTER",
+   "y": 2021
   },
   "MPREb_tZHXtw2nemv": {
    "d": "2026-12-07",
@@ -5920,9 +8093,20 @@
   },
   "MPREb_ti1XNtOL3y5": {
    "d": "2026-12-07",
+   "h": "82c41af249c7",
    "s": "baseline",
    "t": "THE IDOLM@STER CINDERELLA GIRLS STARLIGHT MASTER CRYSTAL QUALIA 03 EPHEMERAL AЯR",
-   "v": "search:THE IDOLM@STER CINDERELLA GIRLS"
+   "v": "search:THE IDOLM@STER CINDERELLA GIRLS",
+   "y": 2025
+  },
+  "MPREb_tjE4sD7xLKD": {
+   "d": "2026-12-22",
+   "h": "79ce26d53715",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SHINY COLORS PANOR@MA WING 08",
+   "v": "UCJ3NJqGQff4T7PJeIc1NhBw:singles",
+   "y": 2022
   },
   "MPREb_tkS8Bv29S46": {
    "d": "2026-12-07",
@@ -5930,11 +8114,31 @@
    "t": "Hardcore Toyworld (GAME VERSION)",
    "v": "UCFmuin_8bbOyLZE9UgThBrQ:singles"
   },
+  "MPREb_tkthhcTy1mR": {
+   "d": "2026-12-22",
+   "h": "7d8e44df91ae",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SideM GROWING SIGN@L 11 神速一魂",
+   "v": "UCLsKNhPQy8mdnvLuQIv_qbw:singles",
+   "y": 2022
+  },
+  "MPREb_tlhP0foqxu0": {
+   "d": "2026-12-22",
+   "h": "0f7f232e021a",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SideM 49 ELEMENTS -06 THE 虎牙道",
+   "v": "UCdXGCZ3ykTjSyE0NF7iRmlA:albums",
+   "y": 2022
+  },
   "MPREb_toKKPD6kwE9": {
    "d": "2026-12-07",
+   "h": "b82ca9cd001c",
    "s": "baseline",
    "t": "THE IDOLM@STER SideM ～P@SSION CHALLENGE We are 315！～ MONTHLY THEME SONG 04 DRAMA",
-   "v": "UCo3aMZvZKGRh0WM-1nspObQ:singles"
+   "v": "UCo3aMZvZKGRh0WM-1nspObQ:singles",
+   "y": 2026
   },
   "MPREb_trCrxaNu4uF": {
    "d": "2026-12-07",
@@ -5947,6 +8151,24 @@
    "s": "baseline",
    "t": "THE IDOLM@STER CINDERELLA GIRLS STARLIGHT MASTER R/LOCK ON! 11 メモリーブロッサム",
    "v": "search:THE IDOLM@STER CINDERELLA GIRLS"
+  },
+  "MPREb_ttoZnW4b5ZY": {
+   "d": "2026-12-22",
+   "h": "b71bc3fae4ed",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SHINY COLORS PANOR@MA WING 04",
+   "v": "UCxiww0tSnRkdUWxTRn5QhQw:singles",
+   "y": 2022
+  },
+  "MPREb_tuSQDZBvM1N": {
+   "d": "2026-12-22",
+   "h": "8ceb17340eac",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SideM GROWING SIGN@L 01 Growing Smiles！",
+   "v": "UCSIAkx-abpo8LnwJN70uLgQ:albums",
+   "y": 2021
   },
   "MPREb_tuX4P0LTeye": {
    "d": "2026-12-07",
@@ -5970,19 +8192,32 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "修楽旅行 (倉本千奈・紫雲清夏・十王星南・秦谷美鈴 ver.)",
-   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles"
+   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles",
+   "y": 2026
   },
   "MPREb_uA0bqjrUkIg": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "HIGH ABOVE",
-   "v": "UChXktunyjunPOCiF7YUH3Tg:singles"
+   "v": "UChXktunyjunPOCiF7YUH3Tg:singles",
+   "y": 2026
   },
   "MPREb_uDR2zBuE6Hv": {
    "d": "2026-12-07",
+   "h": "c1deea8048a3",
    "s": "baseline",
    "t": "THE IDOLM@STER CINDERELLA GIRLS STARLIGHT MASTER SERIES GAME VERSION SONG COLLEC",
-   "v": "search:THE IDOLM@STER CINDERELLA GIRLS"
+   "v": "search:THE IDOLM@STER CINDERELLA GIRLS",
+   "y": 2023
+  },
+  "MPREb_uDa8vNAH7pD": {
+   "d": "2026-12-22",
+   "h": "021bb445e511",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SideM GROWING SIGN@L 18 High×Joker",
+   "v": "UC5cVLttX6oxMYb5v4Pt4SwA:singles",
+   "y": 2023
   },
   "MPREb_uGfabDk5kKo": {
    "d": "2026-12-07",
@@ -6006,13 +8241,15 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER MILLION LIVE! 7Days A Week!!",
-   "v": "UCQPlsLuX7p_DJ0-UtGdY78A:albums"
+   "v": "UCQPlsLuX7p_DJ0-UtGdY78A:albums",
+   "y": 2024
   },
   "MPREb_uNp7ZTIRwH1": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER CINDERELLA GIRLS STARLIGHT MASTER CRYSTAL QUALIA 05 スマイルファンタジー",
-   "v": "search:THE IDOLM@STER CINDERELLA GIRLS"
+   "v": "search:THE IDOLM@STER CINDERELLA GIRLS",
+   "y": 2025
   },
   "MPREb_uOakSwynI8w": {
    "d": "2026-12-07",
@@ -6020,11 +8257,21 @@
    "t": "THE IDOLM@STER MILLION LIVE! SPECIAL SOLO RECORDS ジュリア",
    "v": "search:THE IDOLM@STER MILLION LIVE!"
   },
+  "MPREb_uQyLVVY0LqN": {
+   "d": "2026-12-22",
+   "h": "1b24e5eb7f15",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SideM 5th ANNIVERSARY 01 PRIDE STAR",
+   "v": "UCSIAkx-abpo8LnwJN70uLgQ:singles",
+   "y": 2019
+  },
   "MPREb_uVHmwZwZILz": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER CINDERELLA GIRLS STARLIGHT MASTER HEART TICKER! 12 モラトリアム",
-   "v": "search:STARLIGHT MASTER"
+   "v": "search:STARLIGHT MASTER",
+   "y": 2024
   },
   "MPREb_uWOIhMZ0bM1": {
    "d": "2026-12-07",
@@ -6032,11 +8279,29 @@
    "t": "THE IDOLM@STER 765PRO LIVE THE@TER COLLECTION Vol.2",
    "v": "UCEelc6XW8CJsSyS4yVBYruw:albums"
   },
+  "MPREb_uZAKtJIHvC9": {
+   "d": "2026-12-22",
+   "h": "e7891c69a3b3",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SideM 3rd ANNIVERSARY 02",
+   "v": "UC8yYzN_CcTja9XA7vePlVwA:singles",
+   "y": 2018
+  },
   "MPREb_uhZn9w5rc1T": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER CINDERELLA GIRLS U149 ANIMATION MASTER 07 ORIGINAL SOUNDTRACK",
    "v": "search:THE IDOLM@STER CINDERELLA GIRLS"
+  },
+  "MPREb_uij3gXzKaqY": {
+   "d": "2026-12-22",
+   "h": "6813691d130f",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SHINY COLORS L@YERED WING 01 (2023 Ver.)",
+   "v": "UCUa1cpOMIjQ69vruBMvbuPA:singles",
+   "y": 2023
   },
   "MPREb_umyUG7nerG0": {
    "d": "2026-12-07",
@@ -6050,6 +8315,15 @@
    "t": "THE IDOLM@STER CINDERELLA MASTER 047 松永涼",
    "v": "UC2wuQ8ZHNevFnDMhy0_PxVg:singles"
   },
+  "MPREb_utr3nuVINoF": {
+   "d": "2026-12-22",
+   "h": "2ccb80685299",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SideM NEW STAGE EPISODE：02 THE 虎牙道",
+   "v": "UCdXGCZ3ykTjSyE0NF7iRmlA:singles",
+   "y": 2020
+  },
   "MPREb_uvcXHBG1zqr": {
    "d": "2026-12-07",
    "s": "baseline",
@@ -6060,7 +8334,17 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER SHINY COLORS Song for Prism After Run / mellow mellow【アルストロメリア盤】",
-   "v": "UCzh_GOBDOuOUyOJYo7gUs8w:singles"
+   "v": "UCzh_GOBDOuOUyOJYo7gUs8w:singles",
+   "y": 2024
+  },
+  "MPREb_v0W3PE9V2LN": {
+   "d": "2026-12-22",
+   "h": "934af1ea2963",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SHINY COLORS L@YERED WING 06",
+   "v": "UC_9lRSEV-FmR2w67H7kURrA:singles",
+   "y": 2021
   },
   "MPREb_v2ZrWaLLKU5": {
    "d": "2026-12-07",
@@ -6074,6 +8358,15 @@
    "t": "ソワレ",
    "v": "UCMGIVyW7wKX_Wzo5HeahZbA:singles"
   },
+  "MPREb_v8jR2YRhyDe": {
+   "d": "2026-12-22",
+   "h": "0ce1dc1d2ea7",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SideM NEW STAGE EPISODE：13 S.E.M",
+   "v": "UCXHCXOiLmbbon3OrLy7eWvg:singles",
+   "y": 2021
+  },
   "MPREb_v9PSzSC3qLN": {
    "d": "2026-12-07",
    "s": "baseline",
@@ -6084,13 +8377,32 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "そのままで (GAME VERSION)",
-   "v": "UCyGqsrNZx0LkOofiU8NiEjg:singles"
+   "v": "UCyGqsrNZx0LkOofiU8NiEjg:singles",
+   "y": 2025
+  },
+  "MPREb_vBxCyefo1sf": {
+   "d": "2026-12-22",
+   "h": "d4ac68e26753",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SHINY COLORS Synthe-Side 03",
+   "v": "UCzh_GOBDOuOUyOJYo7gUs8w:albums",
+   "y": 2022
   },
   "MPREb_vCdyQLwqM5h": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER MILLION LIVE! SPECIAL SOLO RECORDS 矢吹可奈",
    "v": "search:THE IDOLM@STER MILLION LIVE!"
+  },
+  "MPREb_vIHxq6hynOe": {
+   "d": "2026-12-22",
+   "h": "12ed4d06df6b",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SHINY COLORS PANOR@MA WING 06",
+   "v": "UC_9lRSEV-FmR2w67H7kURrA:singles",
+   "y": 2022
   },
   "MPREb_vJbjl3lIger": {
    "d": "2026-12-07",
@@ -6110,17 +8422,29 @@
    "t": "THE IDOLM@STER MILLION MOVEMENT OF STARDOM ROAD 06 Sky Survive",
    "v": "UCS8yYAINBMjdUkCXj-Nxvjg:singles"
   },
+  "MPREb_vNTmo07zsHm": {
+   "d": "2026-12-22",
+   "h": "5538a10aeaaa",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER MILLION THE@TER WAVE 01 Flyers!!!",
+   "v": "UCQPlsLuX7p_DJ0-UtGdY78A:singles",
+   "y": 2019
+  },
   "MPREb_vOVFEeIFXEq": {
    "d": "2026-12-07",
+   "h": "28570e2bf8d6",
    "s": "baseline",
    "t": "THE IDOLM@STER SHINY COLORS Song for Prism Real Mind Shakes / THE LAST PRIDE【アンテ",
-   "v": "UCuwUNPxhzcAfMJbH7pZAUnQ:singles"
+   "v": "UCuwUNPxhzcAfMJbH7pZAUnQ:singles",
+   "y": 2025
   },
   "MPREb_vPRFvy6qk48": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER CINDERELLA GIRLS STARLIGHT MASTER 11〜20 GAME VERSION",
-   "v": "search:THE IDOLM@STER"
+   "v": "search:THE IDOLM@STER",
+   "y": 2022
   },
   "MPREb_vQ2gbLyMjAt": {
    "d": "2026-12-07",
@@ -6150,7 +8474,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "小さな野望",
-   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles"
+   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles",
+   "y": 2024
   },
   "MPREb_vmT60uuxkBB": {
    "d": "2026-12-07",
@@ -6164,6 +8489,15 @@
    "t": "THE IDOLM@STER CINDERELLA MASTER 064-066 西園寺琴歌・八神マキノ・南条光",
    "v": "UCzr8lBS5dMQXvTXmIk7olqQ:singles"
   },
+  "MPREb_vrOlyorl8jC": {
+   "d": "2026-12-22",
+   "h": "456ad4a6c070",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SideM GROWING SIGN@L 04 Café Parade",
+   "v": "UCWznNgl7l9uIRKsa6odMGwA:singles",
+   "y": 2022
+  },
   "MPREb_vrb1z7KcaBJ": {
    "d": "2026-12-07",
    "s": "baseline",
@@ -6176,17 +8510,45 @@
    "t": "THE IDOLM@STER MILLION MOVEMENT OF ASTROLOGIA 02 ilLUmiNAte!",
    "v": "UC6J0bvUFkL7DK7bX2UzPb2Q:singles"
   },
+  "MPREb_w2jGcxe0JNV": {
+   "d": "2026-12-22",
+   "h": "0727a54ccfad",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SideM ST@RTING LINE-02 DRAMATIC STARS",
+   "v": "UCo3aMZvZKGRh0WM-1nspObQ:singles",
+   "y": 2015
+  },
   "MPREb_w3Z6UxSGYLU": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "ともすれば、（中略）アイドル",
-   "v": "UCIshq0MIWnXMJ6WJDvoOaNA:singles"
+   "v": "UCIshq0MIWnXMJ6WJDvoOaNA:singles",
+   "y": 2024
+  },
+  "MPREb_w9ClCk6xzcZ": {
+   "d": "2026-12-22",
+   "h": "8fef8c93f8d2",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SHINY COLORS COLORFUL FE@THERS -SHHis-",
+   "v": "UCJ3NJqGQff4T7PJeIc1NhBw:singles",
+   "y": 2023
   },
   "MPREb_wCtQSuu7Q27": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER CINDERELLA MASTER 061 辻野あかり",
    "v": "search:CINDERELLA MASTER"
+  },
+  "MPREb_wFyUX3PI9dw": {
+   "d": "2026-12-22",
+   "h": "41757d171a39",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER MILLION THE@TER GENERATION 12 D/Zeal",
+   "v": "UCRk2BnlDmqGwFkfZFUb6EBQ:singles",
+   "y": 2018
   },
   "MPREb_wLRcgzLHUAg": {
    "d": "2026-12-07",
@@ -6200,6 +8562,33 @@
    "t": "THE IDOLM@STER MILLION ANIMATION THE@TER MILLIONSTARS Team1st 『Star Impression』",
    "v": "UCvifl5d0rXcN-lo-LAb1hzQ:singles"
   },
+  "MPREb_wPOIM0OHayh": {
+   "d": "2026-12-22",
+   "h": "92f792f0211a",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SideM 3rd ANNIVERSARY 03",
+   "v": "UCN4h8f1lmfaT2on91MNRMVQ:singles",
+   "y": 2018
+  },
+  "MPREb_wWNYKoGyfGI": {
+   "d": "2026-12-22",
+   "h": "a54b58fd73e5",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SHINY COLORS BRILLI@NT WING 03 バベルシティ・グレイス (2023 Ver.)",
+   "v": "UCuwUNPxhzcAfMJbH7pZAUnQ:singles",
+   "y": 2023
+  },
+  "MPREb_wapZ6zSyyEh": {
+   "d": "2026-12-22",
+   "h": "328b11e7fae8",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SHINY COLORS GR@DATE WING 01 (2023 Ver.)",
+   "v": "UCUa1cpOMIjQ69vruBMvbuPA:singles",
+   "y": 2023
+  },
   "MPREb_wbrdXo3S9KM": {
    "d": "2026-12-07",
    "s": "baseline",
@@ -6210,25 +8599,46 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "乱舞る",
-   "v": "UCxiww0tSnRkdUWxTRn5QhQw:singles"
+   "v": "UCxiww0tSnRkdUWxTRn5QhQw:singles",
+   "y": 2025
   },
   "MPREb_wkvkQQWBiZY": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "ミラクルナナウ(ﾟ∀ﾟ)！(有村麻央・紫雲清夏・篠澤広 ver.)",
-   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles"
+   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles",
+   "y": 2024
   },
   "MPREb_wl1KkMwZ4fE": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "カクシタワタシ",
-   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles"
+   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles",
+   "y": 2024
+  },
+  "MPREb_wnhZFdgn9ds": {
+   "d": "2026-12-22",
+   "h": "0f030e19eee3",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SHINY COLORS \"CANVAS\" 03",
+   "v": "UCxiww0tSnRkdUWxTRn5QhQw:singles",
+   "y": 2023
   },
   "MPREb_wo2u2g8RIba": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER MILLION LIVE! SPECIAL SOLO RECORDS 豊川風花",
    "v": "search:THE IDOLM@STER MILLION LIVE!"
+  },
+  "MPREb_wt2qxXE3F20": {
+   "d": "2026-12-22",
+   "h": "b25ae23c91f5",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER LIVE THE@TER FORWARD 01 Sunshine Rhythm",
+   "v": "UC0KMiZBb492CHTR3pFd75wQ:singles",
+   "y": 2016
   },
   "MPREb_wuidnyqAPKI": {
    "d": "2026-12-07",
@@ -6246,7 +8656,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "283 Production MUSICAL Performance 騎士団のヴェール – Veil of Order – Music Collection",
-   "v": "UCuwUNPxhzcAfMJbH7pZAUnQ:albums"
+   "v": "UCuwUNPxhzcAfMJbH7pZAUnQ:albums",
+   "y": 2026
   },
   "MPREb_wyYiKi3I3hy": {
    "d": "2026-12-07",
@@ -6268,9 +8679,20 @@
   },
   "MPREb_x4WOJRMZHiC": {
    "d": "2026-12-07",
+   "h": "a0eba2ac657f",
    "s": "baseline",
    "t": "THE IDOLM@STER SideM F@NTASTIC COMBINATION～HEARTMAKER!!!!～ -BELIEVER'S MATCH- TH",
-   "v": "UCdXGCZ3ykTjSyE0NF7iRmlA:singles"
+   "v": "UCdXGCZ3ykTjSyE0NF7iRmlA:singles",
+   "y": 2024
+  },
+  "MPREb_x6hnINf4TQE": {
+   "d": "2026-12-22",
+   "h": "e5def78d3760",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SHINY COLORS GR@DATE WING 04",
+   "v": "UCxiww0tSnRkdUWxTRn5QhQw:singles",
+   "y": 2020
   },
   "MPREb_xCsdEKXTOiB": {
    "d": "2026-12-07",
@@ -6296,6 +8718,24 @@
    "t": "THE IDOLM@STER MILLION LIVE! M@STER SPARKLE2 07",
    "v": "search:THE IDOLM@STER MILLION LIVE!"
   },
+  "MPREb_xQRB9ZV7CNb": {
+   "d": "2026-12-22",
+   "h": "61b53789f6c3",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SideM GROWING SIGN@L 03 FRAME",
+   "v": "UCDUdZ0sl37Mdb1BH9PmKsKw:singles",
+   "y": 2022
+  },
+  "MPREb_xSTgsx6lLoT": {
+   "d": "2026-12-22",
+   "h": "21ff84b5ae70",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SideM GROWING SIGN@L 06 彩",
+   "v": "UCN4h8f1lmfaT2on91MNRMVQ:singles",
+   "y": 2022
+  },
   "MPREb_xTa7lcO0KnK": {
    "d": "2026-12-07",
    "s": "baseline",
@@ -6308,11 +8748,21 @@
    "t": "THE IDOLM@STER MILLION LIVE! SPECIAL SOLO RECORDS 如月千早",
    "v": "search:THE IDOLM@STER MILLION LIVE!"
   },
+  "MPREb_xrCXSIjbGEf": {
+   "d": "2026-12-22",
+   "h": "603156bfefbd",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER MILLION THE@TER SEASON SHADE OF SPADE",
+   "v": "UCh0bd9m_yxr5d1CipiRMTMw:singles",
+   "y": 2022
+  },
   "MPREb_xsZZiSO20oz": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "Gather Round!",
-   "v": "UCSIAkx-abpo8LnwJN70uLgQ:singles"
+   "v": "UCSIAkx-abpo8LnwJN70uLgQ:singles",
+   "y": 2025
   },
   "MPREb_xtg9bPcs5s9": {
    "d": "2026-12-07",
@@ -6342,7 +8792,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER SideM TRANSCENDENT T@LES 11",
-   "v": "search:THE IDOLM@STER SideM"
+   "v": "search:THE IDOLM@STER SideM",
+   "y": 2026
   },
   "MPREb_y57dOrxOqeR": {
    "d": "2026-12-07",
@@ -6360,7 +8811,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER CINDERELLA MASTER 049 050 051 関裕美 三船美優 村上巴",
-   "v": "UC_Ls3bf7yLah1XctSzydhgw:singles"
+   "v": "UC_Ls3bf7yLah1XctSzydhgw:singles",
+   "y": 2018
   },
   "MPREb_yJHXGLNOIcT": {
    "d": "2026-12-07",
@@ -6372,7 +8824,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "Fragile Heart",
-   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles"
+   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles",
+   "y": 2025
   },
   "MPREb_yTFq45EPKAn": {
    "d": "2026-12-07",
@@ -6404,6 +8857,15 @@
    "t": "THE IDOLM@STER SideM 49 ELEMENTS -06 THE 虎牙道",
    "v": "UCdXGCZ3ykTjSyE0NF7iRmlA:albums"
   },
+  "MPREb_yehRy2ymISI": {
+   "d": "2026-12-22",
+   "h": "dd977ce002d2",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER MILLION THE@TER GENERATION 01 Brand New Theater!",
+   "v": "UCQPlsLuX7p_DJ0-UtGdY78A:singles",
+   "y": 2017
+  },
   "MPREb_yhtM4ZksFtm": {
    "d": "2026-12-07",
    "s": "baseline",
@@ -6414,7 +8876,17 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "ノートの中のテラリウム (GAME VERSION)",
-   "v": "UCbKTfd11a-wgSNUQIi5sapg:singles"
+   "v": "UCbKTfd11a-wgSNUQIi5sapg:singles",
+   "y": 2023
+  },
+  "MPREb_ymdCOhtdZne": {
+   "d": "2026-12-22",
+   "h": "d89b7d05ee94",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SideM 49 ELEMENTS -12 神速一魂",
+   "v": "UCLsKNhPQy8mdnvLuQIv_qbw:singles",
+   "y": 2023
   },
   "MPREb_ymssts0gu3T": {
    "d": "2026-12-07",
@@ -6426,7 +8898,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "FIELD ON ME",
-   "v": "UCIshq0MIWnXMJ6WJDvoOaNA:singles"
+   "v": "UCIshq0MIWnXMJ6WJDvoOaNA:singles",
+   "y": 2025
   },
   "MPREb_yrD6xPVFotA": {
    "d": "2026-12-07",
@@ -6434,23 +8907,44 @@
    "t": "Olympus (Greek Meditation)",
    "v": "UChXktunyjunPOCiF7YUH3Tg:albums"
   },
+  "MPREb_yy5BqmoiTZG": {
+   "d": "2026-12-22",
+   "h": "de52fb06c67f",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER LIVE THE@TER HARMONY 01",
+   "v": "UCdVokzv6_Bo59dkKRj1TzHQ:albums",
+   "y": 2014
+  },
   "MPREb_z7fEuStPE9H": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "I=WE",
-   "v": "UCfTXSToxt6NK3qfnrb1rD0w:singles"
+   "v": "UCfTXSToxt6NK3qfnrb1rD0w:singles",
+   "y": 2026
+  },
+  "MPREb_z8DdvVB8BDR": {
+   "d": "2026-12-22",
+   "h": "41eaaaa42de7",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SideM NEW STAGE EPISODE：01 もふもふえん",
+   "v": "UCVgv_xCcdm1s7mac4boigFA:singles",
+   "y": 2020
   },
   "MPREb_zCcGzaT85PA": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER CINDERELLA MASTER 001 渋谷凛",
-   "v": "UClBCc_x6cHhTH1DJeezg3xA:singles"
+   "v": "UClBCc_x6cHhTH1DJeezg3xA:singles",
+   "y": 2012
   },
   "MPREb_zERT3uzlHQh": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "神かわいい",
-   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles"
+   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles",
+   "y": 2026
   },
   "MPREb_zLxSdebYBKR": {
    "d": "2026-12-07",
@@ -6462,7 +8956,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "クライヤ",
-   "v": "UCIshq0MIWnXMJ6WJDvoOaNA:singles"
+   "v": "UCIshq0MIWnXMJ6WJDvoOaNA:singles",
+   "y": 2025
   },
   "MPREb_zOnmE3LdXut": {
    "d": "2026-12-07",
@@ -6476,11 +8971,21 @@
    "t": "THE IDOLM@STER MILLION THE@TER WAVE 07 Jus-2-Mint",
    "v": "UCUsOp2nkTO-k0iyUb7-uGPw:singles"
   },
+  "MPREb_zSW5w4JJxhr": {
+   "d": "2026-12-22",
+   "h": "e081d542eae9",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SideM GROWING SIGN@L 16 W",
+   "v": "UCpEw8Vxb9q3wf6AflOE2znA:singles",
+   "y": 2023
+  },
   "MPREb_zUeN7DlCoOc": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER CINDERELLA GIRLS STARLIGHT MASTER CRYSTAL QUALIA 06 イーリャンサンキュー",
-   "v": "search:THE IDOLM@STER CINDERELLA GIRLS"
+   "v": "search:THE IDOLM@STER CINDERELLA GIRLS",
+   "y": 2025
   },
   "MPREb_zVaPB110PAl": {
    "d": "2026-12-07",
@@ -6492,13 +8997,25 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "「ねえ、言っちゃうよ。」",
-   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles"
+   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles",
+   "y": 2026
   },
   "MPREb_zWErjnlHUAR": {
    "d": "2026-12-07",
+   "h": "090883fb6f3e",
    "s": "baseline",
    "t": "THE IDOLM@STER CINDERELLA GIRLS STARLIGHT MASTER CRYSTAL QUALIA 02 Fin[e]〜美しき終焉〜",
-   "v": "search:THE IDOLM@STER CINDERELLA GIRLS"
+   "v": "search:THE IDOLM@STER CINDERELLA GIRLS",
+   "y": 2025
+  },
+  "MPREb_zXx6jdC3klZ": {
+   "d": "2026-12-22",
+   "h": "08b2577c36dc",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SideM NEW STAGE EPISODE：15 F-LAGS",
+   "v": "UC8yYzN_CcTja9XA7vePlVwA:singles",
+   "y": 2021
   },
   "MPREb_zYObeWcjpkf": {
    "d": "2026-12-07",
@@ -6510,13 +9027,33 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER SHINY COLORS Song for Prism Tokyo自由系*ガール / My time",
-   "v": "UCWs1uJ1VrgZCtGIluVntUGw:singles"
+   "v": "UCWs1uJ1VrgZCtGIluVntUGw:singles",
+   "y": 2026
   },
   "MPREb_zez25vyZMAe": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "Choo Choo Choo",
-   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles"
+   "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles",
+   "y": 2026
+  },
+  "MPREb_zgM5mKsa0sP": {
+   "d": "2026-12-22",
+   "h": "2dd0d8581192",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SideM WORLD TRE@SURE 11",
+   "v": "UCXww92apvhntLKr4tBSfA1g:singles",
+   "y": 2019
+  },
+  "MPREb_zkqrQfakylq": {
+   "d": "2026-12-22",
+   "h": "e5bbe271d0d6",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SHINY COLORS BRILLI@NT WING 04 夢咲きAfter school",
+   "v": "UCxiww0tSnRkdUWxTRn5QhQw:singles",
+   "y": 2018
   },
   "MPREb_zm1wHRNd6vZ": {
    "d": "2026-12-07",
@@ -6534,11 +9071,15 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER SHINY COLORS ECHOES 07",
-   "v": "UCJ3NJqGQff4T7PJeIc1NhBw:singles"
+   "v": "UCJ3NJqGQff4T7PJeIc1NhBw:singles",
+   "y": 2024
   }
  },
  "seed_at": "2026-12-07T16:56:06Z",
  "seeding": false,
  "silent_first": [],
+ "song_canaries": [],
+ "start_pending": false,
+ "vanished_tabs": [],
  "version": 1
 }
