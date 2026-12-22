@@ -7077,7 +7077,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER MILLION LIVE! SPECIAL SOLO RECORDS 木下ひなた",
-   "v": "UCpxjTR8WaZ2-8IFnHxSk4kQ:albums"
+   "v": "UCpxjTR8WaZ2-8IFnHxSk4kQ:albums",
+   "y": 2025
   },
   "MPREb_fL4X16YS1Zu": {
    "d": "2026-12-07",
@@ -7775,7 +7776,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "夢が僕らの太陽さ",
-   "v": "search:学園アイドルマスター"
+   "v": "search:学園アイドルマスター",
+   "y": 2022
   },
   "MPREb_jqMunfuYbSs": {
    "d": "2026-12-07",
@@ -8939,9 +8941,11 @@
   },
   "MPREb_r6hEjtwaW6p": {
    "d": "2026-12-07",
+   "h": "f0244ed1b7b4",
    "s": "baseline",
    "t": "THE IDOLM@STER CINDERELLA GIRLS STARLIGHT MASTER HEART TICKER! 03 HALLOWEEN GAME",
-   "v": "search:STARLIGHT MASTER"
+   "v": "search:STARLIGHT MASTER",
+   "y": 2024
   },
   "MPREb_r9Xcu5BOcj5": {
    "d": "2026-12-22",
@@ -9328,6 +9332,15 @@
    "t": "THE IDOLM@STER SideM ～P@SSION CHALLENGE We are 315！～ MONTHLY THEME SONG 04 DRAMA",
    "v": "UCo3aMZvZKGRh0WM-1nspObQ:singles",
    "y": 2026
+  },
+  "MPREb_tpKgWk9VrqC": {
+   "d": "2026-12-22",
+   "h": "a3d4133e3f0c",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER CINDERELLA MASTER 012 多田李衣菜",
+   "v": "search:CINDERELLA MASTER",
+   "y": 2013
   },
   "MPREb_trCrxaNu4uF": {
    "d": "2026-12-07",
