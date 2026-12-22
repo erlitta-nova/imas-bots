@@ -3,6 +3,8 @@ name: IM@S YouTube Music notifier
 on:
   schedule:
     # 30分ごと（毎時7分・37分）。毎時0分はGitHub側が混雑して遅延・欠落しやすいので避ける
+    # GitHubの定期実行は大きく遅れたり省かれたりするため、実際の起動は外部タイマー（README手順5）が
+    # workflow_dispatchで行う。こちらはタイマーが止まったときの予備
     - cron: "7,37 * * * *"
   workflow_dispatch:
     inputs:
