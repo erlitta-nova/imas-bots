@@ -1550,6 +1550,14 @@
    "v": "UCPIV1Kw5BxSqBcQv-Eps9aw:albums",
    "y": 2025
   },
+  "MPREb_5WPreBWaJrD": {
+   "d": "2026-12-22",
+   "h": "0ef987afaa47",
+   "s": "notified",
+   "t": "THE IDOLM@STER MILLION BATTLE OF THE@TER 10 INVISIBLE LIGHT",
+   "v": "search:THE IDOLM@STER",
+   "y": 2026
+  },
   "MPREb_5YeSrL0bGLV": {
    "d": "2026-12-07",
    "s": "baseline",
@@ -2470,6 +2478,15 @@
    "v": "search:学園アイドルマスター",
    "y": 2024
   },
+  "MPREb_BLxP8ADMa4U": {
+   "d": "2026-12-22",
+   "h": "be99557f1684",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER CINDERELLA GIRLS STARLIGHT MASTER R/LOCK ON! 14 ささのはに、うたかたに。",
+   "v": "search:THE IDOLM@STER CINDERELLA GIRLS",
+   "y": 2023
+  },
   "MPREb_BO27Mso7VYf": {
    "d": "2026-12-07",
    "s": "baseline",
@@ -2479,9 +2496,9 @@
   "MPREb_BOxaNWiKqjj": {
    "d": "2026-12-22",
    "h": "dbdf92704cab",
-   "s": "retry",
+   "r": "date",
+   "s": "stale",
    "t": "THE IDOLM@STER MILLION ANIMATION THE@TER 飛べない僕は泳いだ",
-   "ud": "2026-12-22T13:07:29Z",
    "v": "search:MILLION THE@TER",
    "y": 2026
   },
@@ -3049,6 +3066,15 @@
    "t": "虹の王国の物語～エトワールを目指して～",
    "v": "UCIshq0MIWnXMJ6WJDvoOaNA:singles",
    "y": 2025
+  },
+  "MPREb_FQLSXSDWRpq": {
+   "d": "2026-12-22",
+   "h": "79e514701f1d",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER MILLION LIVE! M@STER SPARKLE 04",
+   "v": "search:THE IDOLM@STER MILLION LIVE!",
+   "y": 2017
   },
   "MPREb_FUPLKUStKbf": {
    "d": "2026-12-07",
@@ -5180,9 +5206,9 @@
   "MPREb_SyOwA7ei8lP": {
    "d": "2026-12-22",
    "h": "d082bfc57dd7",
-   "s": "retry",
+   "r": "date",
+   "s": "stale",
    "t": "THE IDOLM@STER MILLION BATTLE OF THE@TER OP 頂上決戦ヴィクトリー!!!!!!",
-   "ud": "2026-12-22T15:07:32Z",
    "v": "search:MILLION THE@TER",
    "y": 2025
   },
@@ -5494,7 +5520,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER MILLION LIVE! SPECIAL SOLO RECORDS 横山奈緒",
-   "v": "search:THE IDOLM@STER MILLION LIVE!"
+   "v": "search:THE IDOLM@STER MILLION LIVE!",
+   "y": 2026
   },
   "MPREb_USuHabTZZEh": {
    "d": "2026-12-22",
@@ -5607,6 +5634,15 @@
    "v": "UChe_taXxF7tPtOLpAexXwvA:singles",
    "y": 2022
   },
+  "MPREb_V6LKhP47mlB": {
+   "d": "2026-12-22",
+   "h": "bd63a42e15a7",
+   "r": "date",
+   "s": "stale",
+   "t": "THE IDOLM@STER MILLION BATTLE OF THE@TER EX04 Stick to my weapon",
+   "v": "search:MILLION THE@TER",
+   "y": 2026
+  },
   "MPREb_VC4H5GNxI40": {
    "d": "2026-12-07",
    "s": "baseline",
@@ -5670,6 +5706,15 @@
    "t": "THE IDOLM@STER CINDERELLA GIRLS STARLIGHT MASTER HEART TICKER! 08 スバル",
    "v": "search:STARLIGHT MASTER",
    "y": 2024
+  },
+  "MPREb_VXmA0lKJixU": {
+   "d": "2026-12-22",
+   "h": "f02582227490",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER CINDERELLA MASTER 027 神谷奈緒",
+   "v": "search:CINDERELLA MASTER",
+   "y": 2014
   },
   "MPREb_VZyFh5gIAnT": {
    "d": "2026-12-22",
@@ -5955,7 +6000,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER MILLION LIVE! SPECIAL SOLO RECORDS 徳川まつり",
-   "v": "search:THE IDOLM@STER MILLION LIVE!"
+   "v": "search:THE IDOLM@STER MILLION LIVE!",
+   "y": 2026
   },
   "MPREb_XifLZOieCW8": {
    "d": "2026-12-22",
@@ -7877,9 +7923,9 @@
   "MPREb_kkeguLg7nY0": {
    "d": "2026-12-22",
    "h": "b9197e9fb9e2",
-   "s": "retry",
+   "r": "date",
+   "s": "stale",
    "t": "THE IDOLM@STER SideM 魂環の人形 主題歌 アニマ・フォルトゥナ & サウンドトラック",
-   "ud": "2026-12-22T13:07:29Z",
    "v": "search:THE IDOLM@STER SideM",
    "y": 2026
   },
@@ -8016,6 +8062,15 @@
    "t": "THE IDOLM@STER SideM TRANSCENDENT T@LES 10",
    "v": "UC8lx4ki7KmyAntkaf_xi35w:singles",
    "y": 2026
+  },
+  "MPREb_lCQ06RVjjnG": {
+   "d": "2026-12-22",
+   "h": "072d520f777a",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SideM ST@RTING LINE -BEST (INSTRUMENTAL Edition)",
+   "v": "search:THE IDOLM@STER SideM",
+   "y": 2021
   },
   "MPREb_lECFyRq2Di7": {
    "d": "2026-12-07",
@@ -8302,6 +8357,15 @@
    "t": "THE IDOLM@STER CINDERELLA GIRLS STARLIGHT MASTER for the NEXT! SERIES GAME VERSI",
    "v": "search:THE IDOLM@STER CINDERELLA GIRLS",
    "y": 2023
+  },
+  "MPREb_n5TmxMnxGua": {
+   "d": "2026-12-22",
+   "h": "30df07fa6fc7",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER MILLION LIVE! M@STER SPARKLE 01",
+   "v": "search:THE IDOLM@STER MILLION LIVE!",
+   "y": 2017
   },
   "MPREb_nBX838QRyv2": {
    "d": "2026-12-07",
@@ -8804,6 +8868,15 @@
    "t": "THE IDOLM@STER SideM WORLD TRE@SURE 06",
    "v": "UCdoR4FGt85xtqVTM6wJZM4g:singles",
    "y": 2019
+  },
+  "MPREb_qXMoQYifHP0": {
+   "d": "2026-12-22",
+   "h": "5c1ad23fbf13",
+   "r": "date",
+   "s": "stale",
+   "t": "THE IDOLM@STER CINDERELLA MASTER NUMBER ONE! シンデレラNo.1 ＆ ROSE 〜禁じられた愛〜",
+   "v": "search:CINDERELLA MASTER",
+   "y": 2026
   },
   "MPREb_qZHxFGOWEcR": {
    "d": "2026-12-22",
@@ -10252,7 +10325,13 @@
  "seed_at": "2026-12-07T16:56:06Z",
  "seeding": false,
  "silent_first": [],
- "song_canaries": [],
+ "song_canaries": [
+  "N3j8BR7VXUg",
+  "jDHAbIR0UZY",
+  "WuKgoLBfakA",
+  "xu3bPQ2r5Dg",
+  "q0NvxrpemB4"
+ ],
  "start_pending": false,
  "vanished_tabs": [],
  "version": 1
