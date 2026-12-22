@@ -240,7 +240,7 @@ class ScheduleState:
     #  search found for each music video, "vd": upload times read, "vg": versions on other releases
     #  that answered "video unavailable" (and when), "vu": versions (and music videos) that cannot be
     #  read otherwise, and since when, "lj": last attempt not put off by the run's budgets, "rm":
-    #  recent videos whose song could not be played}}.
+    #  recent videos whose song could not be played, "bl": upload times were blocked in the last attempt}}.
     # Kept out of seen.json to avoid commits.
     albums: dict[str, dict[str, Any]] = field(default_factory=dict)
     # Albums known to load ("ok", most recent first), known albums that no longer do ("dead") and

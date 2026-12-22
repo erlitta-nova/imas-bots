@@ -97,6 +97,11 @@ ALBUM_OUTAGE_RUNS = 2  # runs in a row in which no album at all loaded: get_albu
 ALBUM_CANARIES = 3  # known albums tried at the end of a run to tell a broken album from an outage
 CANARY_MEMORY = 20
 ORPHAN_RETRY_EVERY = timedelta(hours=2)  # a "retry" no source lists any more is still tried this often
+# ...but in every run (30 min apart, give or take a few) after an attempt in which a block kept its upload
+# times from being read: YouTube turns some machines of a data centre away, and the next run gets another
+# one. Only for this long: a lasting block (or a track that never can be read) must not fail every run.
+BLOCKED_RETRY_EVERY = timedelta(minutes=20)
+BLOCKED_RETRY_FOR = timedelta(hours=12)
 ORPHANS_PER_RUN = 5
 # Tracks linked to their music video, asked when no Art Track proves a release new: at most this many
 # per release, and MV_PAIRS_PER_RUN song searches per run. Each is judged by its song version's Art
@@ -1054,8 +1059,11 @@ class Detector:
         for bid, entry in self.seen.releases.items():
             if entry.get("s") != STATUS_RETRY or bid in self.candidates:
                 continue
-            last = parse_iso(self.schedule.albums.get(bid, {}).get("t"))
-            if last is not None and self.now - last < ORPHAN_RETRY_EVERY:
+            waiting = self.schedule.albums.get(bid, {})
+            last = parse_iso(waiting.get("t"))
+            since = parse_iso(entry.get("ud"))
+            hurry = waiting.get("bl") and since is not None and self.now - since < BLOCKED_RETRY_FOR
+            if last is not None and self.now - last < (BLOCKED_RETRY_EVERY if hurry else ORPHAN_RETRY_EVERY):
                 continue
             # A source that is no longer watched (a query reworded, a channel removed): judge it
             # under the search rules, the strictest ones, rather than leave it waiting forever.
@@ -1128,6 +1136,7 @@ class Detector:
                 emptied = int(stored.get("rv") or 0) if retrying and stored.get("rl") == cand.twin else 0
                 cand.relink_emptied = min(2, emptied + int(twin_tab in self._emptied_now))  # (2 is enough)
                 if self.now - cand.relink_since < RELINK_WAIT:
+                    self.schedule.albums.get(bid, {}).pop("bl", None)  # (waits for something else now)
                     self._retry(cand, title)  # its twin's tab may answer in a later run
                     stats["relink_wait"] += 1
                     continue
@@ -1562,6 +1571,7 @@ class Detector:
         if prev.get("s") != STATUS_RETRY:
             prev = {}
         strikes, first = int(prev.get("f") or 0), parse_iso(prev.get("fd"))
+        self.schedule.albums.get(bid, {}).pop("bl", None)  # (its page is what fails now)
         loaded = parse_iso(self.schedule.albums.get(bid, {}).get("ld"))
         if evidence and loaded is not None and self.now - loaded < FLAP_GRACE:
             evidence = None  # the page loaded lately: it flaps, it is not gone (and seen.json stays put)
@@ -1619,7 +1629,10 @@ class Detector:
             # (such a release offers a version read before to ask: a lone canary may have become private)
             known = fresh.read or ([] if fresh.errored else [v for v, t in (counter.get("vd") or {}).items() if t])
             works = self._lookups_work(known, fresh.errored)
+        counter.pop("bl", None)
         if works is False:
+            if fresh.errored:
+                counter["bl"] = 1  # judged again soon, listed or not
             counter.pop("pa", None)  # asked during a block: the next run asks again
             # A block says nothing about any version: those that failed for the first time in it are
             # forgotten, and the clocks of the others stand still (since the last run that got this far:
