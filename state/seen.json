@@ -1307,7 +1307,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "セレブレイト・スターレイル (GAME VERSION)",
-   "v": "UC0ltd5-vYE1kI5pHXazt2Mg:singles"
+   "v": "UC0ltd5-vYE1kI5pHXazt2Mg:singles",
+   "y": 2023
   },
   "MPREb_3mkSpizS6qC": {
    "d": "2026-12-07",
@@ -1412,7 +1413,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "2023",
-   "v": "UCHXdQ8BAlc1UfrjAfhscdvw:singles"
+   "v": "UCHXdQ8BAlc1UfrjAfhscdvw:singles",
+   "y": 2023
   },
   "MPREb_4Qc8U0SpBah": {
    "d": "2026-12-07",
@@ -1462,7 +1464,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "オトメゴコロ更新中 (GAME VERSION)",
-   "v": "UCQzHpOwxPiu9xgtCMyVB06w:singles"
+   "v": "UCQzHpOwxPiu9xgtCMyVB06w:singles",
+   "y": 2025
   },
   "MPREb_4pMDjMz0tlV": {
    "d": "2026-12-22",
@@ -1599,6 +1602,15 @@
    "t": "THE IDOLM@STER SideM CIRCLE OF DELIGHT 05 Beit",
    "v": "UCptKnLl5JSuD6LL_PWn89Rg:singles"
   },
+  "MPREb_63EIYgxcdRI": {
+   "d": "2026-12-22",
+   "h": "9f3dc42377d7",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER LIVE THE@TER PERFORMANCE 04",
+   "v": "UCq57ZDBYi1S8PwHFaWHqMXA:singles",
+   "y": 2013
+  },
   "MPREb_68yqLi4f0zP": {
    "d": "2026-12-07",
    "s": "baseline",
@@ -1678,7 +1690,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "千夜一夜 (Alf Layla wa Layla) [GAME VERSION]",
-   "v": "UCVioBooTjbnFBqLTVtK_sXg:singles"
+   "v": "UCVioBooTjbnFBqLTVtK_sXg:singles",
+   "y": 2025
   },
   "MPREb_6pjIErFOF7C": {
    "d": "2026-12-22",
@@ -1693,7 +1706,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER CINDERELLA MASTER 061〜063 GAME VERSION",
-   "v": "UCVvXv84rbD70kUVf4mHG1hA:singles"
+   "v": "UCVvXv84rbD70kUVf4mHG1hA:singles",
+   "y": 2023
   },
   "MPREb_72X4rMJyHYe": {
    "d": "2026-12-07",
@@ -1825,7 +1839,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER CINDERELLA MASTER 061-063 辻野あかり・久川颯・ナターリア",
-   "v": "UCpkGOnQ1fxvzBcD5QDS26Pw:singles"
+   "v": "UCpkGOnQ1fxvzBcD5QDS26Pw:singles",
+   "y": 2022
   },
   "MPREb_7qGxyYba0WR": {
    "d": "2026-12-22",
@@ -1862,7 +1877,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "アタシガルール (GAME VERSION)",
-   "v": "UC5SMzq-EPDUH17LtrzwPbJw:singles"
+   "v": "UC5SMzq-EPDUH17LtrzwPbJw:singles",
+   "y": 2023
   },
   "MPREb_7yttRVSem22": {
    "d": "2026-12-07",
@@ -1881,7 +1897,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER CINDERELLA MASTER 057 夢見りあむ",
-   "v": "search:CINDERELLA MASTER"
+   "v": "search:CINDERELLA MASTER",
+   "y": 2020
   },
   "MPREb_83z76Qpg1hB": {
    "d": "2026-12-07",
@@ -2175,7 +2192,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER MILLION BATTLE OF THE@TER 03 SHIMMER",
-   "v": "UCxC24oqXauetCjVGpTMHCgw:singles"
+   "v": "UCxC24oqXauetCjVGpTMHCgw:singles",
+   "y": 2025
   },
   "MPREb_9pE0BXNifNK": {
    "d": "2026-12-07",
@@ -2214,6 +2232,15 @@
    "t": "THE IDOLM@STER MILLION THE@TER VARIETY 04",
    "v": "search:MILLION THE@TER",
    "y": 2023
+  },
+  "MPREb_9zqAYnJbaXw": {
+   "d": "2026-12-22",
+   "h": "d1d1a3a05fb1",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SideM WORLD TRE@SURE 12",
+   "v": "UCHXdQ8BAlc1UfrjAfhscdvw:singles",
+   "y": 2020
   },
   "MPREb_A1HYgLJdTlz": {
    "d": "2026-12-22",
@@ -2291,7 +2318,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER CINDERELLA MASTER 072 ライラ",
-   "v": "UCVioBooTjbnFBqLTVtK_sXg:singles"
+   "v": "UCVioBooTjbnFBqLTVtK_sXg:singles",
+   "y": 2025
   },
   "MPREb_Ak8GLLziTaw": {
    "d": "2026-12-07",
@@ -2333,7 +2361,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER CINDERELLA MASTER 024 アナスタシア",
-   "v": "UCFDsqhYndBb_GKvfnlwH90g:singles"
+   "v": "UCFDsqhYndBb_GKvfnlwH90g:singles",
+   "y": 2013
   },
   "MPREb_Ap2537H4ntS": {
    "d": "2026-12-07",
@@ -2545,6 +2574,15 @@
    "v": "UCptKnLl5JSuD6LL_PWn89Rg:singles",
    "y": 2020
   },
+  "MPREb_CVPuZ1rHAv6": {
+   "d": "2026-12-22",
+   "h": "877c845e0bc0",
+   "r": "year",
+   "s": "stale",
+   "t": "神様は死んだ、って",
+   "v": "UCNFkuXEyaUKVxYUUc0e5-sA:singles",
+   "y": 2021
+  },
   "MPREb_CVhrVoERqqJ": {
    "d": "2026-12-07",
    "s": "baseline",
@@ -2684,7 +2722,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "ROCO In Concert: Magnetic",
-   "v": "UCzfhXwT6OpbyMkadgwHSEKA:singles"
+   "v": "UCzfhXwT6OpbyMkadgwHSEKA:singles",
+   "y": 2025
   },
   "MPREb_DZ8iR80Bfgc": {
    "d": "2026-12-07",
@@ -2755,7 +2794,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "碧空ノ一路",
-   "v": "UCEVmr8OsTPlGJlKOMoFZ0Dg:singles"
+   "v": "UCEVmr8OsTPlGJlKOMoFZ0Dg:singles",
+   "y": 2026
   },
   "MPREb_E1Ln6PdcRom": {
    "d": "2026-12-07",
@@ -2796,6 +2836,15 @@
    "t": "EGO",
    "v": "UCieSasSDeMIP4m5xGNIwT1Q:singles",
    "y": 2025
+  },
+  "MPREb_E945NwtXvgi": {
+   "d": "2026-12-22",
+   "h": "3fd4689b9785",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER LIVE THE@TER PERFORMANCE 07",
+   "v": "UCDLSST1-YadJ958pLqd0Rgw:singles",
+   "y": 2013
   },
   "MPREb_E9A808OwQEc": {
    "d": "2026-12-07",
@@ -2890,7 +2939,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER CINDERELLA MASTER 029 小早川紗枝",
-   "v": "search:CINDERELLA MASTER"
+   "v": "search:CINDERELLA MASTER",
+   "y": 2014
   },
   "MPREb_F03teeN2aBw": {
    "d": "2026-12-22",
@@ -3108,7 +3158,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER CINDERELLA MASTER 055 早坂美玲",
-   "v": "UC1CxKUwvzLlcHtwpibRyowA:singles"
+   "v": "UC1CxKUwvzLlcHtwpibRyowA:singles",
+   "y": 2020
   },
   "MPREb_GjwK0xf50Ya": {
    "d": "2026-12-22",
@@ -3155,6 +3206,15 @@
    "s": "baseline",
    "t": "THE IDOLM@STER SideM NEW STAGE EPISODE：03 Jupiter",
    "v": "UCTKxWvhpxHF7H1KZhgEFjiw:singles"
+  },
+  "MPREb_HCUvsSbCkiE": {
+   "d": "2026-12-22",
+   "h": "ab02c13dc715",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER LIVE THE@TER PERFORMANCE 09",
+   "v": "UCJN8m2KnFvr1GIB8Hddva4w:singles",
+   "y": 2013
   },
   "MPREb_HCwMn2yOYlA": {
    "d": "2026-12-22",
@@ -3253,7 +3313,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "GEMSTONE",
-   "v": "UCTspusJhfUjVm2T6-aVFkJA:singles"
+   "v": "UCTspusJhfUjVm2T6-aVFkJA:singles",
+   "y": 2026
   },
   "MPREb_I2hnfX6oO7o": {
    "d": "2026-12-07",
@@ -3266,7 +3327,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "COLORS ON CANVAS!",
-   "v": "UCzfhXwT6OpbyMkadgwHSEKA:singles"
+   "v": "UCzfhXwT6OpbyMkadgwHSEKA:singles",
+   "y": 2024
   },
   "MPREb_I9YgSLWqAgP": {
    "d": "2026-12-22",
@@ -3380,7 +3442,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER SideM TRANSCENDENT T@LES 02",
-   "v": "UCCCmHo9dxW8n4KDUanNbKrw:singles"
+   "v": "UCCCmHo9dxW8n4KDUanNbKrw:singles",
+   "y": 2025
   },
   "MPREb_IfVwXURXPe8": {
    "d": "2026-12-22",
@@ -3485,6 +3548,15 @@
    "v": "UCVgv_xCcdm1s7mac4boigFA:singles",
    "y": 2020
   },
+  "MPREb_JEfmY7PId5q": {
+   "d": "2026-12-22",
+   "h": "67ad532bc0fd",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER LIVE THE@TER PERFORMANCE 08",
+   "v": "UCEFzTnU4-oK89Z4COw48QkA:singles",
+   "y": 2013
+  },
   "MPREb_JJQzl8FSzIc": {
    "d": "2026-12-07",
    "s": "baseline",
@@ -3514,7 +3586,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "Milky Mode",
-   "v": "UCzoq4LY4NNQXi7x9WV_suaA:singles"
+   "v": "UCzoq4LY4NNQXi7x9WV_suaA:singles",
+   "y": 2026
   },
   "MPREb_JUabwj9xwyF": {
    "d": "2026-12-22",
@@ -3600,7 +3673,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "書きかけのラブレター (GAME VERSION)",
-   "v": "UCVeq0Ww-C7UD2uEgy849vWA:singles"
+   "v": "UCVeq0Ww-C7UD2uEgy849vWA:singles",
+   "y": 2024
   },
   "MPREb_Jw0nF3UuVU3": {
    "d": "2026-12-22",
@@ -3693,7 +3767,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "アッパレ♪Mahara★Japaaan! (GAME VERSION)",
-   "v": "UCzoq4LY4NNQXi7x9WV_suaA:singles"
+   "v": "UCzoq4LY4NNQXi7x9WV_suaA:singles",
+   "y": 2024
   },
   "MPREb_KikXktMrBy5": {
    "d": "2026-12-07",
@@ -3719,7 +3794,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "アタシガルール",
-   "v": "UC5SMzq-EPDUH17LtrzwPbJw:singles"
+   "v": "UC5SMzq-EPDUH17LtrzwPbJw:singles",
+   "y": 2026
   },
   "MPREb_KrnIbEQUuU0": {
    "d": "2026-12-07",
@@ -3759,7 +3835,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "We wish your smile (GAME VERSION)",
-   "v": "UC-L5xz3S5X5_WSVhK2x9fyg:singles"
+   "v": "UC-L5xz3S5X5_WSVhK2x9fyg:singles",
+   "y": 2024
   },
   "MPREb_LGJ640RSWJe": {
    "d": "2026-12-07",
@@ -3847,7 +3924,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "Darkness (GAME VERSION)",
-   "v": "UCNK3VgMBbVnd0FjCHKtJMEQ:singles"
+   "v": "UCNK3VgMBbVnd0FjCHKtJMEQ:singles",
+   "y": 2024
   },
   "MPREb_LlkrBsc8SpH": {
    "d": "2026-12-22",
@@ -4072,7 +4150,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "禍魂朧夜 (GAME VERSION)",
-   "v": "UCww2Y5Mp0aVdGiWbzUAR2Iw:singles"
+   "v": "UCww2Y5Mp0aVdGiWbzUAR2Iw:singles",
+   "y": 2025
   },
   "MPREb_Mwibc5YZ2JT": {
    "d": "2026-12-07",
@@ -4084,7 +4163,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER CINDERELLA MASTER 060 久川凪",
-   "v": "UCnuVlCrXWjNdK_A4aJIUE8g:singles"
+   "v": "UCnuVlCrXWjNdK_A4aJIUE8g:singles",
+   "y": 2021
   },
   "MPREb_MzV9Pb7SIxm": {
    "d": "2026-12-07",
@@ -4238,6 +4318,15 @@
    "v": "UCUPYZxMkzMdHY69QuoJjN1Q:singles",
    "y": 2024
   },
+  "MPREb_O4BKXd3ayQc": {
+   "d": "2026-12-22",
+   "h": "29bd0adc530b",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER LIVE THE@TER PERFORMANCE 12",
+   "v": "UCzfhXwT6OpbyMkadgwHSEKA:singles",
+   "y": 2014
+  },
   "MPREb_O4CqpceIjze": {
    "d": "2026-12-07",
    "s": "baseline",
@@ -4303,7 +4392,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "バラカストーリア 〜月と太陽に祝福を〜 (GAME VERSION)",
-   "v": "UCVvXv84rbD70kUVf4mHG1hA:singles"
+   "v": "UCVvXv84rbD70kUVf4mHG1hA:singles",
+   "y": 2024
   },
   "MPREb_OhuGIAIrYSM": {
    "d": "2026-12-07",
@@ -4496,7 +4586,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER CINDERELLA MASTER 067-069 白雪千夜、浅利七海、イヴ・サンタクロース",
-   "v": "UC-L5xz3S5X5_WSVhK2x9fyg:singles"
+   "v": "UC-L5xz3S5X5_WSVhK2x9fyg:singles",
+   "y": 2024
   },
   "MPREb_Pvvb4ypOc10": {
    "d": "2026-12-07",
@@ -4539,7 +4630,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "ROCO In Concert: Optimistic",
-   "v": "UCzfhXwT6OpbyMkadgwHSEKA:singles"
+   "v": "UCzfhXwT6OpbyMkadgwHSEKA:singles",
+   "y": 2025
   },
   "MPREb_Q7QfynGisOe": {
    "d": "2026-12-07",
@@ -4678,13 +4770,15 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "満願成就♪巫女の神頼み！",
-   "v": "UCSvF2bQxLbteOFBhBMUAtuQ:singles"
+   "v": "UCSvF2bQxLbteOFBhBMUAtuQ:singles",
+   "y": 2026
   },
   "MPREb_RCAguBa1NOo": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER MILLION BATTLE OF THE@TER 05 Texting you",
-   "v": "UCx2PRO8ajwOlOwoJbGKbMRQ:singles"
+   "v": "UCx2PRO8ajwOlOwoJbGKbMRQ:singles",
+   "y": 2026
   },
   "MPREb_RCqnFTLaq1h": {
    "d": "2026-12-22",
@@ -4706,7 +4800,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "メサイア (GAME VERSION)",
-   "v": "UC8xMPtNx0ERfXHGckqDDIlA:singles"
+   "v": "UC8xMPtNx0ERfXHGckqDDIlA:singles",
+   "y": 2025
   },
   "MPREb_RF7UjCYRc5r": {
    "d": "2026-12-07",
@@ -4826,7 +4921,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER CINDERELLA MASTER 056 藤原肇",
-   "v": "UCzQi5gKRXx5_5LfgpaEKspQ:singles"
+   "v": "UCzQi5gKRXx5_5LfgpaEKspQ:singles",
+   "y": 2020
   },
   "MPREb_S4kbU3vS0en": {
    "d": "2026-12-07",
@@ -5095,6 +5191,15 @@
    "t": "アニメ「ぷちます！！ -プチプチ・アイドルマスター-」１人ぼっちの歌／プロデューサー",
    "v": "search:アイドルマスター"
   },
+  "MPREb_TUVzEEXoTJe": {
+   "d": "2026-12-22",
+   "h": "6d207b21dadc",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SideM WORLD TRE@SURE 07",
+   "v": "UCmKxj5xc35pbVpWqyLeMVSQ:singles",
+   "y": 2019
+  },
   "MPREb_Tamrqt4VOYq": {
    "d": "2026-12-07",
    "s": "baseline",
@@ -5238,7 +5343,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER MILLION MOVEMENT OF ASTROLOGIA 03 Stellar Light",
-   "v": "UCE1HNNokFHtJmHpE_v9cPmQ:singles"
+   "v": "UCE1HNNokFHtJmHpE_v9cPmQ:singles",
+   "y": 2025
   },
   "MPREb_U9IfLlQmsOS": {
    "d": "2026-12-22",
@@ -5421,7 +5527,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "1/3",
-   "v": "UCNFkuXEyaUKVxYUUc0e5-sA:singles"
+   "v": "UCNFkuXEyaUKVxYUUc0e5-sA:singles",
+   "y": 2025
   },
   "MPREb_VRxvD8szkaY": {
    "d": "2026-12-07",
@@ -5556,7 +5663,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "Enishi (GAME VERSION)",
-   "v": "UCww2Y5Mp0aVdGiWbzUAR2Iw:singles"
+   "v": "UCww2Y5Mp0aVdGiWbzUAR2Iw:singles",
+   "y": 2024
   },
   "MPREb_WLk6WT0rotZ": {
    "d": "2026-12-22",
@@ -5673,7 +5781,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "すりーぷすきっぷ",
-   "v": "UCnuVlCrXWjNdK_A4aJIUE8g:singles"
+   "v": "UCnuVlCrXWjNdK_A4aJIUE8g:singles",
+   "y": 2026
   },
   "MPREb_XJfRwg75AtK": {
    "d": "2026-12-07",
@@ -5728,7 +5837,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER CINDERELLA MASTER 046 047 048 乙倉悠貴 松永涼 依田芳乃",
-   "v": "UCoD0_paDAWQj9cEWOiYnKhw:singles"
+   "v": "UCoD0_paDAWQj9cEWOiYnKhw:singles",
+   "y": 2017
   },
   "MPREb_XxQVBF0qU2S": {
    "d": "2026-12-07",
@@ -5762,7 +5872,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER CINDERELLA MASTER 015 本田未央",
-   "v": "UCVn5IYK2_OlR4rk5gI1YaHg:singles"
+   "v": "UCVn5IYK2_OlR4rk5gI1YaHg:singles",
+   "y": 2013
   },
   "MPREb_Y8kAJdlf34O": {
    "d": "2026-12-07",
@@ -5781,7 +5892,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "ネバーエンド・ワンダーランド",
-   "v": "UC2s_dZHo3-u0LoCPFQrwxmQ:singles"
+   "v": "UC2s_dZHo3-u0LoCPFQrwxmQ:singles",
+   "y": 2026
   },
   "MPREb_YHALFdYKkeC": {
    "d": "2026-12-07",
@@ -5994,6 +6106,15 @@
    "t": "THE IDOLM@STER SHINY COLORS COLORFUL FE@THERS -Sol-",
    "v": "search:THE IDOLM@STER SHINY COLORS"
   },
+  "MPREb_Zn7ga0jISHp": {
+   "d": "2026-12-22",
+   "h": "182993b2b496",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER MILLION MOVEMENT OF STARDOM ROAD 01 アイドルステアウェイ",
+   "v": "UC2s_dZHo3-u0LoCPFQrwxmQ:singles",
+   "y": 2024
+  },
   "MPREb_ZoplDOg6Sgz": {
    "d": "2026-12-07",
    "s": "baseline",
@@ -6116,7 +6237,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "ROSE 〜禁じられた愛〜",
-   "v": "UCMGIVyW7wKX_Wzo5HeahZbA:singles"
+   "v": "UCMGIVyW7wKX_Wzo5HeahZbA:singles",
+   "y": 2026
   },
   "MPREb_ar0lS955jAa": {
    "d": "2026-12-07",
@@ -6283,7 +6405,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "碧空ノ一路 (GAME VERSION)",
-   "v": "UCEVmr8OsTPlGJlKOMoFZ0Dg:singles"
+   "v": "UCEVmr8OsTPlGJlKOMoFZ0Dg:singles",
+   "y": 2024
   },
   "MPREb_c8LODTksXK6": {
    "d": "2026-12-07",
@@ -6378,7 +6501,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "Irodori",
-   "v": "UC6IU8Bi_CjHPDcjIokeCNxQ:singles"
+   "v": "UC6IU8Bi_CjHPDcjIokeCNxQ:singles",
+   "y": 2025
   },
   "MPREb_cYQzFi3v2WW": {
    "d": "2026-12-07",
@@ -6599,7 +6723,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER CINDERELLA MASTER 071 望月聖",
-   "v": "UC8xMPtNx0ERfXHGckqDDIlA:singles"
+   "v": "UC8xMPtNx0ERfXHGckqDDIlA:singles",
+   "y": 2025
   },
   "MPREb_eER4GTUcbGN": {
    "d": "2026-12-22",
@@ -6778,7 +6903,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "恒久のユニバース",
-   "v": "UC2cUeqAt6dh7LyJubnpChPA:singles"
+   "v": "UC2cUeqAt6dh7LyJubnpChPA:singles",
+   "y": 2026
   },
   "MPREb_fkDaRDGQFRk": {
    "d": "2026-12-22",
@@ -6813,7 +6939,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "アイム・ア・リトル・プリンセス 〜お星さまにお願い〜",
-   "v": "UC-Vo8XWBkYmUpmogGFexVwA:singles"
+   "v": "UC-Vo8XWBkYmUpmogGFexVwA:singles",
+   "y": 2026
   },
   "MPREb_fykDhvuJCqq": {
    "d": "2026-12-07",
@@ -6861,7 +6988,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "初夢をあなたと",
-   "v": "UCROezlXahpzfFKpT4oeU_kA:singles"
+   "v": "UCROezlXahpzfFKpT4oeU_kA:singles",
+   "y": 2026
   },
   "MPREb_gS6Emk1uKg2": {
    "d": "2026-12-07",
@@ -6873,7 +7001,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "アイム・ア・リトル・プリンセス 〜お星さまにお願い〜 (GAME VERSION)",
-   "v": "UC-Vo8XWBkYmUpmogGFexVwA:singles"
+   "v": "UC-Vo8XWBkYmUpmogGFexVwA:singles",
+   "y": 2023
   },
   "MPREb_ga1VkaeKXC0": {
    "d": "2026-12-07",
@@ -6984,12 +7113,30 @@
    "v": "UCqAfR66zLa7ieOsARzIt6yQ:singles",
    "y": 2018
   },
+  "MPREb_hBjWcZJfgzl": {
+   "d": "2026-12-22",
+   "h": "bc7284442f08",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER LIVE THE@TER PERFORMANCE 06",
+   "v": "UCS8yYAINBMjdUkCXj-Nxvjg:singles",
+   "y": 2013
+  },
   "MPREb_hDMI4Y6Ohiu": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER CINDERELLA MASTER 049 関裕美",
    "v": "UCl37nugTFP2rxALW8Ch9jng:singles",
    "y": 2018
+  },
+  "MPREb_hG4tyx73sjG": {
+   "d": "2026-12-22",
+   "h": "2e87920e4d5c",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER LIVE THE@TER PERFORMANCE 05",
+   "v": "UCrjUMZC44_Lby-kGeCIXqVg:singles",
+   "y": 2013
   },
   "MPREb_hGzhZi76j0T": {
    "d": "2026-12-07",
@@ -7121,7 +7268,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "大好きのブーケ",
-   "v": "UCBaYuAN09o5PKkWYjKqrgZA:singles"
+   "v": "UCBaYuAN09o5PKkWYjKqrgZA:singles",
+   "y": 2026
   },
   "MPREb_iGGPAc8fNkk": {
    "d": "2026-12-07",
@@ -7284,7 +7432,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER MILLION MOVEMENT OF STARDOM ROAD 07 All Alone",
-   "v": "UC1upimOeL17YqrUT9Is-qdg:singles"
+   "v": "UC1upimOeL17YqrUT9Is-qdg:singles",
+   "y": 2025
   },
   "MPREb_jDRPxBmBsxu": {
    "d": "2026-12-22",
@@ -7504,7 +7653,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "ひだまりの中で (GAME VERSION)",
-   "v": "UCRmJnP_a3dRhCM3tl0FJi-w:singles"
+   "v": "UCRmJnP_a3dRhCM3tl0FJi-w:singles",
+   "y": 2025
   },
   "MPREb_kkAFNEWQD4r": {
    "d": "2026-12-22",
@@ -7737,7 +7887,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "Waking Up My Heart",
-   "v": "UCGngyqb3dWZLpT3NRq_WFtw:singles"
+   "v": "UCGngyqb3dWZLpT3NRq_WFtw:singles",
+   "y": 2026
   },
   "MPREb_ld6WhZFuaAm": {
    "d": "2026-12-22",
@@ -7852,7 +8003,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "Present",
-   "v": "UCGngyqb3dWZLpT3NRq_WFtw:singles"
+   "v": "UCGngyqb3dWZLpT3NRq_WFtw:singles",
+   "y": 2026
   },
   "MPREb_meYlDZZHCaB": {
    "d": "2026-12-07",
@@ -7928,7 +8080,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER CINDERELLA MASTER 052 白菊ほたる",
-   "v": "search:CINDERELLA MASTER"
+   "v": "search:CINDERELLA MASTER",
+   "y": 2019
   },
   "MPREb_mze20GV8c4h": {
    "d": "2026-12-07",
@@ -7955,7 +8108,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "EPHEMERAL AЯROW (GAME VERSION)",
-   "v": "UC-sqiI_OSIcxdL2kK_rLvzQ:singles"
+   "v": "UC-sqiI_OSIcxdL2kK_rLvzQ:singles",
+   "y": 2024
   },
   "MPREb_nGTwZokOXAz": {
    "d": "2026-12-07",
@@ -7984,6 +8138,15 @@
    "v": "search:THE IDOLM@STER CINDERELLA GIRLS",
    "y": 2023
   },
+  "MPREb_nIzWLY3rMwZ": {
+   "d": "2026-12-22",
+   "h": "0f93434a33fc",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER LIVE THE@TER PERFORMANCE 11",
+   "v": "UCV4Cv074Vx60JemLw3U_Q0A:singles",
+   "y": 2014
+  },
   "MPREb_nLiKoXuB4RI": {
    "d": "2026-12-07",
    "s": "baseline",
@@ -8004,6 +8167,15 @@
    "t": "THE IDOLM@STER SideM NEW STAGE EPISODE：10 Legenders",
    "v": "UChe_taXxF7tPtOLpAexXwvA:singles",
    "y": 2021
+  },
+  "MPREb_nY08LB9AfnB": {
+   "d": "2026-12-22",
+   "h": "9cc087d14880",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SHINY COLORS シャイニーPRオファー Vol.1",
+   "v": "UCEoEoZNAB8mxcEDJ9ySL7wg:singles",
+   "y": 2024
   },
   "MPREb_nY9YeRB0ylE": {
    "d": "2026-12-07",
@@ -8030,13 +8202,15 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "もしも「カワイイ」が世界からなくなっても",
-   "v": "UCSjDINPe8yCb_eg4Jfzriow:singles"
+   "v": "UCSjDINPe8yCb_eg4Jfzriow:singles",
+   "y": 2026
   },
   "MPREb_nl4nVqAMOJu": {
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER CINDERELLA MASTER 011 小日向美穂",
-   "v": "search:CINDERELLA MASTER"
+   "v": "search:CINDERELLA MASTER",
+   "y": 2013
   },
   "MPREb_nmIAfwipoKQ": {
    "d": "2026-12-22",
@@ -8096,6 +8270,15 @@
    "s": "baseline",
    "t": "THE IDOLM@STER CINDERELLA MASTER 003 三村かな子",
    "v": "search:CINDERELLA MASTER"
+  },
+  "MPREb_oMYlsys4mKz": {
+   "d": "2026-12-22",
+   "h": "bd27cadec072",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SideM WORLD TRE@SURE 09",
+   "v": "UCCCmHo9dxW8n4KDUanNbKrw:singles",
+   "y": 2019
   },
   "MPREb_oR7U6DWqak4": {
    "d": "2026-12-07",
@@ -8342,7 +8525,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "ミステリーハート (GAME VERSION)",
-   "v": "UCiDnXcSHMnPJzKyhCbKGX0g:singles"
+   "v": "UCiDnXcSHMnPJzKyhCbKGX0g:singles",
+   "y": 2024
   },
   "MPREb_qGAw4NY4qWa": {
    "d": "2026-12-07",
@@ -8364,6 +8548,15 @@
    "s": "baseline",
    "t": "THE IDOLM@STER SideM 5th ANNIVERSARY 01 PRIDE STAR",
    "v": "UCSIAkx-abpo8LnwJN70uLgQ:singles"
+  },
+  "MPREb_qLmyYEaLLmP": {
+   "d": "2026-12-22",
+   "h": "9ae98f7aa57c",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SideM WORLD TRE@SURE 05",
+   "v": "UCrys2sqvvYwVMdAIsezkd9g:singles",
+   "y": 2018
   },
   "MPREb_qSAiVikrvhv": {
    "d": "2026-12-22",
@@ -8388,6 +8581,15 @@
    "s": "baseline",
    "t": "THE IDOLM@STER SHINY COLORS Song for Prism 裸足じゃイラレナイ / 明日もBeautiful Day【放課後クライマッ",
    "v": "UCzh_GOBDOuOUyOJYo7gUs8w:singles"
+  },
+  "MPREb_qWMvZTyWc4J": {
+   "d": "2026-12-22",
+   "h": "6e454690c0cc",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER SideM WORLD TRE@SURE 06",
+   "v": "UCdoR4FGt85xtqVTM6wJZM4g:singles",
+   "y": 2019
   },
   "MPREb_qZHxFGOWEcR": {
    "d": "2026-12-22",
@@ -8673,7 +8875,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "パルティシオン",
-   "v": "UC1upimOeL17YqrUT9Is-qdg:singles"
+   "v": "UC1upimOeL17YqrUT9Is-qdg:singles",
+   "y": 2026
   },
   "MPREb_shKVhEtmXzW": {
    "d": "2026-12-07",
@@ -8714,7 +8917,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "Clock Hands (GAME VERSION)",
-   "v": "UCECYNwRwb_2buiGQhD0zWIA:singles"
+   "v": "UCECYNwRwb_2buiGQhD0zWIA:singles",
+   "y": 2024
   },
   "MPREb_tA1jjS4N1eX": {
    "d": "2026-12-07",
@@ -8769,7 +8973,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "モラトリアム (GAME VERSION)",
-   "v": "UCn2h8I2AByoBAySJy6lR5lg:singles"
+   "v": "UCn2h8I2AByoBAySJy6lR5lg:singles",
+   "y": 2024
   },
   "MPREb_ti1XNtOL3y5": {
    "d": "2026-12-07",
@@ -8916,7 +9121,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "全開！ミラクルアドベンチャー！ (GAME VERSION)",
-   "v": "UC2l9wUfQbQEfYrUGmb17xAA:singles"
+   "v": "UC2l9wUfQbQEfYrUGmb17xAA:singles",
+   "y": 2023
   },
   "MPREb_uNhIIPLs0hs": {
    "d": "2026-12-07",
@@ -8996,7 +9202,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER CINDERELLA MASTER 047 松永涼",
-   "v": "UC2wuQ8ZHNevFnDMhy0_PxVg:singles"
+   "v": "UC2wuQ8ZHNevFnDMhy0_PxVg:singles",
+   "y": 2017
   },
   "MPREb_utr3nuVINoF": {
    "d": "2026-12-22",
@@ -9104,7 +9311,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER MILLION MOVEMENT OF STARDOM ROAD 06 Sky Survive",
-   "v": "UCS8yYAINBMjdUkCXj-Nxvjg:singles"
+   "v": "UCS8yYAINBMjdUkCXj-Nxvjg:singles",
+   "y": 2024
   },
   "MPREb_vNTmo07zsHm": {
    "d": "2026-12-22",
@@ -9180,7 +9388,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER CINDERELLA MASTER 064-066 西園寺琴歌・八神マキノ・南条光",
-   "v": "UCzr8lBS5dMQXvTXmIk7olqQ:singles"
+   "v": "UCzr8lBS5dMQXvTXmIk7olqQ:singles",
+   "y": 2023
   },
   "MPREb_vrOlyorl8jC": {
    "d": "2026-12-22",
@@ -9201,7 +9410,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER MILLION MOVEMENT OF ASTROLOGIA 02 ilLUmiNAte!",
-   "v": "UC6J0bvUFkL7DK7bX2UzPb2Q:singles"
+   "v": "UC6J0bvUFkL7DK7bX2UzPb2Q:singles",
+   "y": 2024
   },
   "MPREb_w2jGcxe0JNV": {
    "d": "2026-12-22",
@@ -9248,7 +9458,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER SideM TRANSCENDENT T@LES 08",
-   "v": "UCBQ5Zksm3eqIRzToiINoFvQ:singles"
+   "v": "UCBQ5Zksm3eqIRzToiINoFvQ:singles",
+   "y": 2026
   },
   "MPREb_wMjmffB4CEc": {
    "d": "2026-12-07",
@@ -9366,7 +9577,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER MILLION BATTLE OF THE@TER 01 Clash of Colors",
-   "v": "UCPby3NBDXLt0RT6YMSbZsVg:singles"
+   "v": "UCPby3NBDXLt0RT6YMSbZsVg:singles",
+   "y": 2025
   },
   "MPREb_wyj6RiSI3iH": {
    "d": "2026-12-07",
@@ -9474,7 +9686,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER MILLION MOVEMENT OF STARDOM ROAD 02 Upper Dog",
-   "v": "UC8LGg0HSqCyEVqrX7fYIxMA:singles"
+   "v": "UC8LGg0HSqCyEVqrX7fYIxMA:singles",
+   "y": 2024
   },
   "MPREb_xvRxveE6akT": {
    "d": "2026-12-07",
@@ -9506,7 +9719,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER CINDERELLA MASTER 067 白雪千夜",
-   "v": "UCECYNwRwb_2buiGQhD0zWIA:singles"
+   "v": "UCECYNwRwb_2buiGQhD0zWIA:singles",
+   "y": 2024
   },
   "MPREb_yFGnCSF58hP": {
    "d": "2026-12-07",
@@ -9556,9 +9770,11 @@
   },
   "MPREb_yak8d3X2mnG": {
    "d": "2026-12-07",
+   "h": "84e8614a6806",
    "s": "baseline",
    "t": "THE IDOLM@STER CINDERELLA GIRLS STARLIGHT MASTER PLATINUM NUMBER 10 全開！ミラクルアドベンチ",
-   "v": "UC2l9wUfQbQEfYrUGmb17xAA:singles"
+   "v": "UC2l9wUfQbQEfYrUGmb17xAA:singles",
+   "y": 2023
   },
   "MPREb_ydYvFHbJ3uH": {
    "d": "2026-12-07",
