@@ -26,6 +26,7 @@ active_solo_albums = 1440
 dormant_solo_singles = 720
 dormant_solo_albums = 2880
 search = 120
+search_idol = 720        # アイドルの名前での検索（日本時間の 0 時から数える。720 なら 0 時と 12 時）
 missing_tab = 10080      # そのタブ（シングル/アルバム）が存在しないチャンネルは週1回だけ再確認
 
 [detect]
@@ -55,7 +56,17 @@ queries = [
   "THE IDOLM@STER CINDERELLA MASTER NUMBER ONE!",
   "THE IDOLM@STER SideM TRANSCENDENT T@LES",
   "THE IDOLM@STER SHINY COLORS HOPEFUL FE@THERS",
+  # コラボ曲。題名にだけ「feat. 花海佑芽」のように入っている曲は、アイドルの名前では見つからない
+  "アイドルマスター feat.",
+  "学園アイドルマスター feat.",
+  "シャイニーカラーズ feat.",
+  "シンデレラガールズ feat.",
+  "ミリオンライブ feat.",
 ]
+# config/idols.json と artists.json のアイドルのフルネームでも探す（1 日 2 回ずつ、約 330 人）。クレジットが
+# チャンネルにつながっていない曲は、これでしか見つからないことがある。「ロコ」「ジュリア」のような姓のない名前は、
+# 同名の別人が多いので使わない
+idol_names = true
 
 [relevance]
 # アイマス関連と判定するタイトルのパターン（正規表現・大文字小文字無視）

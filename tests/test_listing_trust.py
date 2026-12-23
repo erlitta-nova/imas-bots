@@ -186,13 +186,49 @@ def test_first_albums_of_a_channel(blocked, albums):
     assert blocked.seen.releases["MPREb_0"]["s"] == ("pending" if albums <= 3 else "baseline")
 
 
-def test_first_album_that_cannot_be_judged_at_once_waits_for_its_tab(blocked, fake_yt):
-    """(Only its tab tells how many came with it.)"""
-    blocked.list(item("MPREb_deb", "first album"), tab="albums", tracks=9)
-    assert blocked.poll()[1] == [] and blocked.poll(13, sources=[])[1] == []
-    assert blocked.seen.releases["MPREb_deb"]["s"] == "retry"
-    _, told, releases = blocked.poll(24)
-    assert told == ["MPREb_deb"] and releases[0].caution
+@pytest.mark.parametrize("albums", [1, 4])
+def test_what_came_with_a_first_album_is_remembered(blocked, albums):
+    """(Its tab is polled once a day only, and the cache may be lost.)"""
+    blocked.list(*(item(f"MPREb_{n}", f"album {n}") for n in range(albums)), tab="albums", tracks=9)
+    assert blocked.poll()[1] == []
+    _, told, releases = blocked.poll(13, sources=[], schedule=ScheduleState())
+    assert told == (["MPREb_0"] if albums == 1 else []) and all(r.caution for r in releases)
+    assert blocked.seen.releases["MPREb_0"]["s"] == ("pending" if albums == 1 else "baseline")
+
+
+@pytest.mark.parametrize("plays, caution", [("再生回数 12 回", False), ("再生回数 5万 回", True)])
+def test_first_poll_does_not_count_what_another_first_poll_recorded(blocked, settings, fake_yt, plays, caution):
+    """A new unit brings four songs (recorded silently); her channel, added later, lists them and a solo."""
+    member = IDOLS[0]
+    credit = [{"name": UNIT.name, "id": UNIT.id}, {"name": member.name, "id": member.id}]
+    songs = [item(f"MPREb_u{n}", f"unit song {n}", artists=credit) for n in range(4)]
+    solo = item("MPREb_solo", "her solo", artists=credit[1:])
+    for it, views in [*((s, "再生回数 5万 回") for s in songs), (solo, plays)]:
+        fake_yt.albums[it["browseId"]] = album(it["browseId"], it["title"], it["artists"])
+        fake_yt.albums[it["browseId"]]["tracks"][0]["views"] = views
+    unit, hers = tab_sources(settings, [UNIT], "singles"), tab_sources(settings, [member], "singles")
+    blocked.seen.baselined -= {unit[0].key, hers[0].key}
+    fake_yt.tabs[(UNIT.id, "singles")], fake_yt.tabs[(member.id, "singles")] = songs, [solo, *songs]
+    assert [blocked.poll(h, sources=unit)[1] for h in (0, 13)] == [[], []]
+    assert {blocked.seen.releases[s["browseId"]]["r"] for s in songs} == {"late-nodate"}
+    told = [r for h in (20, 21, 34) for r in blocked.poll(h, sources=hers)[2]]
+    assert [(r.browse_id, bool(r.caution)) for r in told] == [("MPREb_solo", caution)]
+    # Her channel is no witness for the unit's songs, now that it has a history.
+    assert {(blocked.seen.releases[s["browseId"]]["s"], *blocked.seen.releases[s["browseId"]]["ol"]) for s in songs} == {
+        ("baseline", hers[0].key)}
+    blocked.seen.mark("MPREb_u0", title="unit song 0", status="stale", via="x", when=NOW)
+    assert "ol" not in blocked.seen.releases["MPREb_u0"]  # (it belongs to that verdict)
+
+
+def test_crowd_of_a_first_poll_is_not_forgotten_when_the_others_are_judged(blocked, fake_yt):
+    blocked.list(*(item(f"MPREb_{n}", f"album {n}") for n in range(4)), tab="albums", tracks=9)
+    for t in fake_yt.albums["MPREb_0"]["tracks"]:
+        t["isAvailable"] = False
+    assert [blocked.poll(h)[1] for h in (0, 13)] == [[], []]
+    assert {n: blocked.seen.releases[f"MPREb_{n}"]["s"] for n in range(2)} == {0: "retry", 1: "baseline"}
+    for t in fake_yt.albums["MPREb_0"]["tracks"]:
+        t["isAvailable"] = True
+    assert blocked.poll(24)[1] == [] and blocked.seen.releases["MPREb_0"]["s"] == "baseline"
 
 
 def test_single_that_cannot_be_played_yet_goes_on_waiting(blocked, fake_yt):

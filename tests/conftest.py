@@ -159,6 +159,7 @@ def settings() -> Settings:
     s = load_settings(ROOT / "config" / "settings.toml")
     s.request_interval_sec = 0
     s.search_queries = ["THE IDOLM@STER"]
+    s.search_idol_names, s.idols = False, {}
     return s
 
 

@@ -87,6 +87,8 @@ STATUS_UNAVAILABLE = "unavailable"  # album details could never be loaded; given
 #         so a source with more lenient rules may judge it again)
 #   o  -- sources that listed it on their own first poll ("first-poll listers"). Non-empty means
 #         the release still needs a proven fresh upload time before it may be announced.
+#   ol -- (late-nodate) sources whose first poll listed it after that verdict: first-poll listers too, but
+#         it was known to them (not part of a catalog they brought)
 #   nb -- (with o) the release must also have gone live after this time: when the bot started
 #         watching (the seed start), or when the lister's tab was found missing
 #   f  -- (retry) album load failures shown to be about this album (capped at 3)
@@ -104,7 +106,7 @@ STATUS_UNAVAILABLE = "unavailable"  # album details could never be loaded; given
 #   x, l -- written by earlier versions; cleared with the next verdict
 # Kept across verdicts: t (title, first 80 characters), h (fingerprint of the whole title), y (listed
 # year), d (first seen), s (status), v (source).
-VERDICT_FLAGS = ("r", "o", "f", "x", "l", "nb", "fd", "ud", "nw", "rl", "rw", "rv", "el", "eo")
+VERDICT_FLAGS = ("r", "o", "ol", "f", "x", "l", "nb", "fd", "ud", "nw", "rl", "rw", "rv", "el", "eo")
 
 
 @dataclass

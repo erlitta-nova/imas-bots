@@ -178,7 +178,7 @@ def test_silent_first_source_does_not_vouch_for_an_undated_release_it_listed(set
     assert seen.releases["MPREb_undated"]["r"] == "late-nodate"
     run(settings, client, seen, schedule, watch, sources=tab_sources(settings, [late], "singles"),
         now=NOW + timedelta(hours=1))
-    assert f"{late.id}:singles" in seen.releases["MPREb_undated"]["o"]
+    assert f"{late.id}:singles" in seen.releases["MPREb_undated"]["ol"]
     _, releases = run(settings, client, seen, schedule, watch, sources=tab_sources(settings, [late], "singles"),
                       now=NOW + timedelta(hours=2))
     assert releases == []

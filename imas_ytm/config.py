@@ -52,6 +52,8 @@ class Settings:
 
     search_limit: int = 40
     search_queries: list[str] = field(default_factory=list)
+    search_idol_names: bool = False  # search for every idol by name, too
+    idols: dict[str, str] = field(default_factory=dict)  # {name: brand}, config/idols.json
 
     title_patterns: list[re.Pattern[str]] = field(default_factory=list)
     title_deny_patterns: list[re.Pattern[str]] = field(default_factory=list)
@@ -83,6 +85,7 @@ DEFAULT_INTERVALS = {
     "dormant_solo_singles": 720,
     "dormant_solo_albums": 2880,
     "search": 120,
+    "search_idol": 720,
     "missing_tab": 10080,
 }
 
@@ -100,6 +103,14 @@ def _parse_color(value: Any) -> int:
         # Discord rejects such an embed, and the rejection would look specific to each release.
         raise ValueError(f"brand color {value!r} is not a 24-bit RGB value")
     return color
+
+
+def _load_idols(path: Path) -> dict[str, str]:
+    """The names of all idols, those without a channel of their own included (a missing file: none)."""
+    if not path.exists():
+        return {}
+    raw = json.loads(path.read_text(encoding="utf-8"))
+    return {str(name): str(brand) for brand, names in raw["idols"].items() for name in names}
 
 
 def load_settings(path: Path) -> Settings:
@@ -135,6 +146,8 @@ def load_settings(path: Path) -> Settings:
         max_enrich_per_run=int(detect.get("max_enrich_per_run", 60)),
         search_limit=int(search.get("limit", 40)),
         search_queries=[str(q) for q in search.get("queries", [])],
+        search_idol_names=bool(search.get("idol_names", False)),
+        idols=_load_idols(path.with_name("idols.json")),
         title_patterns=_compile(rel.get("title_patterns", [r"IDOLM[@＠]STER", "アイドルマスター"])),
         title_deny_patterns=_compile(rel.get("title_deny_patterns", [])),
         deny_artists=frozenset(rel.get("deny_artists", [])),

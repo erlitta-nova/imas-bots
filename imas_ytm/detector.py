@@ -54,6 +54,7 @@ from .models import Release, Track, best_thumbnail, extract_year, play_count
 from .relevance import (
     CV_RE,
     artist_ids,
+    IdolNames,
     brand_from_title,
     foreign_credit,
     search_result_is_imas,
@@ -61,7 +62,7 @@ from .relevance import (
     title_is_denied,
     title_is_imas,
 )
-from .scheduler import Source, jst_year
+from .scheduler import Source, idol_searches, jst_year
 from .state import (
     STATUS_BASELINE,
     STATUS_FILTERED,
@@ -163,7 +164,7 @@ LISTING_SLACK = timedelta(days=3)
 # 2026-12-23 the songs of an EP one day old had 125-282 plays; of the 68 releases older than 45 days that
 # only a search finds, 7 had a song this little played.
 NEW_SONG_PLAYS = 1000
-MAYBES_PER_RUN = 5  # releases announced with a warning in one run; the rest is only named in notices...
+MAYBES_PER_RUN = 5  # releases announced with a warning in one run; what one source has more is only named in notices...
 HELD_BACK_SHOWN = 12  # ...at most this many...
 HELD_BACK_PER_NOTICE = 3  # ...so few in each that none is cut (cli._notice_line)
 # Versions few people play, however old the release.
@@ -497,6 +498,8 @@ class Detector:
         self._clock = clock
         self.min_year = jst_year(now) - 1
         self.known_ids: set[str] = set(watch)
+        self.idols = IdolNames(settings, watch.values())
+        self._idol_searches = {s.query: s for s in idol_searches(list(watch.values()), settings)}
         # Channels whose co-credit is enough to call a release IM@S (curated, not mixed).
         self.trusted_ids: set[str] = {a.id for a in watch.values() if not a.auto and not a.strict}
         # Sources that are known (durably) to have listed releases before.
@@ -536,7 +539,7 @@ class Detector:
         self._probe_lookups = self._probe_errors = self._probe_gone = 0
         self._refused = 0  # lookups of this run that YouTube's bot check turned away
         self._plays_shown: bool | None = None  # see _plays_are_shown()
-        self._maybes = 0  # releases announced with a warning in this run
+        self._maybes: Counter[str] = Counter()  # {source: releases announced with a warning in this run}
         self._held: dict[str, list[str]] = {}  # {what turned up where: releases not announced, told together}
         self._last_gone = False  # the last lookup failed with a "video unavailable" answer
         # Song canaries asked in this run: answered, failed, failed as "video unavailable".
@@ -655,7 +658,7 @@ class Detector:
     def _fetch(self, source: Source) -> list[dict[str, Any]]:
         if source.kind == "search":
             assert source.query is not None
-            return self.client.search_albums(source.query, self.settings.search_limit)
+            return self.client.search_albums(source.query, source.limit(self.settings))
         assert source.artist is not None and source.tab is not None
         return self.client.artist_releases(source.artist.id, source.tab)
 
@@ -738,6 +741,11 @@ class Detector:
             assert source.artist is not None
             self._ok_tabs.setdefault(source.tab or "", []).append((len(items), source.artist))
 
+        if source.idol:
+            # A name finds hundreds of releases of other artists: they are not even recorded.
+            items = [it for it in items if search_result_is_imas(
+                self.settings, str(it.get("title") or ""), it.get("artists") or [], self.known_ids, self.idols)]
+
         if self.seed:
             for it in items:
                 self._baseline_items.append((it["browseId"], str(it.get("title") or ""), source.key, extract_year(it)))
@@ -818,7 +826,7 @@ class Detector:
 
     @staticmethod
     def _entry_origins(entry: dict[str, Any]) -> set[str]:
-        origins = {str(o) for o in (entry.get("o") or [])}
+        origins = {str(o) for o in (*(entry.get("o") or []), *(entry.get("ol") or []))}
         if entry.get("l") and entry.get("v"):  # retry entries written by an earlier version
             origins.add(str(entry["v"]))
         return origins
@@ -850,7 +858,7 @@ class Detector:
             # Another channel's first poll lists it too: remember it, so its next poll does not
             # count as "a channel with a history".
             if source.key not in origins:
-                entry["o"] = sorted(origins | {source.key})
+                entry["ol"] = sorted({*(entry.get("ol") or []), source.key})
             return None
         if not self._rejudge(entry, source, first_poll, origins):
             return None
@@ -1083,7 +1091,7 @@ class Detector:
             query = key[len("search:"):]
             if query in self.settings.search_queries:
                 return Source(key=key, kind="search", name=f"検索「{query}」", query=query)
-            return None
+            return self._idol_searches.get(query)
         channel, _, tab = key.rpartition(":")
         artist = self.watch.get(channel)
         if artist is None or not artist.poll or tab not in TABS:
@@ -1164,7 +1172,7 @@ class Detector:
                 stats["stale_year"] += 1
                 continue
             if source.kind == "search" and not cand.orphan and not search_result_is_imas(
-                self.settings, title, item.get("artists") or [], self.known_ids
+                self.settings, title, item.get("artists") or [], self.known_ids, self.idols
             ):
                 self._mark(cand, title, STATUS_FILTERED)
                 stats["filtered"] += 1
@@ -1818,9 +1826,7 @@ class Detector:
             below = not on_top and cand.source.key not in self._unsorted
             return "old" if below and not hardly_played else self._maybe(cand, release)
         # A search hit, a first poll: its place in the list tells nothing.
-        if cand.late_baseline and cand.orphan and waited < LISTING_SLACK:
-            return None  # (what came along is seen when its list is read again)
-        crowd = cand.late_baseline and (cand.orphan or self._first_poll_crowd(cand) > FIRST_POLL_CROWD)
+        crowd = self._first_poll_crowd(cand) > FIRST_POLL_CROWD
         if hardly_played and not known_title and not crowd:
             return "new"
         if not over:
@@ -1829,10 +1835,16 @@ class Detector:
             return "old"
         return self._maybe(cand, release)
 
-    def _maybe(self, cand: Candidate, release: Release) -> str:
-        """Too many in one run are not announced one by one: something else is going on."""
-        self._maybes += 1
-        return "maybe" if self._maybes <= MAYBES_PER_RUN else self._held_back(cand, release)
+    def _maybe(self, cand: Candidate, release: Release) -> str | None:
+        """Too many of one source in one run are not announced one by one: something else is going on. When
+        several sources bring too many together, the rest is said by the next runs."""
+        key = cand.source.key
+        if self._maybes[key] >= MAYBES_PER_RUN:
+            return self._held_back(cand, release)
+        if self._maybes.total() >= MAYBES_PER_RUN:
+            return None
+        self._maybes[key] += 1
+        return "maybe"
 
     def _held_back(self, cand: Candidate, release: Release) -> str:
         self._held.setdefault(f"{cand.source.name} に、見慣れない作品", []).append(f"「{release.title[:60]}」{release.url}")
@@ -1881,8 +1893,15 @@ class Detector:
                    and (releases.get(b) or {}).get("s") != STATUS_BASELINE)
 
     def _first_poll_crowd(self, cand: Candidate) -> int:
-        """Releases of this and last year unknown before the first poll that found it."""
-        return max((sum(1 for c in self.candidates.values() if key in c.origins) for key in cand.origins), default=0)
+        """Releases of this and last year unknown before the first poll that found it, whatever became of
+        them since, but for those turned down as no IM@S releases (a label lists dozens). 0: no first poll."""
+        seen = self.seen.releases
+        found = {bid: e.get("o") or () for bid, e in seen.items() if e.get("s") != STATUS_FILTERED}
+        for bid, c in self.candidates.items():  # (in the run of that poll: many are not judged yet)
+            entry = seen.get(bid) or {}
+            if not (entry.get("s") == STATUS_FILTERED and entry.get("o")):
+                found[bid] = c.origins
+        return max((sum(1 for origins in found.values() if key in origins) for key in cand.origins), default=0)
 
     def _least_plays(self, playable: list[dict[str, Any]]) -> int | None:
         """Plays of its least played song (an album may hold old songs, whose plays are counted across
@@ -1924,8 +1943,11 @@ class Detector:
         hashes, plain = {title_hash(t) for t in names}, {_plain_title(t) for t in names}
         cut = {t[:TITLE_CHARS] for t in names}
         for other, entry in self.seen.releases.items():
-            if other == cand.browse_id or entry.get("s") == STATUS_RETRY:
+            if other == cand.browse_id or entry.get("s") in (STATUS_RETRY, STATUS_FILTERED):
                 continue
+            by = self.watch.get(str(entry.get("v", "")).rpartition(":")[0])
+            if by is not None and by.strict and entry.get("s") in (STATUS_BASELINE, STATUS_STALE):
+                continue  # (the catalog of a label: another song of that name)
             stored = str(entry.get("t") or "")
             if len(stored) < TITLE_CHARS:
                 same = _plain_title(stored) in plain
@@ -2062,6 +2084,9 @@ class Detector:
         brand = brand_from_title(title)
         if brand:
             return brand
+        brand = self.idols.brand(self.idols.of(self.settings, title, artists))
+        if brand:
+            return brand
         counts = Counter(self.watch[i].brand for i in artist_ids(artists) if i in self.watch)
         if counts:
             return counts.most_common(1)[0][0]
@@ -2071,11 +2096,11 @@ class Detector:
 
     def _is_relevant(self, release: Release, source: Source) -> bool:
         if source.kind == "search":
-            return search_result_is_imas(self.settings, release.title, release.artists, self.known_ids)
+            return search_result_is_imas(self.settings, release.title, release.artists, self.known_ids, self.idols)
         assert source.artist is not None
         if source.artist.strict:
             return strict_release_is_imas(
-                self.settings, release.title, release.artists, source.artist.id, self.trusted_ids
+                self.settings, release.title, release.artists, source.artist.id, self.trusted_ids, self.idols
             )
         if any(i in self.settings.deny_artists for i in artist_ids(release.artists)):
             return False
@@ -2508,7 +2533,8 @@ class Detector:
     def _discover(self, release: Release, album: dict[str, Any]) -> None:
         titled = title_is_imas(self.settings, release.title) and not title_is_denied(self.settings, release.title)
         co_credited = any(i in self.trusted_ids for i in artist_ids(release.artists))
-        if not (titled or co_credited):
+        named = bool(self.idols.of(self.settings, release.title, release.artists))
+        if not (titled or co_credited or named):
             return
         credits: list[tuple[dict[str, Any], bool]] = [(a, i == 0) for i, a in enumerate(release.artists)]
         for t in album.get("tracks") or []:
@@ -2522,8 +2548,12 @@ class Detector:
             is_idol = bool(CV_RE.search(name))
             # Composers and arrangers are credited too: only take idols "(CV...)" and the
             # lead credit of an IM@S-titled release (e.g. a new Song for Prism special unit).
+            # (A character of another series who sings with a watched idol is taken for a new idol:
+            # her songs are turned down one by one, see ignore_artists.)
             if not (is_idol or (first and titled)):
                 continue
+            if not (titled or co_credited or self.idols.names(name)):
+                continue  # (a guest of a collaboration)
             info = {
                 "name": name,
                 "brand": release.brand,

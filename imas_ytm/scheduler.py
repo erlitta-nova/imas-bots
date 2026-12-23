@@ -15,6 +15,7 @@ from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 
 from .config import Artist, Settings
+from .relevance import idol_brands
 from .state import ScheduleState, iso, parse_iso
 from .ytm_client import TABS
 
@@ -33,15 +34,20 @@ class Source:
     artist: Artist | None = None
     tab: str | None = None
     query: str | None = None
+    idol: bool = False  # a search for an idol's name: most of its hits are other artists'
 
     @property
     def is_group(self) -> bool:
-        return self.kind == "search" or (self.artist is not None and self.artist.is_group)
+        return (self.kind == "search" and not self.idol) or (self.artist is not None and self.artist.is_group)
+
+    def limit(self, settings: Settings) -> int:
+        """Hits asked for in a search (YouTube Music answers 20 per request)."""
+        return min(settings.search_limit, 20) if self.idol else settings.search_limit
 
     def cost(self, settings: Settings) -> int:
         """Rough number of HTTP requests one poll of this source costs."""
         if self.kind == "search":
-            return max(1, math.ceil(settings.search_limit / 20))
+            return max(1, math.ceil(self.limit(settings) / 20))
         return 1
 
 
@@ -54,7 +60,22 @@ def build_sources(artists: list[Artist], settings: Settings) -> list[Source]:
             sources.append(Source(key=f"{artist.id}:{tab}", kind="artist", name=artist.name, artist=artist, tab=tab))
     for query in settings.search_queries:
         sources.append(Source(key=f"search:{query}", kind="search", name=f"検索「{query}」", query=query))
-    return sources
+    return sources + idol_searches(artists, settings)
+
+
+def idol_searches(artists: list[Artist], settings: Settings) -> list[Source]:
+    """One search per idol, whether their channel is polled or not: any of them may sing a song that it does
+    not list."""
+    if not settings.search_idol_names:
+        return []
+    names = [n for n in idol_brands(settings, artists) if n not in settings.search_queries]
+    return [Source(key=f"search:{q}", kind="search", name=f"検索「{q}」", query=q, idol=True) for q in names]
+
+
+def _slot(when: datetime, interval: int) -> int:
+    """Intervals counted from midnight in Japan, where releases come out at 0:00."""
+    local = when.astimezone(JST)
+    return (local.date().toordinal() * 1440 + local.hour * 60 + local.minute) // max(interval, 1)
 
 
 RETRY_AFTER_ERROR_MIN = 60  # a failed poll is retried after 1 h, 2 h, 4 h, ... (at most the normal interval)
@@ -74,7 +95,7 @@ def interval_minutes(source: Source, entry: dict, settings: Settings, now: datet
 
 def _base_interval(source: Source, entry: dict, settings: Settings, now: datetime) -> int:
     if source.kind == "search":
-        return settings.interval_minutes("search")
+        return settings.interval_minutes("search_idol" if source.idol else "search")
     if entry.get("missing"):
         # A unit without an albums tab, or an idol who has not debuted there yet, gets one some
         # day, and its first release is exactly what should be announced: keep checking at the
@@ -129,12 +150,17 @@ def select_due(
             last = now - timedelta(minutes=_lost_elapsed(source.key, now, base))
             schedule.get(source.key)["al"] = iso(last)
         if force_all or last is None:
-            urgency = 2.0  # never polled: as soon as possible
+            # never polled: as soon as possible (hundreds of new idol searches must not hold up the channels)
+            urgency = 0.0 if source.idol else 2.0
         else:
             elapsed = (now - last).total_seconds() / 60.0
             # Scheduled CI runs drift by several minutes; poll a little early rather than a whole run late.
             slack = float(LOST_WINDOW_MIN) if lost else min(10.0, interval / 3.0)
-            if elapsed + slack < interval:
+            # An idol search is due from 0:00 in Japan, not an interval after the last time: a song out then
+            # is found soon, and before its play counts say that it is an old one.
+            base = _base_interval(source, entry, settings, now)
+            turned = source.idol and _slot(last, base) != _slot(now, base)
+            if elapsed + slack < interval and not turned:
                 continue
             # Ranked by the normal interval: a failing source retried early waits behind the
             # sources that are due anyway instead of crowding them out.

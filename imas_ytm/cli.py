@@ -20,7 +20,7 @@ from .models import Release
 from .notify import collect_outbox, deliver
 from .relevance import brand_from_title
 from .safeout import defuse, neutralize, one_line
-from .scheduler import Source, build_sources, select_due, spin
+from .scheduler import Source, build_sources, idol_searches, select_due, spin
 from .selfcheck import run_check
 from .state import ScheduleState, SeenState, iso, parse_iso, utcnow
 from .webhook import DiscordWebhook, PayloadError, WebhookError, redact, validate_url
@@ -268,13 +268,13 @@ def _notice_line(notice: str) -> str:
     return "・" + notice[:600]
 
 
-def _start_message(settings: Settings, seen: SeenState, channels: int) -> str:
+def _start_message(settings: Settings, seen: SeenState, channels: int, searches: int) -> str:
     unread = (
         f"（シード中に読み取れなかった {len(seen.silent_first)} 件は、読めた時点で開始後に公開されたものだけを通知します）"
         if seen.silent_first else ""
     )
     return (
-        f"📡 IM@S 新譜ウォッチを開始しました。{channels} チャンネル・検索 {len(settings.search_queries)} 件を監視し、"
+        f"📡 IM@S 新譜ウォッチを開始しました。{channels} チャンネル・検索 {searches} 件を監視し、"
         f"既存のリリース {sum(1 for e in seen.releases.values() if e.get('s') == 'baseline')} 件を既読として登録しました。"
         f"以降、新しいリリースをこのチャンネルに通知します。"
         + unread
@@ -377,7 +377,7 @@ def cmd_run(args: argparse.Namespace) -> int:
                          known=seen.baselined)
     log.info(
         "watching %d channels (%d polled) + %d search queries; polling %d of %d sources this run",
-        len(watch), sum(1 for a in watch.values() if a.poll), len(settings.search_queries), len(due), len(sources),
+        len(watch), sum(1 for a in watch.values() if a.poll), sum(s.kind == "search" for s in sources), len(due), len(sources),
     )
 
     client = _client(settings)
@@ -426,7 +426,7 @@ def cmd_run(args: argparse.Namespace) -> int:
         if seed_completed:
             seen.seed_failed = set()
             seen.seed_missed = set()
-            seen.silent_first = {s.key for s in sources if s.key not in seen.baselined}
+            seen.silent_first = {s.key for s in sources if s.key not in seen.baselined and not s.idol}
             seen.start_pending = True
             if seen.silent_first:
                 log.warning("%d sources could not be read during the seed; their first poll announces only "
@@ -439,7 +439,7 @@ def cmd_run(args: argparse.Namespace) -> int:
     start_delivered = False
     if seen.start_pending and not seen.seeding and webhook is not None:
         # Retried by later runs until Discord accepts it, before any release notification.
-        start_error, start_delivered, start_notice = _post_start(webhook, _start_message(settings, seen, len(watch)))
+        start_error, start_delivered, start_notice = _post_start(webhook, _start_message(settings, seen, len(watch), sum(s.kind == "search" for s in sources)))
         if start_error is None:
             seen.start_pending = False
         else:
@@ -643,7 +643,8 @@ def cmd_status(args: argparse.Namespace) -> int:
         statuses[entry.get("s", "?")] = statuses.get(entry.get("s", "?"), 0) + 1
     print(f"state file      : {'present' if seen.exists else 'missing (next run seeds)'}")
     print(f"channels        : {len(watch)} ({sum(1 for a in watch.values() if a.poll)} polled, {len(seen.auto_artists)} auto-discovered)")
-    print(f"search queries  : {len(settings.search_queries)}")
+    names = len(idol_searches(list(watch.values()), settings))
+    print(f"search queries  : {len(settings.search_queries)} + {names} idol names")
     print(f"baselined       : {len(seen.baselined)} sources ({len(seen.missing_tabs)} tabs do not exist)")
     print(f"seeding         : {'yes (unfinished)' if seen.seeding else 'no'}")
     if seen.silent_first:
