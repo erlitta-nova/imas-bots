@@ -15,7 +15,6 @@ from itertools import zip_longest
 from typing import Any, Callable
 
 from .config import Settings
-from .detector import BLOCK_TRUST_AFTER, BLOCK_TRUST_MAX_TRACKS
 from .scheduler import Source
 from .ytm_client import ATV, SEARCH_CANARY, FetchError, TabMissing, YTMClient, short_reason
 
@@ -96,7 +95,6 @@ class CheckResult:
 
     def conclusion(self, *, github: bool) -> str:
         """What the sample means for the operator, in one paragraph."""
-        hours = int(BLOCK_TRUST_AFTER.total_seconds() // 3600)
         if self.works:
             failed = sum(p.failed for p in self.parts)
             text = "通知に必要な情報を読めました。" if failed else "通知に必要な情報をすべて読めました。"
@@ -132,8 +130,8 @@ class CheckResult:
                 said.append("曲の公開日時は、過半数を読めませんでした。通知が遅れることがあります。")
             else:
                 said.append(
-                    f"曲の公開日時を読めませんでした。この状態が続くと、{BLOCK_TRUST_MAX_TRACKS + 1} 曲以上のリリース"
-                    f"（アルバムなど）は通知されず、{BLOCK_TRUST_MAX_TRACKS} 曲以下のものも、通知が {hours} 時間以上遅れるか、届きません。"
+                    "曲の公開日時を読めませんでした。監視中のチャンネルの一覧の先頭に今年の作品として載った新譜は、公開日時を"
+                    "確かめずに通知します。検索だけで見つかった新譜などは、読めるようになるまで通知されません。"
                 )
                 if self.undated:
                     said.append("ただし、公開日時を含まない応答が 1 曲でもあるリリースは、公開日時を確かめずに通知するので、"

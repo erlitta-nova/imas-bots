@@ -22,6 +22,11 @@ Safety rules (each one exists because of something observed on YouTube Music):
   older than last year, and (when available) the newest Art Track upload time
   must be within ``max_age_days``. Search results drift and channels get
   re-linked, which would otherwise surface old releases as "new".
+* While YouTube refuses every upload time (a bot check), a channel with a
+  history is trusted instead: a release of this year that can be played, came
+  in at the top of its tab with at most two others and has a title no known
+  release has is announced without an upload time (``_listed_as_new``).
+  Search hits and first polls wait for upload times.
 * A fetch error never advances state; the source is simply tried again later.
   A release that could not be judged (album details failed, an upload time
   could not be read, or the run ran out of budget) is stored as "retry"
@@ -138,12 +143,22 @@ CANARY_STRIKES = 2
 # A track that has failed this long (a removed video) is asked again only every REASK_EVERY.
 REFUSED_FOR = timedelta(hours=24)
 REASK_EVERY = timedelta(hours=6)
-# While no upload time can be read at all (a player block), a release on a curated channel that
-# nothing was ever read of is announced without one after this wait, as dateless answers are.
+# While no upload time can be read at all (a player block), a release listed at the top of a curated
+# channel's tab that nothing was ever read of is announced without one, as dateless answers are: at once
+# if YouTube's bot check is what refuses them and the listing alone shows it is new
+# (``_listed_as_new``), else after this wait...
 BLOCK_TRUST_AFTER = timedelta(hours=12)
-# ...only a release of at most this many tracks (a single): an old compilation re-added at the top of a
-# channel's listing must not pass for new.
+# ...and then only a release of at most this many tracks (a single): an old compilation re-added at the
+# top of a channel's listing must not pass for new.
 BLOCK_TRUST_MAX_TRACKS = 4
+BOT_CHECKS = 2  # lookups the bot check turned away before a block is put down to it
+# More releases than this entering a tab on one day are not its artist's (at most 3 on any day of 2026 on
+# the watched tabs) but, say, the catalog of another artist of that name merged into the channel.
+LISTING_BATCH = 3
+# A release that came in this shortly before may be listed above one that is new as well.
+LISTING_SLACK = timedelta(days=3)
+# A release of the last days of December may first be judged after New Year (JST).
+NEW_YEAR_SLACK = timedelta(days=14)
 # Upload times that could never be read end a release's wait after ALBUM_GIVE_UP when lookups are
 # shown to work in that run, and after this long in any case.
 UNDETERMINED_CAP = timedelta(days=30)
@@ -267,6 +282,10 @@ class RunReport:
     lookup_repeat_errors: int = 0
     # Lookups asked to see whether lookups work failed with a bot check or an error.
     publish_blocked: bool = False
+    bot_check: bool = False  # ...with YouTube's bot check (it comes and goes with the machine), not an error
+    # Releases judged in this run that the lack of upload times left waiting, or closed unannounced.
+    # With none, a block did no harm in this run.
+    undated_waiting: int = 0
     publish_albums: int = 0  # albums whose tracks were looked up and answered
     publish_albums_dated: int = 0  # ...of which at least one track had an upload time
     stats: Counter = field(default_factory=Counter)
@@ -297,8 +316,10 @@ class RunReport:
 
     @property
     def publish_unhealthy(self) -> bool:
-        if self.publish_blocked or self.pair_outage:
+        if self.pair_outage:
             return True
+        if self.publish_blocked:
+            return not self.bot_check or self.undated_waiting > 0  # (else the channels' listings decided)
         gone = self.publish_gone - self.probe_gone  # answers, not failures: the player works
         pair_lookups = self.pair_lookups - self.pair_probe_lookups
         pair_errors = self.pair_errors - self.pair_probe_errors
@@ -429,6 +450,12 @@ def _reach(items: list[dict[str, Any]]) -> int | None:
     return ordered[-1]
 
 
+def _plain_title(title: Any) -> str:
+    """A title without punctuation: the same release is found as "VOY@GER【SideM盤】" and "VOY@GER (SideM盤)"."""
+    plain = norm_title(title)
+    return re.sub(r"[\W_]+", "", plain) or plain
+
+
 def _later(a: datetime | None, b: datetime | None) -> datetime | None:
     if a is None or b is None:
         return a or b
@@ -482,6 +509,7 @@ class Detector:
         self._relink_index: dict[str, list[str]] | None = None
         self._listed_now: set[str] = set()
         self._order: dict[str, list[str]] = {}  # what each tab listed, in its order (newest first)
+        self._unsorted: set[str] = set()  # tabs YouTube refused to sort: their order tells little
         self._extra_listings: dict[str, tuple[set[str], bool] | None] = {}  # twin tabs read only for a relink
         self._reach: dict[str, int | None] = {}  # see _reach()
         self._lookups_shown: bool | None = None  # whether lookups were shown to work (or not) in this run
@@ -496,6 +524,7 @@ class Detector:
         self._oldest_elsewhere: dict[str, dict[str, str]] = {}
         self._probe_lone_bad = False  # a lone probe failed both times in one round
         self._probe_lookups = self._probe_errors = self._probe_gone = 0
+        self._refused = 0  # lookups of this run that YouTube's bot check turned away
         self._last_gone = False  # the last lookup failed with a "video unavailable" answer
         # Song canaries asked in this run: answered, failed, failed as "video unavailable".
         self._canary_ok: set[str] = set()
@@ -629,6 +658,7 @@ class Detector:
         self.report.polled += 1
         self._polled.add(source.key)
         self._seq += 1
+        fallbacks = self._client_count("fallbacks")
         try:
             items = self._fetch(source)
         except TabMissing:
@@ -688,6 +718,8 @@ class Detector:
         self._listings[source.key] = ({str(it["browseId"]) for it in items}, len(items) < LISTING_LIMIT)
         self._reach[source.key] = _reach(items)
         self._order[source.key] = [str(it["browseId"]) for it in items]
+        if self._client_count("fallbacks") > fallbacks:
+            self._unsorted.add(source.key)
         if source.kind == "artist":
             self._last_ok[source.tab or ""] = self._seq
             assert source.artist is not None
@@ -1191,7 +1223,7 @@ class Detector:
 
             fresh = self._judge(cand, release, album)
             if fresh.fresh is None:
-                verdict = self._undetermined(cand, release, fresh)
+                verdict = self._undetermined(cand, release, fresh, album)
                 if verdict is None:
                     continue
                 fresh = verdict
@@ -1263,6 +1295,7 @@ class Detector:
             setattr(self.report, name, self._run_count(name))
         self.report.probe_lookups, self.report.probe_errors = self._probe_lookups, self._probe_errors
         self.report.probe_gone = self._probe_gone
+        self.report.bot_check = self._refused >= BOT_CHECKS
         self.report.pair_probe_lookups, self.report.pair_probe_errors = int(self._search_canary is not None), int(
             self._search_canary is False)
         self._settle_canaries()
@@ -1595,7 +1628,9 @@ class Detector:
             return
         self._retry(cand, title, strikes=strikes, first_failure=first)
 
-    def _undetermined(self, cand: Candidate, release: Release, fresh: "Freshness") -> "Freshness | None":
+    def _undetermined(
+        self, cand: Candidate, release: Release, fresh: "Freshness", album: dict[str, Any],
+    ) -> "Freshness | None":
         """Some upload times could not be read (or the run ran out of time while reading them, or a
         music video's song version was not found yet) and none of the others proves the release
         fresh: the unread ones may be the new songs. What was read is kept, so the next attempt only
@@ -1644,16 +1679,19 @@ class Detector:
         if fresh.errored:
             if works and waited >= ALBUM_GIVE_UP and not (fresh.recent_mv and fresh.date is not None) and not fresh.search_down:
                 verdict = self._close(fresh, needs_date)
-            elif (works is False and waited >= BLOCK_TRUST_AFTER and not fresh.read and fresh.date is None
+            elif (works is False and not fresh.read and fresh.date is None
                   and not needs_date and cand.source.kind == "artist" and not cand.fallback
-                  and (release.track_count or len(release.tracks)) <= BLOCK_TRUST_MAX_TRACKS
-                  and (release.year is None or release.year >= jst_year(self.now)) and self._newest_on_tab(cand)):
+                  and (release.year is None or release.year >= jst_year(self.now - NEW_YEAR_SLACK))
+                  and (self._listed_as_new(cand, release, album) or (
+                      waited >= BLOCK_TRUST_AFTER
+                      and (release.track_count or len(release.tracks)) <= BLOCK_TRUST_MAX_TRACKS
+                      and (self._newest_on_tab(cand) or self._came_in_on_top(cand))))):
                 # No upload time can be read at all, and nothing of this release ever was: a curated
                 # channel's listing is trusted, as when the player answers without an upload time, if
                 # the release is listed above everything that channel had before it (a release re-added
-                # to a catalog sorts among the old ones) and is a single. Search hits and albums wait for
-                # lookups to work.
+                # to a catalog sorts among the old ones). Search hits wait for lookups to work.
                 log.warning("%s (%s): no upload time can be read; announced on the channel's listing", bid, release.title)
+                self.report.stats["listing_trusted"] += 1
                 return Freshness(True, None)
             elif waited >= UNDETERMINED_CAP:
                 verdict = self._close(fresh, needs_date)
@@ -1667,7 +1705,10 @@ class Detector:
                 )
                 log.error(message)
                 self.report.notices.append(message)
+            if not verdict.fresh:
+                self.report.undated_waiting += 1
             return verdict
+        self.report.undated_waiting += 1
         self._retry(cand, release.title, strikes=0, first_failure=None, undetermined_since=first, newest=fresh.date)
         return None
 
@@ -1720,6 +1761,67 @@ class Detector:
         for other in order[: order.index(cand.browse_id)]:
             entry = self.seen.releases.get(other)
             if entry and entry.get("s") != STATUS_RETRY and str(entry.get("d") or "") < first_seen:
+                return False
+        return True
+
+    def _came_in_on_top(self, cand: Candidate) -> bool:
+        """Listed by its tab above every release known before it came in, with at most LISTING_BATCH new
+        ones that day. Above it may be releases that wait too, and ones announced in this run or first seen
+        at most LISTING_SLACK before it (announced, or turned down as no IM@S release). Its own first-seen
+        day tells nothing: a search may have turned it down months ago."""
+        key = cand.source.key
+        order = self._order.get(key) or []
+        if cand.browse_id not in order or key in self._unsorted:
+            return False
+        releases, today = self.seen.releases, iso(self.now)[:10]
+        own = releases.get(cand.browse_id) or {}
+        came = (parse_iso(own.get("ud")) if own.get("s") == STATUS_RETRY else None) or self.now
+        lately = iso(came - LISTING_SLACK)[:10]
+        told_now = {r.browse_id for r in self.releases}
+        for other in order[: order.index(cand.browse_id)]:
+            entry = releases.get(other)
+            if entry is None or entry.get("s") == STATUS_RETRY or other in told_now:
+                continue
+            tells_nothing = entry.get("s") in (STATUS_NOTIFIED, STATUS_PENDING, STATUS_UNDELIVERABLE, STATUS_FILTERED)
+            if not (tells_nothing and str(entry.get("d") or "") >= lately):
+                return False
+        # (old ones that came along count too: they show that a catalog was merged into the channel)
+        day = str(own.get("d") or today)
+        came_along = [b for b in order if str((releases.get(b) or {}).get("d") or today) == day
+                      and (releases.get(b) or {}).get("s") != STATUS_BASELINE]
+        return len(came_along) <= LISTING_BATCH
+
+    def _listed_as_new(self, cand: Candidate, release: Release, album: dict[str, Any]) -> bool:
+        """For a release whose upload times a bot check refuses: whether the listing of its tab in this run
+        alone shows that it is new. It came in at the top (``_came_in_on_top``), it is listed as this year's
+        (works of 2012-2014 added to YouTube Music in October 2025 are listed under those years), most of
+        it can be played, a song among it (not merely announced for a later day; music videos only may be
+        new videos of old songs), and no other known release has its title (the same release under another
+        browseId). Of the 130 dated releases of 2026 on the watched tabs, all went live in 2026 and nearly
+        all entered their tab at the top (measured on 2026-12-23)."""
+        if self._refused < BOT_CHECKS or not self._came_in_on_top(cand):
+            return False
+        listed = extract_year(cand.item)
+        if listed is None or listed < jst_year(self.now - NEW_YEAR_SLACK):
+            return False
+        tracks = [t for t in album.get("tracks") or [] if isinstance(t, dict)]
+        playable = [t for t in tracks if t.get("videoId") and t.get("isAvailable") is not False]
+        if len(playable) * 2 <= len(tracks) or not any(t.get("videoType") == ATV for t in playable):
+            return False
+        names = {str(t or "") for t in (release.title, cand.item.get("title"))}
+        hashes, plain = {title_hash(t) for t in names}, {_plain_title(t) for t in names}
+        cut = {t[:TITLE_CHARS] for t in names}
+        for other, entry in self.seen.releases.items():
+            if other == cand.browse_id or entry.get("s") == STATUS_RETRY:
+                continue
+            stored = str(entry.get("t") or "")
+            if len(stored) < TITLE_CHARS:
+                same = _plain_title(stored) in plain
+            else:  # (cut: its fingerprint tells, or for an old entry without one its beginning)
+                same = entry["h"] in hashes if entry.get("h") else stored in cut
+            if same:
+                log.info("%s (%s): %s has the same title; its listing alone does not show it is new",
+                         cand.browse_id, release.title, other)
                 return False
         return True
 
@@ -2264,6 +2366,8 @@ class Detector:
         date = self.client.publish_date(video_id)
         self._last_gone = self._client_count("publish_gone") > gone_before
         error = date is None and self._client_count("publish_errors") > errors_before
+        if error and getattr(self.client, "publish_problem", "") == "LOGIN_REQUIRED":
+            self._refused += 1
         if video_id in self.seen.song_canaries:
             if not error:
                 self._canary_ok.add(video_id)

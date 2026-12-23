@@ -10,7 +10,7 @@ import pytest
 from conftest import NOW, album, item
 from test_detector import UNIT, _baselined, run
 from test_hardening import IDOLS, UNIT_CREDIT, tab_sources
-from test_round7 import SERVER_ERROR, ago, credit, player, trk
+from test_round7 import SERVER_ERROR, ago, credit, player, tracks_of, trk
 from test_round9 import CAT
 from test_round10 import mv
 from test_round11 import _canaries, _copy_on_unit_singles, _new_album_with_lead, elsewhere
@@ -37,11 +37,12 @@ def switch(fake_yt):
 
 @pytest.fixture
 def waiting(settings, client, fake_yt):
-    """A new solo single, found in a run in which upload times are blocked. Its tab is not due again for hours."""
+    """A new solo single listed without a year (its listing alone does not show it is new), found in a run in
+    which upload times are blocked. Its tab is not due again for hours."""
     seen, schedule, _ = _baselined(settings, client, fake_yt, [UNIT, IDOL], {})
     block = switch(fake_yt)
-    fake_yt.tabs[(IDOL.id, "singles")] = [item("MPREb_solo", "new solo"), item("MPREb_solo_cat", "old", year=2019)]
-    fake_yt.albums["MPREb_solo"] = album("MPREb_solo", "new solo", credit(IDOL))
+    fake_yt.tabs[(IDOL.id, "singles")] = [item("MPREb_solo", "new solo", year=None), item("MPREb_solo_cat", "old", year=2019)]
+    fake_yt.albums["MPREb_solo"] = album("MPREb_solo", "new solo", credit(IDOL), year=None)
     fake_yt.songs["v_MPREb_solo"] = ago(hours=1)
 
     def attempt(minutes, *, listed=False):
@@ -66,8 +67,10 @@ def test_blocked_release_is_asked_again_in_the_next_runs_until_it_can_be_read(wa
     assert "MPREb_solo" not in schedule.albums
 
 
-def test_in_a_lasting_block_the_release_is_asked_every_two_hours_again(waiting):
+def test_in_a_lasting_block_the_release_is_asked_every_two_hours_again(waiting, fake_yt):
     _, _, block, attempt = waiting
+    fake_yt.albums["MPREb_solo"]["tracks"] += tracks_of("more", 4)  # (more than a single: never announced without a date)
+    fake_yt.albums["MPREb_solo"]["trackCount"] = 5
     asked = [m for m in range(30, 24 * 60 + 1, 30) if attempt(m)[0].report.stats["orphan_retry"]]
     assert asked == [*range(30, 12 * 60, 30), *range(13 * 60 + 30, 24 * 60 + 1, 120)]  # (each failed run mails the operator)
     block["on"] = False
@@ -127,8 +130,9 @@ def test_a_track_that_fails_while_others_answer_does_not_hurry_the_release(setti
 def test_once_lookups_work_again_the_wait_for_a_song_version_is_not_hurried(settings, client, fake_yt):
     seen, schedule, srcs = _baselined(settings, client, fake_yt, [UNIT], {})
     block = switch(fake_yt)
-    fake_yt.tabs[(UNIT.id, "singles")] = [item("MPREb_mv", "lead single"), CAT]
-    fake_yt.albums["MPREb_mv"] = album("MPREb_mv", "lead single", UNIT_CREDIT, tracks=[mv("Lead", "mv_lead"), trk("bside")])
+    fake_yt.tabs[(UNIT.id, "singles")] = [item("MPREb_mv", "lead single", year=None), CAT]
+    fake_yt.albums["MPREb_mv"] = album("MPREb_mv", "lead single", UNIT_CREDIT, year=None,
+                                       tracks=[mv("Lead", "mv_lead"), trk("bside")])
     fake_yt.songs.update(bside=ago(days=300), mv_lead=ago(days=1))
     det, _ = run(settings, client, seen, schedule, [UNIT], sources=srcs)
     assert det.report.publish_blocked and schedule.albums["MPREb_mv"]["bl"]

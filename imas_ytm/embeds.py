@@ -102,8 +102,9 @@ def build_embed(release: Release, settings: Settings, *, large_image: bool = Tru
         )
     fields.append({"name": "ブランド", "value": _nonempty(truncate(style.label, FIELD_VALUE_MAX)), "inline": True})
     published = parse_iso(release.published_at)
-    if published:
-        fields.append({"name": "配信開始(推定)", "value": f"<t:{int(published.timestamp())}:f>", "inline": True})
+    # (no upload time was read: the reader should know that it was not checked)
+    when = f"<t:{int(published.timestamp())}:f>" if published else "確認できず"
+    fields.append({"name": "配信開始(推定)", "value": when, "inline": True})
 
     author: dict[str, Any] = {"name": _nonempty(truncate(artist_text, AUTHOR_MAX), "V.A.")}
     if first_linked:
