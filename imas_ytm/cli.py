@@ -450,6 +450,12 @@ def cmd_run(args: argparse.Namespace) -> int:
     elif seen.start_pending and not seen.seeding and not args.dry_run:
         log.info("the start message is posted by the first run with DISCORD_WEBHOOK_URL set")
     outbox, dropped = collect_outbox(seen, releases, now, notices)
+    if outbox and webhook is not None and not args.dry_run:
+        # What is sent must be recorded, or every run would send it again: on a full disk (or a state
+        # directory that cannot be written) this fails here, before anything is posted.
+        probe = seen_path.with_name(seen_path.name + ".probe")
+        seen.save(probe)
+        probe.unlink()
     if outbox and (webhook is not None or args.dry_run):
         result = deliver(outbox, seen, settings, webhook, now, mention=mention, dry_run=args.dry_run,
                          dropped=dropped, hold=start_error is not None, delivered=start_delivered)
@@ -473,7 +479,7 @@ def cmd_run(args: argparse.Namespace) -> int:
         # Nothing is announced (not even the start message) until the seed ends: never silently.
         log.error("the seed has not finished in %s", now - started)
         problems.append(f"初回登録が {int((now - started).total_seconds() // 3600)} 時間経っても終わっていません"
-                        "（終わるまで新譜は通知されません。Actions のログを確認してください）。")
+                        "（終わるまで新譜は通知されません。実行ログを確認してください）。")
         exit_code = max(exit_code, EXIT_UNHEALTHY)
     if report.unhealthy:
         exit_code = EXIT_UNHEALTHY

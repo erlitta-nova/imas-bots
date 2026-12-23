@@ -2,11 +2,12 @@
 
 from __future__ import annotations
 
+import json
 from datetime import datetime, timedelta, timezone
 
 import pytest
 
-from conftest import NOW, album, item
+from conftest import NOW, ROOT, album, item
 from test_blocked_retry import switch
 from test_detector import UNIT, _baselined, run
 from test_hardening import IDOLS, UNIT_CREDIT, tab_sources
@@ -14,7 +15,9 @@ from test_round7 import SERVER_ERROR, ago, credit, tracks_of
 from test_round9 import CAT, KEY
 from test_round10 import mv
 
+from imas_ytm.config import load_artists, load_settings
 from imas_ytm.embeds import build_embed
+from imas_ytm.relevance import foreign_credit
 from imas_ytm.scheduler import Source
 from imas_ytm.state import ScheduleState
 from imas_ytm.ytm_client import SORTED_PARAMS
@@ -58,9 +61,9 @@ def test_release_listed_as_new_is_announced_at_once_during_a_block(blocked, sett
     det, told, releases = blocked.poll()
     assert told == ["MPREb_new"] and releases[0].published_at is None
     # The run did its job: neither the operator nor GitHub is told of a failure.
-    assert det.report.publish_blocked and not det.report.unhealthy and det.report.stats["listing_trusted"] == 1
+    assert det.report.publish_blocked and not det.report.unhealthy and det.report.stats["undated_new"] == 1
     fields = {f["name"]: f["value"] for f in build_embed(releases[0], settings)["fields"]}
-    assert fields["配信開始(推定)"] == "確認できず"
+    assert fields["配信開始(推定)"] == "確認できず" and "⚠️ 注意" not in fields
     assert blocked.poll(0.5)[1] == []  # (once)
 
 
@@ -80,21 +83,34 @@ def test_without_a_block_the_listing_is_not_enough(blocked, fake_yt):
     assert blocked.poll()[1] == [] and blocked.seen.releases["MPREb_re"]["s"] == "stale"
 
 
-@pytest.mark.parametrize("listed,page", [(2025, 2025), (None, None), (None, 2026), (2026, 2025), (2025, 2026)])
-def test_only_a_release_listed_under_this_year_is_trusted_at_once(blocked, listed, page):
+@pytest.mark.parametrize("listed,page", [(2025, 2025), (None, None), (None, 2026), (2025, 2026)])
+def test_release_not_listed_under_this_year_waits_for_upload_times_first(blocked, listed, page):
+    """(Its play counts are not known here.)"""
     blocked.list(item("MPREb_y", "of another year", year=listed), year=page)
     det, told, _ = blocked.poll()
     assert told == [] and blocked.seen.releases["MPREb_y"]["s"] == "retry"
-    assert det.report.publish_blocked and det.report.unhealthy  # (it waits: told)
+    assert det.report.publish_blocked and not det.report.unhealthy  # (nothing the operator could do)
+    assert blocked.poll(11)[1] == []
+    _, told, releases = blocked.poll(13)
+    assert told == ["MPREb_y"] and releases[0].caution
 
 
-def test_release_with_the_title_of_a_known_one_waits(blocked):
+def test_warning_is_shown_with_the_notification(blocked, settings):
+    blocked.list(item("MPREb_y", "of last year", year=2025), year=2025, tracks=6)
+    blocked.poll()
+    _, _, releases = blocked.poll(13)
+    fields = {f["name"]: f["value"] for f in build_embed(releases[0], settings)["fields"]}
+    assert "以前からある作品か、別の版かもしれません" in fields["⚠️ 注意"]
+
+
+def test_release_with_the_title_of_a_known_one_is_told_with_a_warning(blocked):
+    """(Two different singles of November 2026 have one title.)"""
     blocked.seen.mark("MPREb_old", title="Ｓａｍｅ  name", status="stale", via="search:x", when=NOW - timedelta(days=9),
                       extra={"y": 2026})
     blocked.list(item("MPREb_copy", "same NAME"), tracks=5)
-    for hours in (0, 13):  # (more than a single: not trusted after the wait either)
-        assert blocked.poll(hours)[1] == [], hours
-    assert blocked.seen.releases["MPREb_copy"]["s"] == "retry"
+    assert blocked.poll()[1] == [] and blocked.seen.releases["MPREb_copy"]["s"] == "retry"
+    _, told, releases = blocked.poll(13)
+    assert told == ["MPREb_copy"] and releases[0].caution
 
 
 def test_legacy_title_cut_at_80_characters_counts_as_the_same(blocked):
@@ -142,7 +158,7 @@ def test_release_that_cannot_be_played_yet_waits(blocked, fake_yt):
         tracks[playable - 1]["isAvailable"] = tracks[1]["isAvailable"] = playable == 3
         tracks[0]["isAvailable"] = True
         det, told, _ = blocked.poll(playable)
-        assert told == [] and det.report.unhealthy, playable
+        assert told == [] and not det.report.unhealthy, playable
     tracks[3]["isAvailable"] = True
     assert blocked.poll(4)[1] == ["MPREb_pre"]
 
@@ -154,16 +170,35 @@ def test_search_hit_waits_until_its_channel_lists_it(blocked, settings, fake_yt)
     fake_yt.searches[query] = [item("MPREb_new", "THE IDOLM@STER brand new", artists=UNIT_CREDIT)]
     fake_yt.albums["MPREb_new"] = album("MPREb_new", "THE IDOLM@STER brand new", UNIT_CREDIT)
     det, told, _ = blocked.poll(0, sources=search)
-    assert told == [] and det.report.unhealthy
+    assert told == [] and not det.report.unhealthy
     blocked.list(item("MPREb_new", "THE IDOLM@STER brand new"))
     assert blocked.poll(1)[1] == ["MPREb_new"]
 
 
-def test_first_album_tab_of_a_channel_proves_nothing(blocked):
-    """(A tab taken for missing by mistake would bring its whole catalog.)"""
-    blocked.list(item("MPREb_new", "brand new"), tab="albums", tracks=9)
+@pytest.mark.parametrize("albums", [1, 3, 4])
+def test_first_albums_of_a_channel(blocked, albums):
+    """(A tab taken for missing by mistake would bring its whole catalog: more than a few are recorded silently.)"""
+    blocked.list(*(item(f"MPREb_{n}", f"album {n}") for n in range(albums)), tab="albums", tracks=9)
     det, told, _ = blocked.poll()
-    assert told == [] and det.report.unhealthy
+    assert told == [] and not det.report.unhealthy
+    det, told, releases = blocked.poll(13)
+    assert len(told) == (albums if albums <= 3 else 0) and all(r.caution for r in releases) and det.report.notices == []
+    assert blocked.seen.releases["MPREb_0"]["s"] == ("pending" if albums <= 3 else "baseline")
+
+
+def test_first_album_that_cannot_be_judged_at_once_waits_for_its_tab(blocked, fake_yt):
+    """(Only its tab tells how many came with it.)"""
+    blocked.list(item("MPREb_deb", "first album"), tab="albums", tracks=9)
+    assert blocked.poll()[1] == [] and blocked.poll(13, sources=[])[1] == []
+    assert blocked.seen.releases["MPREb_deb"]["s"] == "retry"
+    _, told, releases = blocked.poll(24)
+    assert told == ["MPREb_deb"] and releases[0].caution
+
+
+def test_single_that_cannot_be_played_yet_goes_on_waiting(blocked, fake_yt):
+    blocked.list(item("MPREb_pre", "out next week"))
+    fake_yt.albums["MPREb_pre"]["tracks"][0]["isAvailable"] = False
+    assert [blocked.poll(h)[1] for h in (0, 13, 40)] == [[], [], []]
 
 
 def test_release_of_music_videos_only_waits(blocked, fake_yt):
@@ -172,14 +207,14 @@ def test_release_of_music_videos_only_waits(blocked, fake_yt):
     fake_yt.albums["MPREb_mv"]["tracks"] = [mv("Old Song", "mv_old")]
     fake_yt.pairs["mv_old"] = "atv_old"  # (its song version is found, but cannot be read)
     det, told, _ = blocked.poll()
-    assert told == [] and det.report.publish_blocked and det.report.unhealthy
+    assert told == [] and det.report.publish_blocked and not det.report.unhealthy
 
 
 def test_first_poll_of_a_channel_proves_nothing(blocked):
     blocked.seen.baselined.discard(KEY)
     blocked.list(item("MPREb_new", "brand new"))
     det, told, _ = blocked.poll()
-    assert told == [] and blocked.seen.releases["MPREb_new"]["s"] == "retry" and det.report.unhealthy
+    assert told == [] and blocked.seen.releases["MPREb_new"]["s"] == "retry" and not det.report.unhealthy
 
 
 def test_release_read_as_old_before_the_block_waits(blocked, fake_yt):
@@ -193,37 +228,45 @@ def test_release_read_as_old_before_the_block_waits(blocked, fake_yt):
     blocked.block["on"] = True
     for schedule in (None, ScheduleState()):  # (also when the cache was lost)
         det, told, _ = blocked.poll(1, schedule=schedule)
-        assert told == [] and det.report.unhealthy
+        assert told == [] and not det.report.unhealthy
 
 
-def test_a_release_left_waiting_keeps_the_run_failing(blocked):
-    blocked.list(item("MPREb_new", "brand new"), item("MPREb_u", "of unknown year", year=None))
-    det, told, _ = blocked.poll()
-    assert told == ["MPREb_new"] and det.report.undated_waiting == 1 and det.report.unhealthy
-
-
-def test_catalog_merged_into_a_channel_is_not_announced(blocked):
-    """(Another artist of that name: many releases of this year at once.)"""
-    blocked.list(*(item(f"MPREb_{n}", f"foreign {n}") for n in range(4)))
-    det, told, _ = blocked.poll()
-    assert told == [] and det.report.undated_waiting == 4 and det.report.unhealthy
-    assert blocked.poll(0.5)[1] == []
+@pytest.mark.parametrize("releases", [5, 6, 20])
+def test_many_releases_at_once_on_a_channel(blocked, releases):
+    """A busy day of the artist, or the catalog of another one of that very name, merged into the channel."""
+    blocked.list(*(item(f"MPREb_{n}", f"THE IDOLM@STER SHINY COLORS Song for Prism 長い題名の作品 {n}") for n in range(releases)))
+    _, told, sent = blocked.poll()
+    assert len(told) == (5 if releases == 5 else 0) and not any(r.caution for r in sent)
+    if releases == 5:
+        return
+    det, told, sent = blocked.poll(13)
+    assert len(told) == 5 and all(r.caution for r in sent)
+    held = releases - 5
+    assert all(f"{held} 件現れた" in n for n in det.report.notices) and det.report.notices
+    named = sum(n.count("」https://") for n in det.report.notices)
+    assert named == min(held, 12) and ("ほか 3 件" in det.report.notices[-1]) is (held == 15)
+    assert all(len(n) < 600 for n in det.report.notices)  # (longer ones are cut)
+    assert blocked.poll(14)[0].report.notices == []
 
 
 def test_old_releases_that_came_along_show_a_merged_catalog(blocked):
-    """Two of this year on top of six older ones: the old ones are closed at once, the others stay suspect."""
+    """Two of this year on top of older ones: the old ones are closed at once, the others stay suspect."""
     blocked.list(*(item(f"MPREb_{n}", f"foreign {n}") for n in range(2)),
-                 *(item(f"MPREb_o{n}", f"foreign old {n}", year=2024 - n) for n in range(4)), tracks=6)
-    for hours in (0, 0.5, 13):
+                 *(item(f"MPREb_o{n}", f"foreign old {n}", year=2024 - n) for n in range(5)), tracks=6)
+    for hours in (0, 0.5, 11):
         assert blocked.poll(hours)[1] == [], hours
     assert blocked.seen.releases["MPREb_o0"]["s"] == "stale"
+    _, told, sent = blocked.poll(13)
+    assert len(told) == 2 and all(r.caution for r in sent)
 
 
 def test_releases_that_have_waited_for_days_do_not_count_as_a_batch(blocked):
-    blocked.list(*(item(f"MPREb_{n}", f"of unknown year {n}", year=None) for n in range(3)), year=None, tracks=5)
+    blocked.list(*(item(f"MPREb_{n}", f"of unknown year {n}", year=None) for n in range(5)), year=None, tracks=5)
     assert blocked.poll()[1] == []
-    blocked.list(item("MPREb_new", "brand new"), *(item(f"MPREb_{n}", f"of unknown year {n}", year=None) for n in range(3)))
-    assert blocked.poll(48)[1] == ["MPREb_new"]
+    blocked.list(item("MPREb_new", "brand new"), *(item(f"MPREb_{n}", f"of unknown year {n}", year=None) for n in range(5)))
+    assert blocked.poll(6)[1] == []  # (the same day: six on one day are too many)
+    blocked.seen.releases["MPREb_new"]["d"] = "2026-12-09"  # (had it come a day later)
+    assert blocked.poll(7)[1] == ["MPREb_new"]
 
 
 def test_release_a_search_knew_long_ago_is_not_new_below_newer_ones(blocked):
@@ -374,14 +417,81 @@ def test_unsorted_listing_proves_nothing(blocked, fake_yt):
     fake_yt.get_artist_albums = get_artist_albums
     assert blocked.poll()[1] == [] and blocked.seen.releases["MPREb_x"]["s"] == "retry"
     blocked.list(item("MPREb_s", "a single"), item("MPREb_x", "somewhere in the list"))
-    assert blocked.poll(1)[1] == [] and blocked.poll(14)[1] == ["MPREb_s"]  # (singles after the wait, as ever)
+    assert blocked.poll(1)[1] == []
+    _, told, releases = blocked.poll(14)
+    assert sorted(told) == ["MPREb_s", "MPREb_x"] and all(r.caution for r in releases)
 
 
-def test_giving_a_release_up_during_a_block_is_told_as_a_failure(blocked):
-    blocked.list(item("MPREb_u", "of unknown year", year=None), year=None, tracks=5)
-    assert blocked.poll()[0].report.unhealthy
+def test_release_that_never_can_be_played_is_given_up_with_a_notice(blocked, fake_yt):
+    blocked.list(item("MPREb_u", "never out"), tracks=5)
+    for t in fake_yt.albums["MPREb_u"]["tracks"]:
+        t["isAvailable"] = False
+    assert blocked.poll()[1] == [] and blocked.poll(24 * 29)[1] == []
     det, told, _ = blocked.poll(24 * 31)
-    assert told == [] and blocked.seen.releases["MPREb_u"]["s"] == "stale" and det.report.unhealthy
+    assert told == [] and blocked.seen.releases["MPREb_u"]["s"] == "stale" and "「never out」" in det.report.notices[0]
+
+
+@pytest.mark.parametrize("plays,status,warned", [("再生回数 40 回", "pending", True), ("再生回数 3万 回", "stale", False)])
+def test_release_added_among_older_ones(blocked, fake_yt, plays, status, warned):
+    """Its place tells it is old; hardly played songs leave a doubt."""
+    blocked.seen.mark("MPREb_known", title="known", status="baseline", via=KEY, when=NOW - timedelta(days=60))
+    blocked.list(item("MPREb_known", "known"), item("MPREb_mid", "added below"), tracks=5)
+    fake_yt.albums["MPREb_mid"]["tracks"] = [dict(t, views=plays) for t in fake_yt.albums["MPREb_mid"]["tracks"]]
+    assert blocked.poll()[1] == []
+    _, told, releases = blocked.poll(13)
+    assert blocked.seen.releases["MPREb_mid"]["s"] == status and [bool(r.caution) for r in releases] == ([True] if warned else [])
+
+
+def test_new_release_listed_under_last_year_is_told_by_its_plays(blocked, fake_yt):
+    """(Twelve solo albums of July 2026 are listed under 2025.)"""
+    blocked.list(item("MPREb_solo", "solo album", year=2025), year=2025, tracks=9)
+    for n, t in enumerate(fake_yt.albums["MPREb_solo"]["tracks"]):
+        t["views"] = "再生回数 75万 回" if n == 0 else "再生回数 12 回"
+    _, told, releases = blocked.poll()
+    assert told == ["MPREb_solo"] and not releases[0].caution
+
+
+def test_another_edition_with_the_same_title(blocked, fake_yt):
+    blocked.seen.mark("MPREb_old", title="same name", status="notified", via=KEY, when=NOW - timedelta(days=1))
+    blocked.list(item("MPREb_ed", "same name"), item("MPREb_old", "same name"), tracks=5)
+    for t in fake_yt.albums["MPREb_ed"]["tracks"]:
+        t["views"] = "再生回数 12 回"
+    assert blocked.poll()[1] == []
+    _, told, releases = blocked.poll(13)
+    assert told == ["MPREb_ed"] and releases[0].caution
+
+
+def test_release_that_left_its_tab_for_days(blocked, fake_yt):
+    """Replaced under another browseId: the known title tells. Gone altogether: old, or told with a warning."""
+    blocked.list(*(item(f"MPREb_{k}", f"song {k}", year=2025) for k in "abc"), year=2025, tracks=5)
+    for k, plays in (("a", "12"), ("b", "9000"), ("c", "12")):
+        fake_yt.albums[f"MPREb_{k}"]["tracks"] = [
+            dict(t, isAvailable=False, views=f"再生回数 {plays} 回") for t in fake_yt.albums[f"MPREb_{k}"]["tracks"]]
+    assert blocked.poll()[1] == []
+    for k in "abc":
+        fake_yt.albums[f"MPREb_{k}"]["tracks"] = [dict(t, isAvailable=True) for t in fake_yt.albums[f"MPREb_{k}"]["tracks"]]
+    blocked.seen.mark("MPREb_c2", title="song c", status="notified", via=KEY, when=NOW)
+    assert blocked.poll(24, sources=[])[1] == []  # (its tab may list it again)
+    assert blocked.poll(24 * 4, sources=[])[1] == ["MPREb_a"]
+    assert {k: blocked.seen.releases[f"MPREb_{k}"]["s"] for k in "abc"} == {"a": "pending", "b": "stale", "c": "stale"}
+
+
+def test_release_that_got_popular_while_it_waited(blocked, fake_yt):
+    """Few plays when it was first seen (below a known one) count, however many it has after the wait."""
+    blocked.seen.mark("MPREb_known", title="known", status="baseline", via=KEY, when=NOW - timedelta(days=60))
+    blocked.list(item("MPREb_known", "known"), item("MPREb_mid", "below it"), tracks=5)
+    for hours, plays, told in ((0, "再生回数 40 回", []), (13, "再生回数 3万 回", ["MPREb_mid"])):
+        for t in fake_yt.albums["MPREb_mid"]["tracks"]:
+            t["views"] = plays
+        assert blocked.poll(hours)[1] == told
+
+
+def test_first_album_named_after_a_known_single(blocked):
+    blocked.seen.mark("MPREb_single", title="same name", status="baseline", via=KEY, when=NOW - timedelta(days=60))
+    blocked.list(item("MPREb_deb", "same name"), tab="albums", tracks=9)
+    assert blocked.poll()[1] == []
+    _, told, releases = blocked.poll(13)
+    assert told == ["MPREb_deb"] and releases[0].caution
 
 
 def test_solo_release_found_between_polls_of_its_tab_is_announced_when_listed(blocked, settings, client, fake_yt):
@@ -389,3 +499,54 @@ def test_solo_release_found_between_polls_of_its_tab_is_announced_when_listed(bl
     fake_yt.albums["MPREb_solo"] = album("MPREb_solo", "solo song", credit(IDOL))
     det, told, _ = blocked.poll(0, sources=tab_sources(settings, [IDOL], "singles"))
     assert told == ["MPREb_solo"] and not det.report.unhealthy
+
+
+# --- releases of another artist whose catalog YouTube Music merged into a watched channel --------------------------------
+def _credited(fake_yt, bid, name, *more):
+    fake_yt.albums[bid]["artists"] = [{"name": name, "id": UNIT.id}, *more]
+
+
+@pytest.mark.parametrize("on", [True, False])  # (whether upload times are refused)
+def test_release_credited_under_another_name_is_not_announced(blocked, fake_yt, on):
+    blocked.block["on"] = on
+    blocked.list(item("MPREb_1", "In Concert: Oceans"), item("MPREb_2", "In Concert: Family"), item("MPREb_new", "brand new"))
+    for bid in ("MPREb_1", "MPREb_2", "MPREb_new"):
+        fake_yt.songs[f"{bid}0"] = ago(hours=1)
+    for bid in ("MPREb_1", "MPREb_2"):
+        _credited(fake_yt, bid, "Straylight Orchestra")
+    det, told, _ = blocked.poll()
+    assert told == ["MPREb_new"] and blocked.seen.releases["MPREb_1"]["s"] == "filtered"
+    assert len(det.report.notices) == 1 and "別の名義（Straylight Orchestra）の作品が 2 件" in det.report.notices[0]
+    assert "「In Concert: Oceans」https://" in det.report.notices[0]
+    assert blocked.poll(0.5)[0].report.notices == []
+
+
+@pytest.mark.parametrize("name", ["ストレイライト", "ｽﾄﾚｲ ﾗｲﾄ", "ストレイライト(芹沢あさひ, 黛 冬優子, 和泉愛依)", "ストレイライト （CV．someone）", "！？"])
+def test_same_artist_written_differently(blocked, fake_yt, name):
+    blocked.list(item("MPREb_new", "brand new"))
+    _credited(fake_yt, "MPREb_new", name)
+    assert blocked.poll()[1] == ["MPREb_new"]
+
+
+def test_renamed_channel_still_announces_its_imas_releases(blocked, fake_yt):
+    """(An IM@S title, or another watched artist in the credits, speaks for the release.)"""
+    blocked.list(item("MPREb_t", "THE IDOLM@STER SHINY COLORS 01"), item("MPREb_c", "brand new"), item("MPREb_o", "credited otherwise"))
+    _credited(fake_yt, "MPREb_t", "STRAYLIGHT")
+    _credited(fake_yt, "MPREb_c", "STRAYLIGHT", {"name": IDOL.name, "id": IDOL.id})
+    fake_yt.albums["MPREb_o"]["artists"] = [{"name": "シャイニーカラーズ", "id": None}]
+    assert sorted(blocked.poll()[1]) == ["MPREb_c", "MPREb_o", "MPREb_t"]
+
+
+def test_watched_names_are_the_channels_names():
+    """The credits of 2025-2026 on channels whose releases need not name IM@S in their title: a wrong name in
+    artists.json (コメティック was listed as "No 1 feel alone") would keep all of them from being announced."""
+    settings = load_settings(ROOT / "config" / "settings.toml")
+    watched = {a.id: a for a in load_artists(ROOT / "config" / "artists.json")}
+    trusted = {i for i, a in watched.items() if not a.strict}
+    credits = json.loads((ROOT / "tests" / "data" / "credits_2026.json").read_text(encoding="utf-8"))
+    told = {}
+    for channel, names in credits.items():
+        for name in names:
+            foreign = foreign_credit(settings, "Untitled", [{"id": channel, "name": name}], channel, watched[channel].name, trusted)
+            told.setdefault(bool(foreign), set()).add(name)
+    assert told[True] == {"ROCO", "Eternal Harmony", "ETERNAL HARMONY", "Julia"} and len(told[False]) > 60

@@ -130,14 +130,16 @@ class CheckResult:
                 said.append("曲の公開日時は、過半数を読めませんでした。通知が遅れることがあります。")
             else:
                 said.append(
-                    "曲の公開日時を読めませんでした。監視中のチャンネルの一覧の先頭に今年の作品として載った新譜は、公開日時を"
-                    "確かめずに通知します。検索だけで見つかった新譜などは、読めるようになるまで通知されません。"
+                    "曲の公開日時を読めませんでした。YouTube のボット確認（LOGIN_REQUIRED）による拒否なら、データセンターの"
+                    "サーバーではよくあることで、チャンネルの一覧と再生回数で新譜を判定するので、このまま使えます。"
                 )
                 if self.undated:
                     said.append("ただし、公開日時を含まない応答が 1 曲でもあるリリースは、公開日時を確かめずに通知するので、"
                                 "古い作品が新譜として届くことがあります。")
         if self.out_of_time:
             said.append("応答が遅いため、途中で打ち切りました。")
+        if not github and not broken and not untold and not self.out_of_time and set(self.dates.why) == {"LOGIN_REQUIRED"} and not self.dates.ok:
+            return "".join(said)  # (trying again or updating changes nothing about it)
         said.append(
             "GitHub の実行環境（IP アドレス）は毎回変わるので、時間をおいて 2〜3 回試してください。毎回同じ結果なら、"
             "自宅の PC でも check を試してください（README の「ローカルで動かす」）。成功するなら、GitHub のワークフローを"

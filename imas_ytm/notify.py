@@ -237,7 +237,7 @@ def deliver(
         if release.audio_playlist_id:
             message = f"Discord が {release.browse_id} の通知をどの形式でも受け付けないため破棄しました: {last}"
         else:
-            message = f"Discord が受け付けない通知を 1 件破棄しました（ID は Actions のログを参照）: {last}"
+            message = f"Discord が受け付けない通知を 1 件破棄しました（ID は実行ログを参照）: {last}"
         log.error("%s [%s %s]", message, release.browse_id, release.url)
         result.notices.append(message[:300])
         seen.mark(release.browse_id, title=release.title, status=STATUS_UNDELIVERABLE, via=release.source, when=now)

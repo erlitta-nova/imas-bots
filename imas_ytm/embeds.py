@@ -105,6 +105,8 @@ def build_embed(release: Release, settings: Settings, *, large_image: bool = Tru
     # (no upload time was read: the reader should know that it was not checked)
     when = f"<t:{int(published.timestamp())}:f>" if published else "確認できず"
     fields.append({"name": "配信開始(推定)", "value": when, "inline": True})
+    if release.caution:
+        fields.append({"name": "⚠️ 注意", "value": truncate(release.caution, FIELD_VALUE_MAX), "inline": False})
 
     author: dict[str, Any] = {"name": _nonempty(truncate(artist_text, AUTHOR_MAX), "V.A.")}
     if first_linked:

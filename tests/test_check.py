@@ -142,13 +142,23 @@ def test_a_bot_check_on_upload_times_fails_the_check(env, capsys, monkeypatch, t
     assert cli.main(args) == cli.EXIT_UNHEALTHY
     out = capsys.readouterr().out
     assert line(out, "曲の公開日時") == "❌ 曲の公開日時: 8 件中 0 件成功（LOGIN_REQUIRED 8 件）"
-    assert "公開日時を確かめずに通知します。検索だけで見つかった新譜などは、読めるようになるまで通知されません" in out
+    assert "チャンネルの一覧と再生回数で新譜を判定するので、このまま使えます" in out
     assert "新譜を見つけられない" not in out  # the rest works
     assert "2〜3 回試してください" in out and "自宅の PC でも check を" in out and "無効にして" in out
     assert out.count("::warning::") == 1
     summary = (tmp_path / "summary.md").read_text(encoding="utf-8")
     assert summary.startswith("earlier\n## ") and "- ❌ 曲の公開日時" in summary and "- ✅ リリースの詳細" in summary
-    assert "通知されません" in summary
+    assert "このまま使えます" in summary
+
+
+def test_a_bot_check_on_a_server_is_told_as_no_problem(env, capsys, monkeypatch):
+    """(It stays: neither trying again nor an update would help.)"""
+    fake, args, state = env
+    answers(fake, monkeypatch, "LOGIN_REQUIRED")
+    monkeypatch.delenv("GITHUB_ACTIONS", raising=False)
+    assert cli.main(args) == cli.EXIT_UNHEALTHY
+    out = capsys.readouterr().out
+    assert "このまま使えます。" in out and "もう一度試してください" not in out and "ytmusicapi" not in out
 
 
 def test_success_on_github_says_that_the_next_runner_may_differ(env, capsys, monkeypatch, tmp_path):
@@ -187,7 +197,7 @@ def test_songs_that_cannot_be_played(env, capsys, monkeypatch, status, gone, cod
     assert line(out, "曲の公開日時") == f"{mark} 曲の公開日時: 8 件中 {8 - gone} 件成功（再生できない曲 {gone} 件）"
     assert ("読めた曲より多くの曲が「再生できない」という応答だったため、読めるかを確認できませんでした" in out) is bool(code)
     assert ("すべて読めました" in out) is not bool(code)
-    assert "読めませんでした" not in out and "「曲の公開日時」" not in out and "通知されません" not in out
+    assert "読めませんでした" not in out and "「曲の公開日時」" not in out and "このまま使えます" not in out
 
 
 def test_answers_without_an_upload_time_are_failures(env, capsys, monkeypatch):
@@ -203,13 +213,13 @@ def test_answers_without_an_upload_time_are_failures(env, capsys, monkeypatch):
         assert cli.main(args) == cli.EXIT_UNHEALTHY
         out = capsys.readouterr().out
         assert line(out, "曲の公開日時") == f"❌ 曲の公開日時: 8 件中 {why}"
-        assert "古い作品が新譜として届くことがあります" in out and "通知されません" not in out and "過半数" not in out
+        assert "古い作品が新譜として届くことがあります" in out and "このまま使えます" not in out and "過半数" not in out
     # half of the failures are errors: a release may meet either kind, so both consequences are told
     fake.songs = {}
     answers(fake, monkeypatch, "LOGIN_REQUIRED", only=lambda v: v.endswith("_0"))
     assert cli.main(args) == cli.EXIT_UNHEALTHY
     out = capsys.readouterr().out
-    assert "通知されません" in out and "1 曲でもあるリリースは、公開日時を確かめずに通知する" in out
+    assert "このまま使えます" in out and "1 曲でもあるリリースは、公開日時を確かめずに通知する" in out
 
 
 def test_a_few_answers_without_an_upload_time(env, capsys, monkeypatch):
@@ -453,7 +463,7 @@ def test_every_combination_of_outcomes_is_told_consistently():
                 assert ("公開日時を確かめずに通知するので" in text) is (bad and undated > 0)
                 assert ("その曲を読み直さず" in text) is (r.works and undated > 0)
                 assert ("問題ありません" in text) is (r.works and lists[1] + dates[1] > undated)
-                assert ("通知されません" in text) is (bad and not undated and not dates[0])
+                assert ("このまま使えます" in text) is (bad and not undated and not dates[0])
                 assert ("曲の公開日時は、過半数" in text) is (bad and not undated and dates[0] > 0)
                 assert ("より多くの曲が" in text) is (not bad and dates[2] > dates[0])
                 assert says("曲の公開日時", "を読めるかは確認") is (dates == (0, 0, 0))

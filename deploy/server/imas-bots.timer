@@ -1,0 +1,11 @@
+[Unit]
+Description=IM@S YouTube Music notifier (every 30 minutes)
+
+[Timer]
+# 日本の新譜は 0 時に公開されるので、毎時 2 分・32 分に動かす
+OnCalendar=*-*-* *:02,32:00
+AccuracySec=1s
+Persistent=true
+
+[Install]
+WantedBy=timers.target

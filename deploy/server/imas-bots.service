@@ -1,0 +1,19 @@
+[Unit]
+Description=IM@S YouTube Music notifier
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=@USER@
+ExecStart=/bin/bash @APP@/deploy/server/run.sh run
+ExecStopPost=/bin/bash @APP@/deploy/server/after-run.sh
+TimeoutStartSec=25min
+# 同じサーバーのほかのサービスを妨げない
+Nice=10
+MemoryMax=300M
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=@STATE@

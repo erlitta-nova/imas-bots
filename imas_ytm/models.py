@@ -29,6 +29,18 @@ def extract_year(item: dict[str, Any]) -> int | None:
     return None
 
 
+_COUNT_RE = re.compile(r"(\d[\d,]*(?:\.\d+)?)\s*(億|万|千|[KMB](?![a-z]))?", re.IGNORECASE)
+_COUNT_UNITS = {"": 1, "千": 10**3, "万": 10**4, "億": 10**8, "K": 10**3, "M": 10**6, "B": 10**9}
+
+
+def play_count(text: Any) -> int | None:
+    """Plays of a track as an album page tells them ("再生回数 1.2万 回", "1.2M plays"); None without a number."""
+    m = _COUNT_RE.search(str(text or ""))
+    if m is None:
+        return None
+    return round(float(m.group(1).replace(",", "")) * _COUNT_UNITS[(m.group(2) or "").upper()])
+
+
 def best_thumbnail(thumbnails: list[dict[str, Any]] | None) -> str | None:
     if not thumbnails:
         return None
@@ -60,6 +72,7 @@ class Release:
     detected_at: str = ""
     source: str = ""  # e.g. "UC...:singles" or "search:THE IDOLM@STER"
     source_name: str = ""
+    caution: str = ""  # shown with the notification: why it may not be a new release
 
     @property
     def url(self) -> str:
