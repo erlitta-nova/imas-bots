@@ -3028,6 +3028,15 @@
    "v": "search:THE IDOLM@STER CINDERELLA GIRLS",
    "y": 2024
   },
+  "MPREb_Emzc1lwR4Pl": {
+   "d": "2026-12-23",
+   "h": "dbbed58514a2",
+   "r": "year",
+   "s": "stale",
+   "t": "THE IDOLM@STER MILLION LIVE! M@STER SPARKLE 08",
+   "v": "search:THE IDOLM@STER MILLION LIVE!",
+   "y": 2018
+  },
   "MPREb_EoERZuenqOB": {
    "d": "2026-12-07",
    "s": "baseline",
@@ -4525,6 +4534,15 @@
    "s": "baseline",
    "t": "THE IDOLM@STER SHINY COLORS BRILLI@NT WING 05 アルストロメリア",
    "v": "UCzh_GOBDOuOUyOJYo7gUs8w:singles"
+  },
+  "MPREb_ODLg0Nw4QkY": {
+   "d": "2026-12-23",
+   "h": "7e4a0c2cd158",
+   "r": "year",
+   "s": "stale",
+   "t": "光景",
+   "v": "search:学園アイドルマスター",
+   "y": 2024
   },
   "MPREb_OJZdqn4nyir": {
    "d": "2026-12-22",
@@ -8373,7 +8391,8 @@
    "d": "2026-12-07",
    "s": "baseline",
    "t": "THE IDOLM@STER CINDERELLA MASTER 025 高森藍子",
-   "v": "search:CINDERELLA MASTER"
+   "v": "search:CINDERELLA MASTER",
+   "y": 2013
   },
   "MPREb_mUWHhMS0Ijc": {
    "d": "2026-12-07",
@@ -9314,6 +9333,14 @@
    "s": "baseline",
    "t": "THE IDOLM@STER SHINY COLORS GR@DATE WING 05",
    "v": "UCzh_GOBDOuOUyOJYo7gUs8w:singles"
+  },
+  "MPREb_svYYDPBdd2G": {
+   "d": "2026-12-23",
+   "h": "8593eb8177c4",
+   "s": "filtered",
+   "t": "どんどこ🥁どんどこ🥁どんどこ🥁どんどこ🥁どんタスティック!!!（feat. 花海佑芽）",
+   "v": "search:学園アイドルマスター",
+   "y": 2026
   },
   "MPREb_t1ScfPDV8l6": {
    "d": "2026-12-07",
