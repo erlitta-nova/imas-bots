@@ -15,6 +15,8 @@ from test_round9 import CAT
 from test_round10 import mv
 from test_round11 import _canaries, _copy_on_unit_singles, _new_album_with_lead, elsewhere
 
+from imas_ytm.scheduler import build_sources
+
 IDOL = IDOLS[0]
 BLOCK = {"playabilityStatus": {"status": "LOGIN_REQUIRED", "reason": "Sign in to confirm you're not a bot"}}
 
@@ -168,3 +170,31 @@ def test_a_block_does_not_hurry_a_release_with_nothing_left_to_read(settings, cl
     assert det.report.publish_blocked and seen.releases["MPREb_nb"]["s"] == "retry"
     det, _ = run(settings, client, seen, schedule, [UNIT], sources=[], now=NOW + timedelta(hours=3, minutes=30))
     assert det.report.stats["orphan_retry"] == 0
+
+
+def test_searches_that_list_a_waiting_release_in_turn_do_not_rewrite_the_record(settings, client, fake_yt):
+    settings.search_queries = ["THE IDOLM@STER", "THE IDOLM@STER SERIES X"]
+    seen, schedule, _ = _baselined(settings, client, fake_yt, [UNIT], {})
+    brand, series = [s for s in build_sources([UNIT], settings) if s.kind == "search"]
+    va = [{"name": "Various Artists", "id": None}]
+    hit = item("MPREb_va", "THE IDOLM@STER SERIES X 02", artists=va)
+    seen.baselined |= {brand.key, series.key}
+    fake_yt.searches = {brand.query: [hit], series.query: [hit]}
+    fake_yt.albums["MPREb_va"] = album("MPREb_va", hit["title"], va)
+    fake_yt.songs["v_MPREb_va"] = ago(hours=1)
+    block = switch(fake_yt)
+
+    def attempt(minutes, source):
+        return run(settings, client, seen, schedule, [UNIT], sources=[source], now=NOW + timedelta(minutes=minutes))
+
+    attempt(0, series)
+    before = json.dumps(seen.to_json(), ensure_ascii=False, sort_keys=True)
+    for minutes, source in ((30, brand), (60, series), (90, brand)):
+        attempt(minutes, source)
+        assert json.dumps(seen.to_json(), ensure_ascii=False, sort_keys=True) == before, minutes
+    settings.search_queries = [brand.query]  # (the series query is taken out: the one that lists it takes over)
+    attempt(120, brand)
+    assert seen.releases["MPREb_va"]["v"] == brand.key
+    block["on"] = False
+    _, releases = attempt(150, brand)
+    assert [r.browse_id for r in releases] == ["MPREb_va"]

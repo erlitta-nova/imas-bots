@@ -1537,8 +1537,9 @@ class Detector:
         prev_via = str(prev.get("v") or "")
         if prev_via and prev_via != via and (
             cand.fallback or (self._polled_artist(prev_via) and cand.source.kind == "artist")
+            or (cand.source.kind == "search" and self._source_for(prev_via) is not None)
         ):
-            # Any of its channels will do: do not rewrite seen.json for each lister. A removed source
+            # Any of its channels (or searches) will do: do not rewrite seen.json for each lister. A removed source
             # stays recorded, so the next attempt is judged by search rules again (never discovered).
             via = prev_via
         first = parse_iso(prev.get("fd")) if first_failure is _KEEP else first_failure

@@ -48,6 +48,13 @@ queries = [
   "CINDERELLA MASTER",
   "STARLIGHT MASTER",
   "MILLION THE@TER",
+  # 発売中のシリーズ。ブランド名の検索では過去の作品に埋もれて出てこないことがあるので、正式なシリーズ名でも探す
+  # （THE IDOLM@STER を省くと無関係な曲が混じる）。新しい V.A. シリーズが始まったら、ここに足す
+  "THE IDOLM@STER MILLION BATTLE OF THE@TER",
+  "THE IDOLM@STER MILLION LIVE! SPECIAL SOLO RECORDS",
+  "THE IDOLM@STER CINDERELLA MASTER NUMBER ONE!",
+  "THE IDOLM@STER SideM TRANSCENDENT T@LES",
+  "THE IDOLM@STER SHINY COLORS HOPEFUL FE@THERS",
 ]
 
 [relevance]
