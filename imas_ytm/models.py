@@ -68,7 +68,7 @@ class Release:
     tracks: list[Track] = field(default_factory=list)
     audio_playlist_id: str | None = None
     thumbnail: str | None = None
-    published_at: str | None = None  # ISO8601, estimated from the first Art Track
+    published_at: str | None = None  # ISO8601, the upload time the verdict rests on (not shown in notifications)
     detected_at: str = ""
     source: str = ""  # e.g. "UC...:singles" or "search:THE IDOLM@STER"
     source_name: str = ""

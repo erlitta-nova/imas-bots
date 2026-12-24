@@ -7,7 +7,6 @@ from typing import Any, Iterable
 
 from .config import Settings
 from .models import Release
-from .state import parse_iso
 
 TITLE_MAX = 256
 DESCRIPTION_MAX = 4096
@@ -101,10 +100,6 @@ def build_embed(release: Release, settings: Settings, *, large_image: bool = Tru
             }
         )
     fields.append({"name": "ブランド", "value": _nonempty(truncate(style.label, FIELD_VALUE_MAX)), "inline": True})
-    published = parse_iso(release.published_at)
-    # (no upload time was read: the reader should know that it was not checked)
-    when = f"<t:{int(published.timestamp())}:f>" if published else "確認できず"
-    fields.append({"name": "配信開始(推定)", "value": when, "inline": True})
     if release.caution:
         fields.append({"name": "⚠️ 注意", "value": truncate(release.caution, FIELD_VALUE_MAX), "inline": False})
 

@@ -62,18 +62,17 @@ def test_release_listed_as_new_is_announced_at_once_during_a_block(blocked, sett
     assert told == ["MPREb_new"] and releases[0].published_at is None
     # The run did its job: neither the operator nor GitHub is told of a failure.
     assert det.report.publish_blocked and not det.report.unhealthy and det.report.stats["undated_new"] == 1
-    fields = {f["name"]: f["value"] for f in build_embed(releases[0], settings)["fields"]}
-    assert fields["配信開始(推定)"] == "確認できず" and "⚠️ 注意" not in fields
+    assert [f["name"] for f in build_embed(releases[0], settings)["fields"]] == ["収録曲", "ブランド"]
     assert blocked.poll(0.5)[1] == []  # (once)
 
 
-def test_upload_time_is_shown_when_it_can_be_read(blocked, settings, fake_yt):
+def test_upload_time_is_not_part_of_the_notification(blocked, settings, fake_yt):
     blocked.block["on"] = False
     blocked.list(item("MPREb_new", "brand new"))
     fake_yt.songs["MPREb_new0"] = ago(hours=1)
     _, told, releases = blocked.poll()
-    fields = {f["name"]: f["value"] for f in build_embed(releases[0], settings)["fields"]}
-    assert told == ["MPREb_new"] and fields["配信開始(推定)"].startswith("<t:")
+    assert told == ["MPREb_new"] and releases[0].published_at
+    assert [f["name"] for f in build_embed(releases[0], settings)["fields"]] == ["収録曲", "ブランド"]
 
 
 def test_without_a_block_the_listing_is_not_enough(blocked, fake_yt):
@@ -100,7 +99,7 @@ def test_warning_is_shown_with_the_notification(blocked, settings):
     blocked.poll()
     _, _, releases = blocked.poll(13)
     fields = {f["name"]: f["value"] for f in build_embed(releases[0], settings)["fields"]}
-    assert "以前からある作品か、別の版かもしれません" in fields["⚠️ 注意"]
+    assert fields["⚠️ 注意"] == "以前からある作品か、別の版かもしれません"
 
 
 def test_release_with_the_title_of_a_known_one_is_told_with_a_warning(blocked):

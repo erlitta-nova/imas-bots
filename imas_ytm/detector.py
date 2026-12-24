@@ -1265,7 +1265,7 @@ class Detector:
                 continue
             release.published_at = iso(fresh.date) if fresh.date else None
             if fresh.maybe:
-                release.caution = "以前からある作品か、別の版かもしれません（公開日時を確認できませんでした）"
+                release.caution = "以前からある作品か、別の版かもしれません"
 
             # An orphan judged by search rules because its channel was removed from the watchlist
             # must not bring that channel back through discovery.
@@ -2113,13 +2113,12 @@ class Detector:
 
     def _freshness(
         self, release: Release, album: dict[str, Any], source: Source, *, require_date: bool = False,
-        min_year: int | None = None, not_before: datetime | None = None, resume: dict[str, Any] | None = None,
+        not_before: datetime | None = None, resume: dict[str, Any] | None = None,
         known_newest: datetime | None = None, pair_wait_over: bool = False, pair_long_over: bool = False,
         listed_at: datetime | None = None, skip: set[str] | frozenset = frozenset(),
         memo: dict[str, Any] | None = None,
     ) -> "Freshness":
-        floor = self.min_year if min_year is None else min_year
-        if release.year is not None and release.year < floor:
+        if release.year is not None and release.year < self.min_year:
             return Freshness(False, None)
         # Earlier digital singles are often reused on a CD, at any position. A stale-by-date
         # verdict is final, so every Art Track is checked (most telling positions first) until

@@ -551,8 +551,6 @@ def cmd_preview(args: argparse.Namespace) -> int:
     source = Source(key="preview", kind="search", name="プレビュー")
     detector = Detector(settings, watch, client, SeenState(), ScheduleState(), now)
     release = detector._build_release(args.browse_id, {}, album, source)
-    fresh = detector._freshness(release, album, source, min_year=0)
-    release.published_at = iso(fresh.date) if fresh.date else None
     release.brand = brand_from_title(release.title) or release.brand
     embed = build_embed(release, settings)
     print(defuse(json.dumps({"embeds": [embed]}, ensure_ascii=False, indent=2)))
