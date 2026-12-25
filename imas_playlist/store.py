@@ -32,7 +32,7 @@ class Store:
         raw = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
         self.playlist_id: str = raw.get("playlist_id", "")
         # {song: t title, a singers, r release, y year, ids, bad IDs refused, at, old, s status, n failed searches, w failed
-        #  adds, p passing problems (since when), next, id the one found, why, told}
+        #  adds, p passing problems (since when), next, id the one found, direct not found by a search, why, told}
         self.songs: dict[str, dict[str, Any]] = raw.get("songs", {})
         self.albums: list[str] = raw.get("albums", [])  # releases whose title was searched for
         self.day: dict[str, Any] = raw.get("day", {})  # what was used of today's allowance
@@ -80,7 +80,7 @@ class Store:
                     by_id[song["id"]] = known
                     if known["s"] == GIVEN_UP:  # out again on another release: another chance
                         known.update(s=WAIT, r=release["title"], at=release["at"], old=old)
-                        for field in ("n", "w", "p", "since", "next", "id", "why", "told"):
+                        for field in ("n", "w", "p", "since", "next", "id", "direct", "why", "told"):
                             known.pop(field, None)
         return new
 
@@ -96,7 +96,10 @@ class Store:
         song["n"] = song.get("n", 0) + 1
         delays = OLD_DELAYS if song["old"] else NEW_DELAYS
         if song["n"] > len(delays):
-            song.update(s=GIVEN_UP, why="検索で見つからない")
+            # Not every song shows up in searches: then by the ID that was noted.
+            song.update(s=FOUND, id=song["ids"][0], direct=True)
+            for field in ("next", "p", "since"):  # (failed searches are no failed adds)
+                song.pop(field, None)
         else:
             song["next"] = iso(now + delays[song["n"] - 1])
 
@@ -122,7 +125,9 @@ class Store:
         song["ids"] = [i for i in song["ids"] if i != song["id"]]
         for field in ("n", "w", "p", "since", "next"):
             song.pop(field, None)
-        if song["ids"]:
+        if song["ids"] and song.get("direct"):
+            song.update(s=FOUND, id=song["ids"][0])
+        elif song["ids"]:
             song.pop("id")
             song["s"] = WAIT
         else:

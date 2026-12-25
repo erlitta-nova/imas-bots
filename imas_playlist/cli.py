@@ -216,7 +216,7 @@ class Runner:
             song.pop(field, None)
         self.store.last_added = iso(self.now)
         song.update(s=ADDED, on=self.store.last_added)
-        log.info("added: %s", song["t"])
+        log.info("added%s: %s", " without a search hit" if song.get("direct") else "", song["t"])
 
 
 # ---------------------------------------------------------------- messages
@@ -348,7 +348,7 @@ def cmd_status(args: argparse.Namespace, config: Config) -> int:
     print("再生リスト    : " + (_url(store.playlist_id) if store.playlist_id else "未設定（create か use を実行）"))
     for label, old in (("新曲", False), ("既存の曲", True)):
         count = Counter(s["s"] for s in store.songs.values() if s["old"] == old)
-        print(f"{label}: 追加済み {count[ADDED]}・検索待ち {count[WAIT]}・追加待ち {count[FOUND]}・見つからない {count[GIVEN_UP]}")
+        print(f"{label}: 追加済み {count[ADDED]}・検索待ち {count[WAIT]}・追加待ち {count[FOUND]}・追加できない {count[GIVEN_UP]}")
     reset = next_reset(utcnow()).astimezone(timezone(timedelta(hours=9)))
     print(f"今日の使用量  : 検索 {store.used('searches')} 回・{store.used('units')} 単位（{reset:%H:%M} に戻る）")
     if args.missing:

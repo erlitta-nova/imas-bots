@@ -145,22 +145,45 @@ def test_a_version_on_another_release_counts_too(store, google):
     assert google.playlist == ["id2"] and len(store.songs) == 1
 
 
-def test_a_song_never_found_is_given_up_and_told_once(store, google, monkeypatch):
+def test_a_song_never_found_is_added_by_its_id(store, google):
+    store.take_in(note(("new", "id1")), old=False)
+    store.take_in(note(("old", "id2"), title="b"), old=True)
+    added = {}
+    for h in range(24 * 12):
+        run(store, google, NOW + timedelta(hours=h))
+        for video_id in google.playlist:
+            added.setdefault(video_id, h / 24)
+    assert 7 < added["id1"] < 9 and 4 <= added["id2"] < 5 and google.playlist == ["id2", "id1"]
+    assert sum("new" in q for q in google.queries) == 7 and sum("old" in q for q in google.queries) == 3
+
+
+def test_failed_searches_do_not_count_as_failed_adds(store, google):
+    store.take_in(note(("one", "i1")), old=True)
+    song = next(iter(store.songs.values()))
+    song.update(n=2, p=9, since="2026-12-01T00:00:00Z")
+    store.last_added = "2026-12-05T00:00:00Z"
+    google.fail["i1"] = [refusal(403, "forbidden")]
+    run(store, google)
+    assert song["s"] == FOUND and song["p"] == 1
+    run(store, google, NOW + timedelta(hours=3))
+    assert google.playlist == ["i1"]
+
+
+def test_a_song_never_found_whose_ids_are_refused_is_told_once(store, google, monkeypatch):
     sent = []
     monkeypatch.setattr(cli, "_tell", lambda text: sent.append(text) or True)
-    store.take_in(note(("one", "id1")), old=False)
-    now = NOW
-    while status(store)["one"] == WAIT and now < NOW + timedelta(days=30):
-        run(store, google, now)
-        cli.report(store, {}, now)
-        now += timedelta(hours=1)
-    assert len(google.queries) == 7 and timedelta(days=7) < now - NOW < timedelta(days=9)
-    cli.report(store, {}, now + timedelta(days=2))
-    assert len(sent) == 1 and "one" in sent[0] and "watch?v=id1" in sent[0]
-    store.take_in(note(("one", "id2"), title="again"), old=False)  # out again
-    google.index = {"one": ["id2"]}
-    run(store, google, now)
-    assert google.playlist == ["id2"]
+    store.take_in(note(("one", "i1")), old=True)
+    store.take_in(note(("one", "i2"), title="best"), old=True)
+    google.fail = {i: [refusal(404, "videoNotFound")] * 999 for i in ("i1", "i2")}
+    for h in range(24 * 25):
+        run(store, google, NOW + timedelta(hours=h))
+        cli.report(store, {}, NOW + timedelta(hours=h))
+    assert status(store) == {"one": GIVEN_UP} and google.inserts == ["i1"] * 5 + ["i2"] * 5 and len(google.queries) == 3
+    assert len(sent) == 1 and "one" in sent[0] and "watch?v=i2" in sent[0]
+    google.index = {"one": ["i3"]}
+    store.take_in(note(("one", "i3"), title="again"), old=False)  # out again
+    run(store, google, NOW + timedelta(days=30))
+    assert google.playlist == ["i3"] and "direct" not in next(iter(store.songs.values()))
 
 
 def test_new_songs_come_first_and_old_ones_leave_them_searches(store, google):
