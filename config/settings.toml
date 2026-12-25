@@ -111,11 +111,9 @@ pool = true
 # ここから下は imas_playlist の設定
 title = "アイドルマスター 全曲"
 privacy = "private"      # private（自分だけ）/ unlisted（リンクを知っている人）/ public（公開）。作るときに使う
-# 公式 API の 1 日の上限（検索 100 回・ほかの操作 10,000 単位）より少し手前で止める
-max_searches_per_day = 95
+# 公式 API の 1 日の上限（10,000 単位）より少し手前で止める
 max_units_per_day = 9500  # 1 曲の追加に 51 単位使う（約 186 曲）
-old_searches_per_day = 75 # うち、既存の曲に使う分（残りは新曲のために空けておく）
-max_searches_per_run = 8
+units_for_new_songs = 1020 # うち、新曲のために残しておく分（20 曲）。既存の曲はこれを使わない
 max_adds_per_run = 25
 
 [discovery]

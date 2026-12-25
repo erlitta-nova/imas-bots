@@ -16,19 +16,17 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Callable
 
-from imas_ytm.relevance import VARIOUS_ARTISTS_RE
 from imas_ytm.state import iso, parse_iso, utcnow
 from imas_ytm.webhook import DiscordWebhook, WebhookError, redact
 
 from .api import SLOW_DOWN, UNITS_ADD, UNITS_READ, ApiError, LoginNeeded, YouTubeApi
 from .login import credentials_path, load_credentials, login
-from .store import ADDED, FOUND, GIVEN_UP, WAIT, Store, next_reset
+from .store import ADDED, GIVEN_UP, WAIT, Store, next_reset
 
 log = logging.getLogger("imas_playlist")
 
 ROOT = Path(__file__).resolve().parent.parent
 NAME = "IM@S 再生リスト"
-ALBUM_SEARCH_FROM = 3  # waiting songs of a release from which its title is searched for first
 ADD_PAUSE_SEC = 1.5  # (changes to a playlist in quick succession are refused with 409)
 TELL_AGAIN = timedelta(hours=24)
 SHOWN = 10  # songs named in one message
@@ -46,10 +44,8 @@ FATAL = {
 class Config:
     title: str = "アイドルマスター 全曲"
     privacy: str = "private"
-    max_searches_per_day: int = 95
     max_units_per_day: int = 9500
-    old_searches_per_day: int = 75
-    max_searches_per_run: int = 8
+    units_for_new_songs: int = 1020
     max_adds_per_run: int = 25
 
 
@@ -62,41 +58,16 @@ def load_config(path: Path) -> Config:
 
 
 # -------------------------------------------------------------------- run
-_OPERATORS_RE = re.compile(r'[-"|＂－]+')  # they exclude or combine words
-
-
-def _words(*parts: str) -> str:
-    return " ".join(_OPERATORS_RE.sub(" ", " ".join(parts)).split())
-
-
-def _singer(song: dict[str, Any]) -> str:
-    """The first singer, without the voice actor."""
-    return re.split(r"[(（]", song["a"][0])[0].strip() if song["a"] else ""
-
-
-def _query(song: dict[str, Any]) -> str:
-    """The title with something else, each time another: the search answers nothing at all when it finds a
-    word nowhere, and one song is found by its singer, another one only by the series (2026-12-25)."""
-    singer = _singer(song)
-    release = song["r"] if song["r"] != song["t"] else "Topic"  # (the channels are called "... - Topic")
-    ways = [singer, "アイドルマスター", release]
-    if not singer or VARIOUS_ARTISTS_RE.match(singer):
-        ways = [release, "アイドルマスター"]
-    return _words(song["t"], ways[song.get("n", 0) % len(ways)])
-
-
 class Runner:
     def __init__(self, store: Store, api: YouTubeApi, config: Config, now: datetime,
                  sleep: Callable[[float], None] = time.sleep) -> None:
         self.store, self.api, self.config, self.now, self._sleep = store, api, config, now, sleep
         self.problems: dict[str, str] = {}
-        self.added = self.handled = self.searched = 0
+        self.added = self.handled = 0
 
     def run(self) -> None:
         try:
-            self.add_found()  # those of earlier runs
-            self.search()
-            self.add_found()
+            self.add_songs()
         except LoginNeeded as exc:
             self.problems["login"] = (
                 f"Google の許可が無効になりました（{exc.reason}）。もう一度ログインしてください"
@@ -108,70 +79,10 @@ class Runner:
             else:
                 self.problems[exc.reason] = FATAL.get(exc.reason) or f"YouTube に拒否されました: {exc}"
 
-    # -- search -----------------------------------------------------------
-    def _may_search(self, old: bool) -> bool:
-        used, day = self.store.used, self.config
-        return (self.searched < day.max_searches_per_run and used("searches") < day.max_searches_per_day
-                and not (old and used("old_searches") >= day.old_searches_per_day)
-                and not self.store.day.get("no_searches"))
-
-    def search(self) -> None:
-        for song in self.store.due(WAIT, self.now):
-            if song["s"] != WAIT:
-                continue  # found along with another one
-            if not self._may_search(song["old"]):
-                break  # (new songs come first, and only they may go beyond the share of the old ones)
-            mates = [s for s in self.store.songs.values()
-                     if s["s"] == WAIT and s["r"] == song["r"] and not s.get("n")]
-            if len(mates) >= ALBUM_SEARCH_FROM and song["r"] not in self.store.albums:
-                if not self._ask(_words(song["r"]), song):
-                    return
-                self.store.albums.append(song["r"])
-                if song["s"] != WAIT or not self._may_search(song["old"]):
-                    continue
-            if not self._ask(_query(song), song):
-                return
-            if song["s"] == WAIT:
-                self.store.not_found(song, self.now)
-
-    def _ask(self, query: str, song: dict[str, Any]) -> bool:
-        """Search, and mark every waiting song that is among the hits by an ID noted for it. False when
-        today's searches are used up."""
-        self.searched += 1
-        self.store.use("searches")
-        if song["old"]:
-            self.store.use("old_searches")
-        try:
-            hits = self.api.search(query)
-        except ApiError as exc:
-            if exc.quota:
-                log.info("no more searches until %s", iso(next_reset(self.now)))
-                self.store.day["no_searches"] = True
-                return False
-            if exc.status != 400:
-                if exc.passing:
-                    self.store.put_off(song, self.now)
-                raise
-            log.warning("search refused: %s", exc)  # about these words: as good as nothing found
-            hits = []
-        waiting = {i: s for s in self.store.songs.values() if s["s"] == WAIT for i in s["ids"]}
-        found = 0
-        for video_id in hits:
-            match = waiting.get(video_id)
-            if match is not None and match["s"] == WAIT:
-                match.update(s=FOUND, id=video_id)
-                for field in ("next", "p", "since"):
-                    match.pop(field, None)
-                found += 1
-        self.store.save()
-        log.info("search: %d of %d hits are songs to add", found, len(hits))
-        return True
-
-    # -- add --------------------------------------------------------------
-    def add_found(self) -> None:
+    def add_songs(self) -> None:
         in_a_row = 0
-        for song in self.store.due(FOUND, self.now):
-            units = UNITS_ADD + UNITS_READ
+        for song in self.store.due(self.now):
+            units = UNITS_ADD + UNITS_READ + (self.config.units_for_new_songs if song["old"] else 0)
             if (self.handled >= self.config.max_adds_per_run or self.store.day.get("no_units")
                     or self.store.used("units") + units > self.config.max_units_per_day):
                 return
@@ -186,13 +97,11 @@ class Runner:
                     return
                 if exc.reason in FATAL or exc.status == 401:
                     raise
-                log.warning("could not add %s (%s): %s", song["t"], song["id"], exc)
+                log.warning("could not add %s (%s): %s", song["t"], song["ids"][0], exc)
                 if exc.status in (400, 404):  # about the video
                     self.store.not_added(song, f"YouTube が追加を受け付けない（{exc.reason}）", self.now)
                     continue
-                self.store.put_off(song, self.now)
-                if self.store.hopeless(song):
-                    self.store.refused(song, f"追加に失敗し続けた（{exc.reason}）")
+                self.store.put_off(song, f"追加に失敗し続けた（{exc.reason}）", self.now)
                 in_a_row += 1
                 if in_a_row >= 3 or exc.reason in SLOW_DOWN:  # not about these songs
                     raise
@@ -202,21 +111,22 @@ class Runner:
 
     def _add(self, song: dict[str, Any]) -> None:
         # It may be there already: added by the owner, or by a request whose answer got lost.
+        video_id = song["ids"][0]
         self.store.use("units", UNITS_READ)
-        if not self.api.contains(self.store.playlist_id, song["id"]):
+        if not self.api.contains(self.store.playlist_id, video_id):
             self.store.use("units", UNITS_ADD)
             try:
-                self.api.add(self.store.playlist_id, song["id"])
+                self.api.add(self.store.playlist_id, video_id)
             except ApiError as exc:
                 if exc.reason != "videoAlreadyInPlaylist":
                     raise
             self.added += 1
             self._sleep(ADD_PAUSE_SEC)
-        for field in ("n", "w", "p", "since", "next"):
+        for field in ("w", "p", "since", "next"):
             song.pop(field, None)
         self.store.last_added = iso(self.now)
         song.update(s=ADDED, on=self.store.last_added)
-        log.info("added%s: %s", " without a search hit" if song.get("direct") else "", song["t"])
+        log.info("added: %s", song["t"])
 
 
 # ---------------------------------------------------------------- messages
@@ -233,7 +143,7 @@ def _tell(text: str) -> bool:
 
 
 def _song_line(song: dict[str, Any]) -> str:
-    return f"{song['t'][:60]} <https://music.youtube.com/watch?v={song.get('id') or song['ids'][0]}>"
+    return f"{song['t'][:60]} <https://music.youtube.com/watch?v={(song['ids'] or song['bad'])[0]}>"
 
 
 def report(store: Store, problems: dict[str, str], now: datetime) -> None:
@@ -298,7 +208,7 @@ def cmd_run(args: argparse.Namespace, config: Config) -> int:
     finally:
         store.save()
     left = Counter(s["s"] for s in store.songs.values())
-    log.info("taken in: %d new, %d old; searches %d, added %d; %s", new, old, runner.searched, runner.added, dict(left))
+    log.info("taken in: %d new, %d old; added %d; %s", new, old, runner.added, dict(left))
     for text in runner.problems.values():
         log.error("%s", text)
     return EXIT_FAILED if set(runner.problems) - {"passing"} else EXIT_OK
@@ -335,7 +245,7 @@ def cmd_use(args: argparse.Namespace, config: Config) -> int:
     if args.copy:
         for song in store.songs.values():
             if song["s"] == ADDED:
-                song["s"] = FOUND
+                song["s"] = WAIT
     store.playlist_id = match.group(1)
     store.save()
     print(f"この再生リストに追加します: 「{own[match.group(1)]}」 {_url(match.group(1))}")
@@ -348,9 +258,9 @@ def cmd_status(args: argparse.Namespace, config: Config) -> int:
     print("再生リスト    : " + (_url(store.playlist_id) if store.playlist_id else "未設定（create か use を実行）"))
     for label, old in (("新曲", False), ("既存の曲", True)):
         count = Counter(s["s"] for s in store.songs.values() if s["old"] == old)
-        print(f"{label}: 追加済み {count[ADDED]}・検索待ち {count[WAIT]}・追加待ち {count[FOUND]}・追加できない {count[GIVEN_UP]}")
+        print(f"{label}: 追加済み {count[ADDED]}・追加待ち {count[WAIT]}・追加できない {count[GIVEN_UP]}")
     reset = next_reset(utcnow()).astimezone(timezone(timedelta(hours=9)))
-    print(f"今日の使用量  : 検索 {store.used('searches')} 回・{store.used('units')} 単位（{reset:%H:%M} に戻る）")
+    print(f"今日の使用量  : {store.used('units')} / {config.max_units_per_day} 単位（{reset:%H:%M} に戻る）")
     if args.missing:
         for song in store.songs.values():
             if song["s"] == GIVEN_UP:
@@ -369,7 +279,7 @@ def build_parser() -> argparse.ArgumentParser:
     use.add_argument("playlist", help="再生リストの URL か ID")
     use.add_argument("--copy", action="store_true", help="これまでに追加した曲も、この再生リストに入れ直す")
     use.set_defaults(func=cmd_use)
-    sub.add_parser("run", help="控えた曲を探して追加する").set_defaults(func=cmd_run)
+    sub.add_parser("run", help="控えた曲を追加する").set_defaults(func=cmd_run)
     status = sub.add_parser("status", help="進み具合を表示する")
     status.add_argument("--missing", action="store_true", help="追加できなかった曲も表示する")
     status.set_defaults(func=cmd_status)

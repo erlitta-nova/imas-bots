@@ -1,7 +1,7 @@
 """The few calls to the official YouTube Data API (v3) that the playlist needs, and its OAuth tokens.
 
-Costs a day (2026-12): 100 searches; 10,000 units for everything else, of which adding a song takes 50 and
-reading 1. Both start again at midnight Pacific time.
+Allowance (2026-12): 10,000 units a day, of which adding a song takes 50 and reading 1. The day starts at
+midnight Pacific time.
 """
 
 from __future__ import annotations
@@ -69,7 +69,7 @@ def token_request(session: requests.Session, fields: dict[str, str]) -> dict[str
     if response.status_code != 200:
         error = _error(response)
         if error.reason in ("invalid_grant", "invalid_client", "unauthorized_client", "deleted_client"):
-            # (401 whatever Google answered: a 400 would look like an answer about a search or a video)
+            # (401 whatever Google answered: a 400 would look like an answer about a video)
             raise LoginNeeded(401, error.reason, str(error))
         raise error
     return dict(response.json())
@@ -116,14 +116,6 @@ class YouTubeApi:
             log.info("asking again: %s", exc)
             self._sleep(3)
             return self._call("GET", path, params)
-
-    def search(self, query: str) -> list[str]:
-        """The IDs of the music videos and songs found (never asked again by itself: 100 searches a day)."""
-        answer = self._call("GET", "search", {
-            "part": "id", "type": "video", "videoCategoryId": "10", "maxResults": 50, "regionCode": "JP",
-            "relevanceLanguage": "ja", "q": query})
-        ids = [(item.get("id") or {}).get("videoId") for item in answer.get("items") or []]
-        return [str(i) for i in ids if i]
 
     def contains(self, playlist_id: str, video_id: str) -> bool:
         answer = self._read("playlistItems", {"part": "id", "playlistId": playlist_id, "videoId": video_id})
