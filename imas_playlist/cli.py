@@ -75,11 +75,14 @@ def _singer(song: dict[str, Any]) -> str:
 
 
 def _query(song: dict[str, Any]) -> str:
-    """By title and singer; when that did not find it, with the title of the release, and so on in turn.
-    "Various Artists" tells nothing: of two such songs neither was found by it, both by the release."""
+    """The title with something else, each time another: the search answers nothing at all when it finds a
+    word nowhere, and one song is found by its singer, another one only by the series (2026-12-25)."""
     singer = _singer(song)
-    ways = (song["r"], "アイドルマスター") if VARIOUS_ARTISTS_RE.match(singer) else (singer, song["r"])
-    return _words(song["t"], ways[song.get("n", 0) % 2])
+    release = song["r"] if song["r"] != song["t"] else "Topic"  # (the channels are called "... - Topic")
+    ways = [singer, "アイドルマスター", release]
+    if not singer or VARIOUS_ARTISTS_RE.match(singer):
+        ways = [release, "アイドルマスター"]
+    return _words(song["t"], ways[song.get("n", 0) % len(ways)])
 
 
 class Runner:

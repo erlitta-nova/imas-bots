@@ -106,9 +106,9 @@ def test_a_song_is_added_when_a_hit_has_its_id(store, google):
     assert google.playlist == ["id1"] and status(store) == {"one": ADDED, "two -x-": WAIT}
     run(store, google, NOW + timedelta(minutes=30))  # too soon to search again
     assert len(google.queries) == 2
-    google.index["album"] = ["id2"]
+    google.index["アイドルマスター"] = ["id2"]
     run(store, google, NOW + timedelta(hours=1))
-    assert google.queries[2:] == ["two x album"] and google.playlist == ["id1", "id2"]
+    assert google.queries[2:] == ["two x アイドルマスター"] and google.playlist == ["id1", "id2"]
     google.playlist.clear()  # taken out by the owner: it stays out, also when it is out on another release
     store.take_in(note(("one", "id9"), title="best"), old=False)
     run(store, google, NOW + timedelta(days=9))
@@ -122,6 +122,12 @@ def test_a_song_by_various_artists_is_searched_for_by_its_release(store, google)
     run(store, google)
     run(store, google, NOW + timedelta(hours=1))
     assert google.queries == ["BLACK LIPS BATTLE 11", "BLACK LIPS アイドルマスター"]
+
+
+def test_every_search_for_a_song_is_another_one():
+    song = {"t": "one", "r": "album", "a": ["singer (CV.x)"]}
+    assert [cli._query({**song, "n": n}) for n in range(3)] == ["one singer", "one アイドルマスター", "one album"]
+    assert cli._query({**song, "r": "one", "n": 2}) == "one Topic" and cli._query({**song, "a": []}) == "one album"
 
 
 def test_one_search_for_an_album(store, google):
@@ -164,9 +170,9 @@ def test_new_songs_come_first_and_old_ones_leave_them_searches(store, google):
     run(store, google, old_searches_per_day=2)
     assert google.queries == ["new singer", "old 5 singer", "old 4 singer"]
     run(store, google, NOW + timedelta(hours=1), old_searches_per_day=2)
-    assert google.queries[3:] == ["new single"]
+    assert google.queries[3:] == ["new アイドルマスター"]
     run(store, google, NOW + timedelta(days=1), old_searches_per_day=2)  # a new day in California
-    assert google.queries[4:] == ["new singer", "old 3 singer", "old 2 singer"]
+    assert google.queries[4:] == ["new single", "old 3 singer", "old 2 singer"]
 
 
 def test_limits_of_a_run_and_of_a_day(store, google):
