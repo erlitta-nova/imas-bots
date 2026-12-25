@@ -23,7 +23,7 @@ import requests
 from .api import SCOPE, ApiError, token_request
 
 AUTH_URL = "https://accounts.google.com/o/oauth2/v2/auth"
-PORT = 8765
+PORT = 18765
 WAIT_SEC = 900
 
 
@@ -83,6 +83,15 @@ class _Handler(BaseHTTPRequestHandler):
 
 
 def login(path: Path, *, port: int = PORT, wait_sec: float = WAIT_SEC, session: requests.Session | None = None) -> None:
+    try:  # (before the owner has typed anything)
+        server = _Server(("127.0.0.1", port), _Handler)
+    except OSError as exc:
+        raise ValueError(f"ポート {port} を使えません（{exc.strerror}）。ほかの login が動いていないか確かめてください") from None
+    with server:
+        _login(path, server, wait_sec, session or requests.Session())
+
+
+def _login(path: Path, server: _Server, wait_sec: float, session: requests.Session) -> None:
     credentials = load_credentials(path)
     if not credentials.get("client_id") or not credentials.get("client_secret"):
         print("Google Cloud で作った OAuth クライアント（デスクトップ アプリ）の値を貼り付けてください。")
@@ -91,25 +100,24 @@ def login(path: Path, *, port: int = PORT, wait_sec: float = WAIT_SEC, session: 
         if not credentials["client_id"].endswith(".apps.googleusercontent.com") or not credentials["client_secret"]:
             raise ValueError("クライアント ID は .apps.googleusercontent.com で終わります。もう一度実行してください")
     verifier, state = secrets.token_urlsafe(64), secrets.token_urlsafe(24)
-    with _Server(("127.0.0.1", port), _Handler) as server:
-        server.state = state
-        server.timeout = 1
-        redirect = f"http://127.0.0.1:{server.server_address[1]}"
-        print("\n次の URL をブラウザで開き、再生リストを持つアカウントで許可してください"
-              "（許可の期間を選ぶ画面が出たら、期限なしを選びます）:\n")
-        print(AUTH_URL + "?" + urlencode({
-            "client_id": credentials["client_id"], "redirect_uri": redirect, "response_type": "code", "scope": SCOPE,
-            "code_challenge": _challenge(verifier), "code_challenge_method": "S256", "state": state,
-            "access_type": "offline", "prompt": "consent"}), flush=True)
-        until = time.monotonic() + wait_sec
-        while server.answer is None:
-            if time.monotonic() >= until:
-                raise TimeoutError("時間内に許可されませんでした。もう一度実行してください")
-            server.handle_request()
-        answer = server.answer
+    server.state = state
+    server.timeout = 1
+    redirect = f"http://127.0.0.1:{server.server_address[1]}"
+    print("\n次の URL をブラウザで開き、再生リストを持つアカウントで許可してください"
+          "（許可の期間を選ぶ画面が出たら、期限なしを選びます）:\n")
+    print(AUTH_URL + "?" + urlencode({
+        "client_id": credentials["client_id"], "redirect_uri": redirect, "response_type": "code", "scope": SCOPE,
+        "code_challenge": _challenge(verifier), "code_challenge_method": "S256", "state": state,
+        "access_type": "offline", "prompt": "consent"}), flush=True)
+    until = time.monotonic() + wait_sec
+    while server.answer is None:
+        if time.monotonic() >= until:
+            raise TimeoutError("時間内に許可されませんでした。もう一度実行してください")
+        server.handle_request()
+    answer = server.answer
     if "code" not in answer:
         raise PermissionError(f"許可されませんでした（{answer.get('error')}）")
-    token = token_request(session or requests.Session(), {
+    token = token_request(session, {
         "client_id": credentials["client_id"], "client_secret": credentials["client_secret"], "code": answer["code"],
         "code_verifier": verifier, "grant_type": "authorization_code", "redirect_uri": redirect})
     if SCOPE not in str(token.get("scope", "")).split() or not token.get("refresh_token"):

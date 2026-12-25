@@ -409,6 +409,15 @@ def test_login(tmp_path, monkeypatch, capsys):
     assert "secret" not in urls[0]
 
 
+def test_login_says_so_when_its_port_is_taken(tmp_path, monkeypatch):
+    monkeypatch.setattr(cli, "login", lambda path: login.login(path, port=taken.server_address[1]))
+    monkeypatch.setattr(login._Server, "allow_reuse_address", False)
+    monkeypatch.setattr("builtins.input", lambda prompt: pytest.fail("asked before the port was checked"))
+    monkeypatch.setenv("IMAS_BOTS_GOOGLE", str(tmp_path / "google.json"))
+    with login._Server(("127.0.0.1", 0), login._Handler) as taken:
+        assert cli.main(["login"]) == cli.EXIT_CONFIG
+
+
 def test_a_refused_request_does_not_show_the_token():
     import requests
 

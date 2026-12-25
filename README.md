@@ -226,7 +226,7 @@ systemd のある Linux（Ubuntu 24.04 で確認）で、毎時 2 分と 32 分�
 3. **サーバーに許可を登録する**: 自分の PC から、ポートの転送（`-L`）を付けてサーバーに入り、`login` を実行します。
 
    ```bash
-   ssh -L 8765:127.0.0.1:8765 <ユーザー名>@<サーバー>
+   ssh -L 18765:127.0.0.1:18765 <ユーザー名>@<サーバー>
    git -C ~/imas-bots pull --ff-only   # （先に取り込まないと、古い setup.sh が動く）
    ~/imas-bots/deploy/server/setup.sh
    ~/imas-bots/deploy/server/playlist.sh login
