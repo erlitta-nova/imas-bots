@@ -115,6 +115,15 @@ def test_a_song_is_added_when_a_hit_has_its_id(store, google):
     assert google.playlist == []
 
 
+def test_a_song_by_various_artists_is_searched_for_by_its_release(store, google):
+    noted = note(("BLACK LIPS", "id1"), title="BATTLE 11")
+    noted["MPREb_BATTLE 11"]["songs"][0]["artists"] = ["Various Artists"]
+    store.take_in(noted, old=False)
+    run(store, google)
+    run(store, google, NOW + timedelta(hours=1))
+    assert google.queries == ["BLACK LIPS BATTLE 11", "BLACK LIPS アイドルマスター"]
+
+
 def test_one_search_for_an_album(store, google):
     store.take_in(note(*((f"song {n}", f"id{n}") for n in range(4))), old=False)
     google.index = {"album": ["id0", "id1", "id2"], "song 3": ["id3"]}

@@ -16,6 +16,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Callable
 
+from imas_ytm.relevance import VARIOUS_ARTISTS_RE
 from imas_ytm.state import iso, parse_iso, utcnow
 from imas_ytm.webhook import DiscordWebhook, WebhookError, redact
 
@@ -74,8 +75,11 @@ def _singer(song: dict[str, Any]) -> str:
 
 
 def _query(song: dict[str, Any]) -> str:
-    """By title and singer; when that did not find it, with the title of the release, and so on in turn."""
-    return _words(song["t"], (_singer(song), song["r"])[song.get("n", 0) % 2])
+    """By title and singer; when that did not find it, with the title of the release, and so on in turn.
+    "Various Artists" tells nothing: of two such songs neither was found by it, both by the release."""
+    singer = _singer(song)
+    ways = (song["r"], "アイドルマスター") if VARIOUS_ARTISTS_RE.match(singer) else (singer, song["r"])
+    return _words(song["t"], ways[song.get("n", 0) % 2])
 
 
 class Runner:
