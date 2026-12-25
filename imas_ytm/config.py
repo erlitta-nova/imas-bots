@@ -66,6 +66,8 @@ class Settings:
     discord_avatar_url: str = ""
     max_notifications_per_run: int = 30
 
+    playlist_pool: bool = False  # note the songs found for the playlist (imas_playlist)
+
     brands: dict[str, BrandStyle] = field(default_factory=dict)
 
     def interval_minutes(self, key: str) -> int:
@@ -124,6 +126,7 @@ def load_settings(path: Path) -> Settings:
     rel = raw.get("relevance", {})
     disc = raw.get("discovery", {})
     discord = raw.get("discord", {})
+    playlist = raw.get("playlist", {})
 
     intervals = dict(DEFAULT_INTERVALS)
     intervals.update({k: int(v) for k, v in sched.get("intervals", {}).items()})
@@ -156,6 +159,7 @@ def load_settings(path: Path) -> Settings:
         discord_username=str(discord.get("username", "IM@S Release Watch")),
         discord_avatar_url=str(discord.get("avatar_url", "")),
         max_notifications_per_run=int(discord.get("max_notifications_per_run", 30)),
+        playlist_pool=bool(playlist.get("pool", False)),
         brands=brands,
     )
 

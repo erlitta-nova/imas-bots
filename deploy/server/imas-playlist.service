@@ -1,0 +1,21 @@
+[Unit]
+Description=IM@S YouTube playlist
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=@USER@
+# 既存の曲を少しずつ控える（あとから監視に加わったチャンネルの曲も）。失敗しても、下の追加は行う
+ExecStartPre=-/bin/bash @APP@/deploy/server/run.sh pool-existing --limit 30
+ExecStart=/bin/bash @APP@/deploy/server/playlist.sh run
+ExecStopPost=/bin/bash @APP@/deploy/server/after-run.sh playlist
+TimeoutStartSec=15min
+# 同じサーバーのほかのサービスを妨げない
+Nice=10
+MemoryMax=300M
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=@STATE@

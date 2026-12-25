@@ -13,10 +13,11 @@ if [ ! -f "$state/seen.json" ]; then
   cp state/seen.json "$state/seen.json"
   echo "既読の記録をリポジトリから写しました"
 fi
-for unit in imas-bots.service imas-bots.timer; do
+for unit in imas-bots.service imas-bots.timer imas-playlist.service imas-playlist.timer; do
   sed -e "s|@USER@|$(id -un)|" -e "s|@APP@|$app|" -e "s|@STATE@|$state|" "deploy/server/$unit" \
     | sudo tee "/etc/systemd/system/$unit" > /dev/null
 done
 sudo systemctl daemon-reload
 echo "$(git log -1 --format='%h %s')"
-echo "定期実行: $(systemctl is-enabled imas-bots.timer 2>/dev/null || true) / $(systemctl is-active imas-bots.timer 2>/dev/null || true)"
+echo "定期実行（通知）: $(systemctl is-enabled imas-bots.timer 2>/dev/null || true) / $(systemctl is-active imas-bots.timer 2>/dev/null || true)"
+echo "定期実行（再生リスト）: $(systemctl is-enabled imas-playlist.timer 2>/dev/null || true) / $(systemctl is-active imas-playlist.timer 2>/dev/null || true)"

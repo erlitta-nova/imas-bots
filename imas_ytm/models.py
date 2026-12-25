@@ -53,6 +53,7 @@ class Track:
     title: str
     duration: str | None = None
     video_id: str | None = None
+    video_type: str | None = None  # MUSIC_VIDEO_TYPE_ATV for a song (Art Track), others for music videos
     artists: list[str] = field(default_factory=list)
 
 

@@ -6,3 +6,6 @@ __pycache__/
 # volatile poll schedule (kept in the Actions cache, not in git)
 state/schedule.json
 state/*.tmp
+# songs noted for the playlist, and what became of them
+state/songs_*.json
+state/playlist.json

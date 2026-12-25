@@ -18,11 +18,12 @@ from .detector import Detector, merge_watchlist, sync_missing_tabs
 from .embeds import build_embed
 from .models import Release
 from .notify import collect_outbox, deliver
-from .relevance import brand_from_title
+from .pool import EXISTING_FILE, NEW_FILE, SongPool, note_new_songs, resolve_new_songs
+from .relevance import brand_from_title, title_is_denied
 from .safeout import defuse, neutralize, one_line
 from .scheduler import Source, build_sources, idol_searches, select_due, spin
 from .selfcheck import run_check
-from .state import ScheduleState, SeenState, iso, parse_iso, utcnow
+from .state import STATUS_FILTERED, STATUS_RETRY, ScheduleState, SeenState, iso, parse_iso, utcnow
 from .webhook import DiscordWebhook, PayloadError, WebhookError, redact, validate_url
 from .ytm_client import FetchError, YTMClient
 
@@ -432,6 +433,16 @@ def cmd_run(args: argparse.Namespace) -> int:
                 log.warning("%d sources could not be read during the seed; their first poll announces only "
                             "releases that went live after %s", len(seen.silent_first), seen.seed_at)
 
+    pool_error = None
+    if settings.playlist_pool and not args.dry_run and not seed:
+        # (before the state is saved: a run that ends early notes them again, which changes nothing)
+        try:
+            note_new_songs(state_dir, releases, now)
+        except Exception as exc:  # the playlist must never keep a notification back
+            log.exception("could not note the songs for the playlist")
+            pool_error = (f"再生リストに入れる曲を控えられませんでした（{len(releases)} 件のリリース。"
+                          f"あとで既存の曲として控えます）: {type(exc).__name__}")
+
     exit_code = EXIT_OK
     notices = list(report.notices) + ([alert_notice] if alert_notice else [])
     delivery_error = None
@@ -487,6 +498,9 @@ def cmd_run(args: argparse.Namespace) -> int:
         problems.append(f"{report.health_summary()}。")
     if delivery_error:
         problems.append(f"Discord への通知に失敗しました（未送信は次回再送）: {delivery_error[:300]}")
+    if pool_error:
+        problems.append(pool_error)
+        exit_code = exit_code or EXIT_UNHEALTHY
     if start_error:
         problems.append(f"開始メッセージを送れませんでした（次回再送）: {start_error[:300]}")
         if exit_code == EXIT_OK:
@@ -524,6 +538,11 @@ def cmd_run(args: argparse.Namespace) -> int:
         seen.heartbeat = iso(now)[:10]
     seen.save(seen_path)
     schedule.save(schedule_path)
+    if settings.playlist_pool:  # (last: everything else is done and saved)
+        try:
+            resolve_new_songs(state_dir, client, now)
+        except Exception:
+            log.exception("could not look up songs for the playlist")
 
     if seed and not seed_completed:
         log.warning(
@@ -597,6 +616,85 @@ def cmd_check(args: argparse.Namespace) -> int:
     return EXIT_UNHEALTHY
 
 
+POOL_TRIES = 5  # a release whose page cannot be read is tried this often, a day apart
+
+
+def _is_imas(detector: Detector, release: Release, source: Source | None) -> bool:
+    """What the notifier would announce, and what a watched channel is credited on under its own name: it
+    leaves such a release to the channel's own listing when a search finds it."""
+    if source is not None and detector._is_relevant(release, source):
+        return True
+    return not title_is_denied(detector.settings, release.title) and any(
+        a.get("id") in detector.trusted_ids and detector.idols.credited_as_itself(a) for a in release.artists)
+
+
+def cmd_pool_existing(args: argparse.Namespace) -> int:
+    """Note the songs of the known releases that were never announced for the playlist: the back catalogue,
+    and later that of channels added since. Reads seen.json and changes nothing in it; each run goes on
+    where the last one stopped."""
+    config_dir, state_dir = _paths(args)
+    settings = load_settings(config_dir / "settings.toml")
+    seen = SeenState.load(state_dir / "seen.json")
+    client = _client(settings)
+    now = utcnow()
+    detector = Detector(settings, merge_watchlist(load_artists(config_dir / "artists.json"), seen), client, seen,
+                        ScheduleState(), now)
+    pool = SongPool(state_dir / EXISTING_FILE)
+    noted = SongPool(state_dir / NEW_FILE).releases
+
+    def due(bid: str) -> bool:
+        entry = pool.releases.get(bid)
+        if entry is None:
+            return bid not in noted
+        return 0 < entry.get("fails", 0) < POOL_TRIES and now - (parse_iso(entry["at"]) or now) >= timedelta(days=1)
+
+    todo = [b for b, e in seen.releases.items() if e.get("s") not in (STATUS_FILTERED, STATUS_RETRY) and due(b)]
+    # The newest first: they are the first to be added.
+    todo.sort(key=lambda b: (seen.releases[b].get("y") or 0, seen.releases[b].get("d") or ""), reverse=True)
+    waiting = len(todo)
+    if args.limit is not None:
+        todo = todo[: args.limit]
+    pool.resolve(client, now, old=True)
+    in_a_row = 0
+    for n, bid in enumerate(todo, start=1):
+        entry = seen.releases[bid]
+        source = detector._source_for(str(entry.get("v", ""))) or detector._fallback_source()
+        try:
+            album = client.album(bid)
+        except FetchError as exc:
+            log.warning("could not read %s (%s): %s", bid, one_line(str(entry.get("t"))), exc)
+            in_a_row += 1
+            if in_a_row >= 3:  # not about these releases
+                log.error("3 releases in a row could not be read; the next run goes on")
+                for failed in todo[n - 3: n - 1]:
+                    pool.releases.pop(failed, None)
+                break
+            fails = pool.releases.get(bid, {}).get("fails", 0) + 1
+            pool.releases[bid] = {"title": str(entry.get("t")), "at": iso(now), "songs": [], "fails": fails}
+            continue
+        in_a_row = 0
+        pool.releases.pop(bid, None)
+        release = detector._build_release(bid, {}, album, source or Source(key="existing", kind="search", name="existing"))
+        if _is_imas(detector, release, source):
+            # What cannot be played (any more) cannot be added either.
+            for track in release.tracks:
+                track.title = track.title if track.video_id else ""
+            pool.add(release, now)
+            if pool.releases[bid].get("todo"):
+                pool._resolve(bid, client, now, old=True)
+        else:
+            log.info("not IM@S: %s", one_line(release.title))
+            pool.releases[bid] = {"title": release.title, "at": iso(now), "songs": []}
+        waiting -= 1
+        if n % 25 == 0:
+            pool.save()
+            log.info("%d of %d", n, len(todo))
+    pool.save()
+    songs = sum(len(e["songs"]) for e in pool.releases.values())
+    print(f"既存の曲: {len(pool.releases)} リリース・{songs} 曲を控えました（残り {waiting} リリース）")
+    return EXIT_UNHEALTHY if in_a_row >= 3 else EXIT_OK
+
+
 def cmd_test_webhook(args: argparse.Namespace) -> int:
     """Post a test message to DISCORD_WEBHOOK_URL and, when set, DISCORD_ALERT_WEBHOOK_URL."""
     config_dir, _ = _paths(args)
@@ -668,7 +766,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--config-dir", help="config directory (default: ./config)")
     parser.add_argument("--state-dir", help="state directory (default: ./state)")
     parser.add_argument("-v", "--verbose", action="store_true")
-    sub = parser.add_subparsers(dest="command", required=True, metavar="{run,check,preview,test-webhook,status}")
+    sub = parser.add_subparsers(dest="command", required=True, metavar="{run,check,preview,test-webhook,status,pool-existing}")
 
     run = sub.add_parser("run", help="poll YouTube Music and notify new releases")
     run.add_argument("--dry-run", action="store_true", help="print notifications instead of sending; do not save state")
@@ -687,6 +785,10 @@ def build_parser() -> argparse.ArgumentParser:
 
     test = sub.add_parser("test-webhook", help="post a test message to DISCORD_WEBHOOK_URL")
     test.set_defaults(func=cmd_test_webhook)
+
+    existing = sub.add_parser("pool-existing", help="note the songs of all known releases for the playlist")
+    existing.add_argument("--limit", type=int, help="read at most this many releases")
+    existing.set_defaults(func=cmd_pool_existing)
 
     status = sub.add_parser("status", help="summarise the saved state")
     status.set_defaults(func=cmd_status)

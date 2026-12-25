@@ -2060,6 +2060,7 @@ class Detector:
                 title=str(t.get("title") or ""),
                 duration=t.get("duration"),
                 video_id=t.get("videoId"),
+                video_type=t.get("videoType"),
                 artists=[str(a.get("name")) for a in (t.get("artists") or []) if a.get("name")],
             )
             for t in (album.get("tracks") or [])

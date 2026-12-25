@@ -50,7 +50,7 @@ def test_nothing_is_posted_that_cannot_be_recorded(server, monkeypatch):
     assert posted() == []
     monkeypatch.setattr(SeenState, "save", save)
     assert cli.main([*args, "run", "--all"]) == 0
-    assert posted() == ["brand new"] and sorted(p.name for p in state.iterdir()) == ["schedule.json", "seen.json"]
+    assert posted() == ["brand new"] and sorted(p.name for p in state.iterdir()) == ["schedule.json", "seen.json", "songs_pool.json"]
     assert json.loads((state / "seen.json").read_text(encoding="utf-8"))["releases"]["MPREb_new"]["s"] == "notified"
 
 

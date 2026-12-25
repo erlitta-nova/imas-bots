@@ -5,6 +5,8 @@
 - **[日本のサーバー（Linux）](#サーバーで動かすlinux)**: 日本で 0 時に公開された新譜を、0 時台に通知できます。
 - **[GitHub Actions](#セットアップgithub-actions)**: サーバーは不要です。外部の無料タイマー（[cron-job.org](https://cron-job.org/en/)）が 30 分ごとに起動します。GitHub の実行環境は米国にあるため、日本の新譜は 14 時（米国の夏時間中は 13 時）より後の通知になります。
 
+サーバーで動かす場合は、見つけた曲を [YouTube の再生リストに自動で追加する](#再生リストに自動で追加するyoutube-data-api)こともできます。
+
 通知には、ジャケット画像、アーティスト、種別（シングル/EP/アルバム）、収録曲、YouTube Music へのリンクが入ります。
 
 ## 仕組み
@@ -203,6 +205,59 @@ systemd のある Linux（Ubuntu 24.04 で確認）で、毎時 2 分と 32 分�
 - **公開日時**: データセンターのサーバーでは、曲の公開日時を YouTube に拒否されることがあります（`run.sh check` で確かめられます）。その間は、チャンネルの一覧と再生回数で新譜を判定します（[運用メモ](#運用メモ)）。
 - **メンション**: `~/.config/imas-bots/env` に `DISCORD_MENTION='<@&ロールの ID>'` の行を足すと、新譜の通知にメンションを付けます。
 - **GitHub Actions に戻すとき**: 定期実行を止め、`systemctl is-active imas-bots` が `inactive` か `failed` になる（実行中の回が終わる）のを待って、`~/.local/share/imas-bots/seen.json` をリポジトリの `state/seen.json` にコミットしてから、ワークフローとタイマーを有効に戻します。
+
+## 再生リストに自動で追加する（YouTube Data API）
+
+通知ボットが見つけた曲を、YouTube（YouTube Music）の再生リストに自動で追加します。[サーバーで動かす](#サーバーで動かすlinux)場合だけの機能です。
+
+- **入れる曲**: 新譜の曲と、既存の曲すべて。ゲームサイズ（「(Game Size)」「(GAME VERSION)」など）、インスト・オフボーカル・カラオケ、ボイスドラマは題名で見分けて除きます。ピアノアレンジ、オーケストラの演奏、BGM は入れます。同じ曲（題名と歌手が同じ）が複数の作品に入っているときは、1 回だけ入れます。
+- **流れ**: 通知ボット（`imas_ytm`）が、見つけた曲の題名・歌手・ID を `songs_pool.json` に控えます。別のプログラム（`imas_playlist`）が 30 分ごと（毎時 17 分・47 分）に、控えた曲を公式の API で検索し、結果の中に控えた ID と同じものがあれば追加します。`imas_playlist` は ytmusicapi を使わず、YouTube とは公式の API だけでやり取りします。
+- **見つからない曲**: 新曲は約 1 週間、既存の曲は 4 日のあいだに検索し直します。それでも見つからない曲は、リンクを Discord で知らせます（1 日 1 回まで）。
+- **自分で編集してよいもの**: 一度追加した曲は、再生リストから消しても入れ直しません。曲を手で足したり並べ替えたりしてもかまいません。
+- **1 日の上限**: 公式 API は検索が 1 日 100 回、追加が 1 日 190 曲ほどまでです。既存の曲（約 3,000 曲）を入れ終わるまでには数週間かかります。新曲を先に処理します。
+- **⚠️ 利用規約**: [YouTube API の開発者ポリシー](https://developers.google.com/youtube/terms/developer-policies)は、非公式の API を使うこと（III.D.7）や、スクレイピングで得たデータを直接・間接に使うこと（III.E.6）を禁じています。プログラムを分けて曲を検索し直していますが、控えた題名と ID は ytmusicapi で得たものなので、抵触しないとは言い切れません。最悪の場合、作った Google Cloud プロジェクトの API の利用を止められることがあります。
+
+### 準備
+
+1. **Google Cloud のプロジェクトを作る**: 再生リストを持たせる Google アカウントで [Personal mode の作成画面](https://console.cloud.google.com/auth/overview/personal)を開きます。新しいプロジェクトのまま、アプリケーションの種類に **Desktop app（デスクトップ アプリ）** を選んで作ります。表示された**クライアント ID** と**クライアント シークレット**を控えます（シークレットは画面を閉じると二度と見られません）。
+   - Personal mode のアプリは、作った本人だけが使えます。審査は不要で、許可が 7 日で切れることもありません。
+   - 普通の（External の）プロジェクトを使う場合は、必ずアプリを公開（In production）してください。「テスト」のままだと許可が 7 日で切れます。
+2. **API を有効にする**: 同じプロジェクトを選んだ状態で [YouTube Data API v3](https://console.cloud.google.com/apis/library/youtube.googleapis.com) を開き、**有効にする**を押します。
+3. **サーバーに許可を登録する**: 自分の PC から、ポートの転送（`-L`）を付けてサーバーに入り、`login` を実行します。
+
+   ```bash
+   ssh -L 8765:127.0.0.1:8765 <ユーザー名>@<サーバー>
+   git -C ~/imas-bots pull --ff-only   # （先に取り込まないと、古い setup.sh が動く）
+   ~/imas-bots/deploy/server/setup.sh
+   ~/imas-bots/deploy/server/playlist.sh login
+   ```
+
+   クライアント ID とシークレットを貼り付けると URL が表示されるので、PC のブラウザで開いて許可します。許可は `~/.config/imas-bots/google.json` に、本人だけが読める形で保存されます。
+4. **再生リストを作る**: 名前と公開範囲は、`config/settings.toml` の `[playlist]` の `title` と `privacy` です（初期値は非公開）。すでにある再生リストに足すときは、`create` の代わりに `use <再生リストの URL>` を使います。
+
+   ```bash
+   ~/imas-bots/deploy/server/playlist.sh create
+   ```
+
+5. **1 回動かして確かめ、定期実行を始めます**。
+
+   ```bash
+   ~/imas-bots/deploy/server/run.sh pool-existing --limit 10
+   ~/imas-bots/deploy/server/playlist.sh run
+   ~/imas-bots/deploy/server/playlist.sh status
+   sudo systemctl enable --now imas-playlist.timer
+   ```
+
+| やること | コマンド |
+|---|---|
+| 進み具合を見る | `~/imas-bots/deploy/server/playlist.sh status` |
+| 追加できなかった曲を見る | `~/imas-bots/deploy/server/playlist.sh status --missing` |
+| ログを見る | `journalctl -u imas-playlist -n 100` |
+| 止める | `sudo systemctl disable --now imas-playlist.timer` |
+
+- **既存の曲**: 定期実行のたびに、既知のリリースを 30 件ずつ、新しい順に読んで控えます（約 1,300 件で 1 日ほど）。あとから監視に加わったチャンネルの曲も同じように控えます。
+- **許可が切れたとき**: Discord に「もう一度ログインしてください」と届きます。手順 3 の `ssh` と `login` をやり直してください（クライアントを作り直したときは、先に `google.json` を消します）。[Google アカウントの接続](https://myaccount.google.com/connections)から、いつでも許可を取り消せます。
+- **曲数の上限**: YouTube の再生リストは 5,000 曲までとされています（公式の資料では確認できていません）。上限に達すると Discord で知らせます。新しい再生リストを自分で作り、`playlist.sh use <その URL>` で切り替えると、続きの曲から入ります（`--copy` を付けると、これまでの曲も入れ直します）。
 
 ## 運用メモ
 

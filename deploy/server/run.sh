@@ -19,5 +19,12 @@ if [ "${1:-}" = run ]; then
     exit 0
   fi
 fi
+if [ "${1:-}" = pool-existing ]; then
+  exec 9> "$IMAS_YTM_STATE_DIR/pool.lock"
+  if ! flock -n 9; then
+    echo "既存の曲を控える処理が、すでに動いています" >&2
+    exit 0
+  fi
+fi
 cd "$app"
 exec .venv/bin/python -m imas_ytm "$@"

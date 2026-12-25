@@ -228,6 +228,14 @@ class YTMClient:
         except (KeyError, IndexError, TypeError) as exc:
             raise FetchError(f"get_album parse error for {browse_id}: {exc!r}") from exc
 
+    def playlist_tracks(self, playlist_id: str) -> list[dict[str, Any]]:
+        """The tracks of an album's own playlist (OLAK5uy_...): Art Tracks, also where the album page
+        lists the music video instead."""
+        try:
+            return list(self._call(self.yt.get_playlist, playlist_id, limit=None).get("tracks") or [])
+        except (KeyError, IndexError, TypeError) as exc:
+            raise FetchError(f"get_playlist parse error for {playlist_id}: {exc!r}") from exc
+
     def song_version(
         self, title: str, artists: list[dict[str, Any]], album_id: str, video_id: str
     ) -> SongVersion | None:

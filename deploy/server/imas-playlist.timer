@@ -1,0 +1,11 @@
+[Unit]
+Description=IM@S YouTube playlist (every 30 minutes)
+
+[Timer]
+# 通知のボット（毎時 2 分・32 分）が曲を控えたあと
+OnCalendar=*-*-* *:17,47:00
+AccuracySec=1s
+Persistent=true
+
+[Install]
+WantedBy=timers.target

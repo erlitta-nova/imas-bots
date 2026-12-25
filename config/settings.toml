@@ -104,6 +104,20 @@ ignore_artists = [
   "UCeLK97IM74ZQ1-HuFMtyR5A",  # The Cinderella Project (unrelated)
 ]
 
+[playlist]
+# 見つけた曲（ゲームサイズ・オフボーカル・ボイスドラマを除く）を songs_pool.json に控える。
+# 控えた曲を YouTube の再生リストに入れるのは、別のプログラム（imas_playlist）
+pool = true
+# ここから下は imas_playlist の設定
+title = "アイドルマスター 全曲"
+privacy = "private"      # private（自分だけ）/ unlisted（リンクを知っている人）/ public（公開）。作るときに使う
+# 公式 API の 1 日の上限（検索 100 回・ほかの操作 10,000 単位）より少し手前で止める
+max_searches_per_day = 95
+max_units_per_day = 9500  # 1 曲の追加に 51 単位使う（約 186 曲）
+old_searches_per_day = 75 # うち、既存の曲に使う分（残りは新曲のために空けておく）
+max_searches_per_run = 8
+max_adds_per_run = 25
+
 [discovery]
 # 新譜のクレジットから未知のアイドル/ユニットのチャンネルを自動で監視対象に加える
 enabled = true
