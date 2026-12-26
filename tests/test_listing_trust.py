@@ -7,7 +7,7 @@ from datetime import datetime, timedelta, timezone
 
 import pytest
 
-from conftest import NOW, ROOT, album, item
+from conftest import NOW, ROOT, album, artist, cid, item
 from test_blocked_retry import switch
 from test_detector import UNIT, _baselined, run
 from test_hardening import IDOLS, UNIT_CREDIT, tab_sources
@@ -585,3 +585,24 @@ def test_watched_names_are_the_channels_names():
             foreign = foreign_credit(settings, "Untitled", [{"id": channel, "name": name}], channel, watched[channel].name, trusted)
             told.setdefault(bool(foreign), set()).add(name)
     assert told[True] == {"ROCO", "Eternal Harmony", "ETERNAL HARMONY", "Julia"} and len(told[False]) > 60
+
+
+def test_a_namesake_with_a_channel_of_its_own_is_told(settings):
+    """YouTube Music lists "Olympus (Greek Meditation)" on the channel of エターナルハーモニー."""
+    from imas_ytm.relevance import IdolNames
+
+    unit, other, outside = cid("u"), cid("i"), cid("z")
+    settings.idols = {"花海佑芽": "GAKUEN"}
+    idols = IdolNames(settings, [artist("u", "エターナルハーモニー")])
+
+    def foreign(title, *credit):
+        return foreign_credit(settings, title, [{"name": n, "id": i} for n, i in credit], unit, "エターナルハーモニー",
+                              {unit, other}, idols)
+
+    assert foreign("Olympus (Greek Meditation)", ("Eternal Harmony", outside)) == "Eternal Harmony"
+    assert foreign("THE IDOLM@STER LIVE THE@TER HARMONY 04", ("someone", outside)) is None
+    assert foreign("a song", ("another unit", other), ("composer", outside)) is None
+    assert foreign("a song", ("エターナルハーモニー", unit), ("composer", outside)) is None
+    assert foreign("a song", ("天海春香、島村卯月", None)) is None  # (a credit without a link tells nothing)
+    assert foreign("a song (feat. 花海佑芽)", ("かめりあ", outside)) is None
+    assert foreign("a song") is None

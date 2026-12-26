@@ -2106,7 +2106,7 @@ class Detector:
         if any(i in self.settings.deny_artists for i in artist_ids(release.artists)):
             return False
         foreign = foreign_credit(self.settings, release.title, release.artists, source.artist.id, source.artist.name,
-                                 self.trusted_ids)
+                                 self.trusted_ids, self.idols)
         if foreign:
             key = f"{source.name} のチャンネルに、別の名義（{foreign[:60]}）の作品"
             self._held.setdefault(key, []).append(f"「{release.title[:60]}」{release.url}")
