@@ -18,6 +18,7 @@ API = "https://www.googleapis.com/youtube/v3/"
 TOKEN_URL = "https://oauth2.googleapis.com/token"
 SCOPE = "https://www.googleapis.com/auth/youtube"
 UNITS_ADD, UNITS_READ = 50, 1
+AT_ONCE = 50  # items an answer holds, videos a request may ask about
 
 QUOTA = frozenset({"quotaExceeded", "dailyLimitExceeded"})
 SLOW_DOWN = frozenset({"rateLimitExceeded", "userRateLimitExceeded"})
@@ -84,6 +85,7 @@ class YouTubeApi:
         self._clock = clock
         self._token = ""
         self._token_until = 0.0
+        self.spend: Callable[[int], None] = lambda units: None  # told about the units each request costs
 
     def _access_token(self) -> str:
         if not self._token or self._clock() >= self._token_until:
@@ -96,6 +98,7 @@ class YouTubeApi:
 
     def _call(self, method: str, path: str, params: dict[str, Any], body: dict[str, Any] | None = None) -> dict[str, Any]:
         headers = {"Authorization": "Bearer " + self._access_token()}
+        self.spend(UNITS_READ if method == "GET" else UNITS_ADD)
         try:
             response = self._session.request(method, API + path, params=params, json=body, headers=headers, timeout=20)
         except requests.RequestException as exc:
@@ -117,9 +120,34 @@ class YouTubeApi:
             self._sleep(3)
             return self._call("GET", path, params)
 
-    def contains(self, playlist_id: str, video_id: str) -> bool:
-        answer = self._read("playlistItems", {"part": "id", "playlistId": playlist_id, "videoId": video_id})
-        return bool(answer.get("items"))
+    def playlist(self, playlist_id: str) -> dict[str, str]:
+        """{video: title} of what is in a playlist (that of a video which is gone is "Deleted video")."""
+        found: dict[str, str] = {}
+        params: dict[str, Any] = {"part": "snippet", "playlistId": playlist_id, "maxResults": AT_ONCE,
+                                  "fields": "nextPageToken,items(snippet(title,resourceId/videoId))"}
+        while True:
+            answer = self._read("playlistItems", params)
+            for item in answer.get("items") or []:
+                snippet = item.get("snippet") or {}
+                video_id = (snippet.get("resourceId") or {}).get("videoId")
+                if video_id:
+                    found[str(video_id)] = str(snippet.get("title") or "")
+            if not answer.get("nextPageToken"):
+                return found
+            params = {**params, "pageToken": answer["nextPageToken"]}
+
+    def videos(self, ids: list[str]) -> dict[str, dict[str, Any]]:
+        """{video: its title, description and length}. Those that are gone are missing: asked about twice, for an
+        answer may leave one out by mistake."""
+        found: dict[str, dict[str, Any]] = {}
+        for _ in range(2):
+            missing = [i for i in ids if i not in found]
+            for n in range(0, len(missing), AT_ONCE):
+                answer = self._read("videos", {
+                    "part": "snippet,contentDetails", "id": ",".join(missing[n:n + AT_ONCE]),
+                    "fields": "items(id,snippet(title,description),contentDetails/duration)"})
+                found.update((str(item["id"]), item) for item in answer.get("items") or [])
+        return found
 
     def add(self, playlist_id: str, video_id: str) -> None:
         self._call("POST", "playlistItems", {"part": "snippet"}, {

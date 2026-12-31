@@ -112,9 +112,27 @@ pool = true
 title = "アイドルマスター 全曲"
 privacy = "private"      # private（自分だけ）/ unlisted（リンクを知っている人）/ public（公開）。作るときに使う
 # 公式 API の 1 日の上限（10,000 単位）より少し手前で止める
-max_units_per_day = 9500  # 1 曲の追加に 51 単位使う（約 186 曲）
-units_for_new_songs = 1020 # うち、新曲のために残しておく分（20 曲）。既存の曲はこれを使わない
+max_units_per_day = 9500  # 1 曲の追加に 50 単位、実行のたびの確認に（再生リスト 50 曲につき）1 単位使う
+units_for_new_songs = 1020 # うち、新曲のために残しておく分（20 曲ほど）。既存の曲はこれを使わない
 max_adds_per_run = 25
+# 題名も歌唱メンバーも同じ曲は 1 つだけ入れる。名義の書き方がまったく違い、自動では同じ曲と分からないものを、
+# 動画の ID の組でここに書く（どちらか先に入ったほうだけになる）
+same_songs = [
+  # 片方はメンバー全員の名前、もう片方は総称で載っている
+  ["0guwLk5XxYo", "yNxBwKLSX64"],  # UNION!!（765PRO ALLSTARS の 13 人）
+  ["vNtQeBUP7xI", "GODOS5-ed1o"],  # Beyond The Dream（2019 年までの 315 ALLSTARS の 46 人）
+  # 「ファミソン８BIT」の 2008 年の盤はアイドルの名前、2011 年のベスト盤は声優の名前で載っている。萩原雪歩の
+  # 「EXCAVATE」は、声優が違うので含めない
+  ["UC0Hk-sOlCc", "ZIna-Fd6NaQ"],  # Fly High !
+  ["_AdZKFpCceo", "gQ9V3hll6aE"],  # Labyrinth
+  ["prBhspHHDiE", "OW24utD9u1I"],  # L＜＞R
+  ["Lv-cSrRZan8", "4AFRb-MpcX0"],  # Shooting!!!
+  ["6SqSdXYGblM", "LtUzP9wPhAE"],  # Tower of Adventure
+  ["b6EPRm5dGsE", "JxQEFIFj08k"],  # ハリキリ★ラリー
+  ["4bGMMXhPhLQ", "r9gSDgijpjg"],  # 乙女心盗んで！
+  ["kUTXQ8rEGOc", "6f1CWpIP4iE"],  # 強い女
+  ["2vdqNq9GWIg", "TJRGjl-DLkY"],  # 禁恋歌
+]
 
 [discovery]
 # 新譜のクレジットから未知のアイドル/ユニットのチャンネルを自動で監視対象に加える
